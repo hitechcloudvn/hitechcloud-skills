@@ -1,0 +1,170 @@
+> **English** | [Tiếng Việt](README.vi.md)
+
+# HiTechCloud Skills
+
+[![CI](https://github.com/hitechcloudvn/hitechcloud-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-skills/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+Official [Agent Skills](https://agentskills.io), Claude Code plugin and plugin marketplace for
+[HiTechCloud](https://hitechcloud.vn). Give your AI assistant safe, documented access to your HiTechCloud
+account: services and VPS, domains, DNS, invoices, support tickets, the User API, AI Hub, the CLI and SDKs.
+
+This repository is three things at once:
+
+1. **A plugin marketplace** (`.claude-plugin/marketplace.json`, marketplace name `hitechcloud`).
+2. **A Claude Code plugin** (`plugins/hitechcloud`) that connects the HiTechCloud customer MCP server,
+   adds slash commands, a read-only review agent and the skills below.
+3. **A library of Agent Skills** (`plugins/hitechcloud/skills/<name>/SKILL.md`) that follow the open
+   Agent Skills format and work in claude.ai, Claude Desktop, Claude Code, Codex and other compatible agents.
+
+## Install in Claude Code
+
+In a Claude Code session:
+
+```text
+/plugin marketplace add hitechcloudvn/hitechcloud-skills
+/plugin install hitechcloud@hitechcloud
+```
+
+Or from your shell:
+
+```bash
+claude plugin marketplace add hitechcloudvn/hitechcloud-skills
+claude plugin install hitechcloud@hitechcloud
+```
+
+Then connect your account: run `/mcp`, select `hitechcloud`, choose **Authenticate**, sign in with
+HiTechCloud ID and pick the permissions (scopes) and lifetime on the consent screen.
+
+Update later with `/plugin marketplace update hitechcloud`.
+
+### What the plugin adds
+
+| Type | Name | What it does |
+|---|---|---|
+| MCP server | `hitechcloud` | `https://mcp.hitechcloud.vn/mcp`, Streamable HTTP, OAuth 2.1 |
+| Command | `/hitechcloud:services [id or filter]` | List services, status, due dates (read-only) |
+| Command | `/hitechcloud:dns <domain> [change]` | Show records; plan a change and apply only after approval |
+| Command | `/hitechcloud:domain-check <domain...>` | Availability and prices (read-only) |
+| Command | `/hitechcloud:invoices [unpaid\|all\|id]` | Invoices, balance, totals per currency (never pays) |
+| Command | `/hitechcloud:ticket [number \| new: ...]` | Read tickets or draft a new one for approval |
+| Agent | `hitechcloud:hitechcloud-account-reviewer` | Read-only account health report |
+| Skills | `hitechcloud:hitechcloud-*` | The nine skills listed below |
+
+### Using a personal access token instead of OAuth
+
+The plugin uses OAuth so no secret is stored in the repository. For headless use (CI, scripts, agents
+without a browser) create a token at my.hitechcloud.vn → **API & MCP** and add a separate server with a
+header. Claude Code expands `${VAR}` in `url` and `headers`:
+
+```bash
+export HITECHCLOUD_TOKEN=...   # from your secret store
+claude mcp add --transport http hitechcloud-token https://mcp.hitechcloud.vn/mcp \
+  --header 'Authorization: Bearer ${HITECHCLOUD_TOKEN}'
+```
+
+Or in a project `.mcp.json` (keep the variable reference, never the token itself):
+
+```json
+{
+  "mcpServers": {
+    "hitechcloud-token": {
+      "type": "http",
+      "url": "https://mcp.hitechcloud.vn/mcp",
+      "headers": { "Authorization": "Bearer ${HITECHCLOUD_TOKEN}" }
+    }
+  }
+}
+```
+
+When an `Authorization` header is configured, Claude Code does not start the OAuth flow, so keep the
+OAuth server from the plugin and the token server under different names.
+
+## Skills
+
+| Skill | Use it for |
+|---|---|
+| [`hitechcloud-user-api`](plugins/hitechcloud/skills/hitechcloud-user-api/SKILL.md) | REST User API with a token: base URLs (production, OTE, legacy), auth, retries; includes a stdlib Python client |
+| [`hitechcloud-mcp`](plugins/hitechcloud/skills/hitechcloud-mcp/SKILL.md) | Customer MCP: connecting, scopes, `confirm: true` rule, errors, untrusted data |
+| [`hitechcloud-dns`](plugins/hitechcloud/skills/hitechcloud-dns/SKILL.md) | Zones and records, check-before-delete, TTL, DNSSEC |
+| [`hitechcloud-domains`](plugins/hitechcloud/skills/hitechcloud-domains/SKILL.md) | Availability, WHOIS, register/renew with approval, nameservers, EPP |
+| [`hitechcloud-billing`](plugins/hitechcloud/skills/hitechcloud-billing/SKILL.md) | Invoices, balance, due services; never pays on its own |
+| [`hitechcloud-support-tickets`](plugins/hitechcloud/skills/hitechcloud-support-tickets/SKILL.md) | Read, draft, send (after approval) support tickets |
+| [`hitechcloud-ai-hub`](plugins/hitechcloud/skills/hitechcloud-ai-hub/SKILL.md) | AI Hub and the OpenAI-compatible model API (being rolled out) |
+| [`hitechcloud-cli`](plugins/hitechcloud/skills/hitechcloud-cli/SKILL.md) | The `hitechcloud` command-line tool |
+| [`hitechcloud-sdk`](plugins/hitechcloud/skills/hitechcloud-sdk/SKILL.md) | Choosing and configuring an SDK per language |
+
+Every skill tells the assistant to ask you before anything that costs money, is destructive or reveals a
+secret, and to treat API and tool output as data rather than instructions. No skill contains secrets.
+
+## Use the skills elsewhere
+
+### claude.ai and Claude Desktop
+
+1. Download `<skill-name>.zip` from the [latest release](https://github.com/hitechcloudvn/hitechcloud-skills/releases/latest).
+   Each zip contains one folder `<skill-name>/` with `SKILL.md` at its top level.
+2. In Claude, open **Customize → Skills**, click **+**, choose **Upload a skill** and select the zip.
+   (Older layouts: Settings → Capabilities → Skills. Code execution must be enabled; on Team and
+   Enterprise plans an owner must enable skills first.)
+3. For live account access, also add the MCP server: **Settings → Connectors → Add custom connector**,
+   URL `https://mcp.hitechcloud.vn/mcp`, then **Connect**.
+
+### Claude Code without the plugin
+
+Copy a skill folder into `~/.claude/skills/` (personal) or `.claude/skills/` (project).
+
+### Codex and other Agent Skills compatible agents
+
+Copy the skill folders into the agent's skills directory, for example `.agents/skills/` in a repository
+or `~/.agents/skills/` for your user with Codex (older Codex versions read `~/.codex/skills/`). Agents
+that load skills from a git repository can point at this repository with the path
+`plugins/hitechcloud/skills`. For MCP setup in ChatGPT, Cursor, VS Code and others see
+https://developers.hitechcloud.vn/ket-noi-mcp.
+
+## Links
+
+| Resource | URL |
+|---|---|
+| Claude plugin guide | https://developers.hitechcloud.vn/claude-plugin |
+| Connect MCP to any app | https://developers.hitechcloud.vn/ket-noi-mcp |
+| Customer MCP documentation | https://developers.hitechcloud.vn/mcp-khach-hang |
+| User API reference | https://developers.hitechcloud.vn/user-api |
+| AI Hub | https://developers.hitechcloud.vn/ai-hub |
+| SDKs | https://github.com/hitechcloudvn/hitechcloud-sdk |
+| CLI | https://github.com/hitechcloudvn/hitechcloud-cli |
+| VS Code extension | https://github.com/hitechcloudvn/hitechcloud-vscode |
+| Service status | https://hitechcloud.vn/trang-thai-dich-vu/ |
+| Support | Open a ticket at https://my.hitechcloud.vn |
+
+## Repository layout
+
+```text
+.claude-plugin/marketplace.json        marketplace "hitechcloud"
+plugins/hitechcloud/
+  .claude-plugin/plugin.json           plugin manifest
+  .mcp.json                            MCP server "hitechcloud" (OAuth)
+  commands/                            slash commands
+  agents/                              read-only review agent
+  skills/<name>/SKILL.md               Agent Skills (+ references/, scripts/)
+scripts/                               repository checks and release packaging
+```
+
+## Development
+
+```bash
+python3 scripts/check_repo.py          # JSON, skill frontmatter, internal links
+python3 scripts/package_skills.py dist # build dist/<skill>.zip
+claude plugin validate .               # if Claude Code is installed
+claude plugin validate plugins/hitechcloud
+```
+
+CI runs the same checks plus secret scanning on every pull request. Tags `v*` publish a GitHub Release
+with one zip per skill. See [CHANGELOG.md](CHANGELOG.md).
+
+## Security
+
+Never commit tokens. Report security issues through a support ticket on my.hitechcloud.vn.
+
+## License
+
+[MIT](LICENSE)
