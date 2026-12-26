@@ -1,0 +1,9 @@
+target-version = "py39"
+line-length = 120
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM"]
+ignore = ["S310"]  # urllib with user-supplied https base URL is intended in the API helper
+
+[format]
+exclude = ["*.md"]
