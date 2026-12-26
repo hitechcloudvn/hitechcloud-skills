@@ -1,0 +1,28 @@
+{
+  "name": "hitechcloud",
+  "displayName": "HiTechCloud",
+  "version": "0.1.0",
+  "description": "HiTechCloud for Claude Code: customer MCP server (OAuth), slash commands and Agent Skills for services, DNS, domains, billing, support tickets, the User API, AI Hub, CLI and SDKs.",
+  "author": {
+    "name": "HiTechCloud Developers",
+    "url": "https://developers.hitechcloud.vn"
+  },
+  "homepage": "https://developers.hitechcloud.vn/claude-plugin",
+  "repository": "https://github.com/hitechcloudvn/hitechcloud-skills",
+  "license": "MIT",
+  "keywords": [
+    "hitechcloud",
+    "mcp",
+    "cloud",
+    "dns",
+    "domains",
+    "billing",
+    "vps",
+    "vietnam"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://developers.hitechcloud.vn/claude-plugin",
+  "supportUrl": "https://my.hitechcloud.vn",
+  "privacyPolicyUrl": "https://hitechcloud.vn/chinh-sach-bao-mat/",
+  "termsOfServiceUrl": "https://hitechcloud.vn/dieu-khoan-su-dung/"
+}
