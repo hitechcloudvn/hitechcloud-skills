@@ -1,0 +1,4220 @@
+{
+  "schema_version": "1",
+  "name": "HiTechCloud developer catalogue",
+  "version": "0.2.0",
+  "checked": "2026-12-27",
+  "endpoints": {
+    "user_api": {
+      "production": "https://api.hitechcloud.vn/api",
+      "ote_sandbox": "https://ote.hitechcloud.vn/api",
+      "openapi": "https://api.hitechcloud.vn/openapi.json",
+      "auth": "Authorization: Bearer hbuat_... (personal access token from my.hitechcloud.vn, API & MCP)"
+    },
+    "customer_mcp": {
+      "url": "https://mcp.hitechcloud.vn/mcp",
+      "transport": "streamable-http",
+      "auth": "OAuth 2.1 (PKCE, dynamic client registration) or personal access token",
+      "scopes": [
+        "services:read",
+        "services:manage",
+        "billing:read",
+        "billing:pay",
+        "domains:read",
+        "domains:manage",
+        "dns:read",
+        "dns:manage",
+        "tickets:read",
+        "tickets:write",
+        "account:read",
+        "account:write",
+        "legal:read",
+        "legal:sign"
+      ]
+    },
+    "ai_gateway": {
+      "openai_compatible": "https://ai-hub.hitechcloud.vn/gateway/v1",
+      "anthropic_messages": "https://ai-hub.hitechcloud.vn/gateway/v1/messages",
+      "gemini": "https://ai-hub.hitechcloud.vn/gateway/v1beta",
+      "portal": "https://ai-hub.hitechcloud.vn"
+    },
+    "docs": "https://developers.hitechcloud.vn",
+    "customer_portal": "https://my.hitechcloud.vn",
+    "staff_mcp": "not published; staff get the address from IT (see skill hitechcloud-mcp-admin)"
+  },
+  "registries": {
+    "packagist": "https://packagist.org/packages/hitechcloud/",
+    "crates.io": "https://crates.io/search?q=hitechcloud",
+    "go": "https://pkg.go.dev/github.com/hitechcloudvn",
+    "homebrew": "brew tap hitechcloudvn/tap",
+    "github_releases": "every repository attaches built packages and SHA256SUMS to its releases",
+    "not_yet_published": [
+      "npm",
+      "PyPI",
+      "NuGet",
+      "RubyGems",
+      "Maven Central",
+      "Terraform Registry"
+    ]
+  },
+  "install": {
+    "claude_code": "/plugin marketplace add hitechcloudvn/hitechcloud-skills && /plugin install hitechcloud@hitechcloud",
+    "cli": "brew install hitechcloudvn/tap/hitechcloud-cli",
+    "mail_macos": "brew install --cask hitechcloudvn/tap/hitechcloud-mail"
+  },
+  "skills": [
+    {
+      "name": "hitechcloud-ai-clients",
+      "path": "plugins/hitechcloud/skills/hitechcloud-ai-clients/SKILL.md",
+      "description": "Connect an AI coding assistant or chat app to HiTechCloud using the official per-client plugins and extensions (Claude Code, OpenAI Codex, ChatGPT, Gemini CLI and Antigravity, Google ADK, GitHub Copilot, Copilot Studio, Kiro and Amazon Q, Cursor, Windsurf/Devin, Cline, Roo Code, Continue, Zed, Neovim, JetBrains, VS Code, Visual Studio). Use when the user asks how to install the HiTechCloud plugin or MCP server in a specific AI client, which repository to use, or why OAuth or a token does not work in that client."
+    },
+    {
+      "name": "hitechcloud-ai-hub",
+      "path": "plugins/hitechcloud/skills/hitechcloud-ai-hub/SKILL.md",
+      "description": "Use HiTechCloud AI Hub and its OpenAI-compatible model API (https://ai-hub.hitechcloud.vn/gateway/v1) from code - list models, chat completions with streaming, embeddings, API keys and usage. Use when the user wants to call HiTechCloud-hosted AI models, point an OpenAI-compatible SDK or tool at HiTechCloud, or asks about AI Hub (MCP marketplace, skills, chat, models, keys, usage)."
+    },
+    {
+      "name": "hitechcloud-ai-sdk",
+      "path": "plugins/hitechcloud/skills/hitechcloud-ai-sdk/SKILL.md",
+      "description": "Use the official HiTechCloud AI Hub — AI Gateway SDK (repository hitechcloudvn/hitechcloud-ai-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud AI Hub — AI Gateway API from application code. OpenAI-compatible model API of HiTechCloud AI Hub (chat, responses, embeddings, images, audio, moderation, rerank, video, Claude Messages and Gemini formats), billed from the customer's prepaid AI Hub balance via invoices on my.hitechcloud.vn. Use when the user writes code, scripts or integrations for HiTechCloud AI Hub — AI Gateway, asks which package to install, how to authenticate, or needs an example call in a given language."
+    },
+    {
+      "name": "hitechcloud-ai-shield-sdk",
+      "path": "plugins/hitechcloud/skills/hitechcloud-ai-shield-sdk/SKILL.md",
+      "description": "Use the official HiTechCloud AI Shield SDK (repository hitechcloudvn/hitechcloud-ai-shield-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud AI Shield API from application code. OpenAI-compatible proxy that masks personal data (names, phone numbers, IDs, emails…) in prompts before they reach your chosen model provider and unmasks the answer; content is not stored, only counts. Use when the user writes code, scripts or integrations for HiTechCloud AI Shield, asks which package to install, how to authenticate, or needs an example call in a given language."
+    },
+    {
+      "name": "hitechcloud-billing",
+      "path": "plugins/hitechcloud/skills/hitechcloud-billing/SKILL.md",
+      "description": "Review HiTechCloud invoices, account balance, credit and payment methods through the HiTechCloud MCP tools or the User API. Use when the user asks what they owe, which invoices are unpaid or overdue, which services are about to expire, their credit balance, or wants an invoice summary or export. Never pays, tops up or renews on its own."
+    },
+    {
+      "name": "hitechcloud-cli",
+      "path": "plugins/hitechcloud/skills/hitechcloud-cli/SKILL.md",
+      "description": "Use the official hitechcloud command-line tool (repository hitechcloudvn/hitechcloud-cli) to manage a HiTechCloud account from a terminal or CI pipeline - sign in with a personal access token, list services, domains, DNS, invoices and tickets, and script account tasks with JSON output. Use when the user wants shell commands or CI automation for HiTechCloud instead of raw HTTP calls."
+    },
+    {
+      "name": "hitechcloud-compute-sdk",
+      "path": "plugins/hitechcloud/skills/hitechcloud-compute-sdk/SKILL.md",
+      "description": "Use the official HiTechCloud Compute SDK (repository hitechcloudvn/hitechcloud-compute-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Compute API from application code. Manage HiTechCloud cloud servers, VDS, private cloud, OpenClaw and Hermes Agent servers through the User API: list services per product, power actions, VMs, templates, backups and reinstall. Use when the user writes code, scripts or integrations for HiTechCloud Compute, asks which package to install, how to authenticate, or needs an example call in a given language."
+    },
+    {
+      "name": "hitechcloud-crm-sdk",
+      "path": "plugins/hitechcloud/skills/hitechcloud-crm-sdk/SKILL.md",
+      "description": "Integrate the HiTechCloud CRM API (contacts, companies, deals, pipelines, activities, quotes, files, CSV import/export, webhooks) using the official hitechcloudvn/hitechcloud-crm-sdk for Node.js/TypeScript, Python, PHP, Go or Java, or its bundled MCP server. Use when the user wants to read or write CRM records, sync leads and deals from their own app, verify X-CRM-Signature webhooks, or let an AI assistant query the CRM."
+    },
+    {
+      "name": "hitechcloud-datacenter-sdk",
+      "path": "plugins/hitechcloud/skills/hitechcloud-datacenter-sdk/SKILL.md",
+      "description": "Use the official HiTechCloud Data Center SDK (repository hitechcloudvn/hitechcloud-datacenter-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Data Center API from application code. Manage dedicated servers, bare metal and colocation through the User API: services per product, server info, power, IPMI/console, bandwidth and builds. Use when the user writes code, scripts or integrations for HiTechCloud Data Center, asks which package to install, how to authenticate, or needs an example call in a given language."
+    },
+    {
+      "name": "hitechcloud-dns",
+      "path": "plugins/hitechcloud/skills/hitechcloud-dns/SKILL.md",
+      "description": "Manage DNS zones and records hosted at HiTechCloud (domain DNS, DNS hosting zones, managed DNS, DNSSEC, rDNS) through the HiTechCloud MCP tools or the User API. Use when the user wants to list, add, change or delete A, AAAA, CNAME, MX, TXT, SRV, CAA or NS records, point a domain to a server, verify email records (SPF, DKIM, DMARC), adjust TTL, or enable or disable DNSSEC on a HiTechCloud domain."
+    },
+    {
+      "name": "hitechcloud-domain-sdk",
+      "path": "plugins/hitechcloud/skills/hitechcloud-domain-sdk/SKILL.md",
+      "description": "Use the official HiTechCloud Domains & DNS SDK (repository hitechcloudvn/hitechcloud-domain-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Domains & DNS API from application code. Register, renew and transfer domains, manage nameservers, contacts and DNS zones through the User API. Use when the user writes code, scripts or integrations for HiTechCloud Domains & DNS, asks which package to install, how to authenticate, or needs an example call in a given language."
+    },
+    {
+      "name": "hitechcloud-domains",
+      "path": "plugins/hitechcloud/skills/hitechcloud-domains/SKILL.md",
+      "description": "Look up, register, renew and manage domain names at HiTechCloud (including .vn and international TLDs) through the HiTechCloud MCP tools or the User API. Use when the user asks whether a domain is available, wants WHOIS, to register, renew or transfer a domain, change nameservers, toggle transfer lock, auto-renew or WHOIS privacy, update contacts, or get an EPP/auth code."
+    },
+    {
+      "name": "hitechcloud-ecosystem",
+      "path": "plugins/hitechcloud/skills/hitechcloud-ecosystem/SKILL.md",
+      "description": "Map of everything HiTechCloud publishes for developers and AI agents - APIs and base URLs, MCP servers, the core SDK and 24 product SDKs, Laravel/Rust/Go integrations, webhooks, reseller modules, Terraform, CLI, AI client plugins, HiTechCloud Mail - with which skill, repository and package to use. Use first when the user asks what HiTechCloud offers for developers, which SDK or repository fits a task, where a package is published, or when no other HiTechCloud skill clearly matches."
+    },
+    {
+      "name": "hitechcloud-einvoice-sdk",
+      "path": "plugins/hitechcloud/skills/hitechcloud-einvoice-sdk/SKILL.md",
+      "description": "Use the official HiTechCloud eInvoice Connect SDK (repository hitechcloudvn/hitechcloud-einvoice-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud eInvoice Connect API from application code. Create and publish e-invoices from your own software under YOUR OWN e-invoice provider (MISA meInvoice) account. Use when the user writes code, scripts or integrations for HiTechCloud eInvoice Connect, asks which package to install, how to authenticate, or needs an example call in a given language."
+    },
+    {
+      "name": "hitechcloud-ekyc-sdk",
+      "path": "plugins/hitechcloud/skills/hitechcloud-ekyc-sdk/SKILL.md",
+      "description": "Use the official HiTechCloud eKYC API SDK (repository hitechcloudvn/hitechcloud-ekyc-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud eKYC API from application code. Document reading (ID card / passport) and face matching for your own onboarding flows. Use when the user writes code, scripts or integrations for HiTechCloud eKYC API, asks which package to install, how to authenticate, or needs an example call in a given language."
+    },
+    {
+      "name": "hitechcloud-go-core",
+      "path": "plugins/hitechcloud/skills/hitechcloud-go-core/SKILL.md",
+      "description": "Use the Go module github.com/hitechcloudvn/hitechcloud-go-core and its adapter modules /gin, /echo (Echo v5) and /fiber (Fiber v3) to load HiTechCloud configuration from the environment, verify webhooks and share an SDK client in net/http, Gin, Echo or Fiber services. Use when the user builds a Go web service that calls a HiTechCloud API or receives HiTechCloud webhooks, or writes a Go integration for a HiTechCloud product."
+    },
+    {
+      "name": "hitechcloud-gpu-sdk",
+      "path": "plugins/hitechcloud/skills/hitechcloud-gpu-sdk/SKILL.md",
+      "description": "Use the official HiTechCloud Cloud GPU SDK (repository hitechcloudvn/hitechcloud-gpu-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Cloud GPU API from application code. Manage NVIDIA Cloud GPU instances, DGX systems, GPU clusters and the HiTechCloud AI Factory through the User API. Use when the user writes code, scripts or integrations for HiTechCloud Cloud GPU, asks which package to install, how to authenticate, or needs an example call in a given language."
+    },
+    {
+      "name": "hitechcloud-hosting-email-sdk",
+      "path": "plugins/hitechcloud/skills/hitechcloud-hosting-email-sdk/SKILL.md",
+      "description": "Use the official HiTechCloud Hosting & Email SDK (repository hitechcloudvn/hitechcloud-hosting-email-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Hosting & Email API from application code. Manage V-Hosting, HiTechMail/vMail/Email Server and SSL certificates through the User API: hosting power and reinstall, mail gateway, certificate orders and reissue. Use when the user writes code, scripts or integrations for HiTechCloud Hosting & Email, asks which package to install, how to authenticate, or needs an example call in a given language."
+    },
+    {
+      "name": "hitechcloud-id-sdk",
+      "path": "plugins/hitechcloud/skills/hitechcloud-id-sdk/SKILL.md",
+      "description": "Use the official HiTechCloud ID (OAuth 2.0 / OpenID Connect) SDK (repository hitechcloudvn/hitechcloud-id-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud ID (OAuth 2.0 / OpenID Connect) API from application code. HiTechCloud ID is the OAuth 2.0 / OpenID Connect provider of the HiTechCloud ecosystem: Authorization Code + PKCE (S256 mandatory), refresh tokens, client credentials (service accounts), device flow, dynamic client registration, userinfo, introspection and revocation. Use when the user writes code, scripts or integrations for HiTechCloud ID (OAuth 2.0 / OpenID Connect), asks which package to install, how to authenticate, or needs an example call in a given language."
+    },
+    {
+      "name": "hitechcloud-laravel",
+      "path": "plugins/hitechcloud/skills/hitechcloud-laravel/SKILL.md",
+      "description": "Integrate HiTechCloud products into a Laravel application with the official hitechcloud/PRODUCT-laravel Composer packages (24 products such as Compute, Domains, Sender, Pay Connect, Registrar, Status Page, eKYC, AI Hub) built on hitechcloud/laravel-core. Covers composer require, publishing config, .env variables, facade and dependency injection, Artisan commands and webhook middleware. Use when the user works in a Laravel or PHP framework project and wants to call a HiTechCloud API or receive HiTechCloud webhooks."
+    },
+    {
+      "name": "hitechcloud-legaldocs-sdk",
+      "path": "plugins/hitechcloud/skills/hitechcloud-legaldocs-sdk/SKILL.md",
+      "description": "Use the official HiTechCloud Legal Docs SDK (repository hitechcloudvn/hitechcloud-legaldocs-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Legal Docs API from application code. Publish versioned legal documents (terms, privacy policy…) and record per-user acceptances with verifiable receipts from your own servers. Use when the user writes code, scripts or integrations for HiTechCloud Legal Docs, asks which package to install, how to authenticate, or needs an example call in a given language."
+    },
+    {
+      "name": "hitechcloud-licensing-sdk",
+      "path": "plugins/hitechcloud/skills/hitechcloud-licensing-sdk/SKILL.md",
+      "description": "Use the official HiTechCloud Licensing (ELMS) SDK (repository hitechcloudvn/hitechcloud-licensing-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Licensing (ELMS) API from application code. Software licence verification/activation and update checks for HostBill/WHMCS modules and other software, plus signed partner endpoints to create and manage licences. Use when the user writes code, scripts or integrations for HiTechCloud Licensing (ELMS), asks which package to install, how to authenticate, or needs an example call in a given language."
+    },
+    {
+      "name": "hitechcloud-mail",
+      "path": "plugins/hitechcloud/skills/hitechcloud-mail/SKILL.md",
+      "description": "Install, configure and support HiTechCloud Mail, the private email client for macOS, Windows, Linux, iOS and Android (repositories hitechcloudvn/hitechcloud-mail-desktop, -mail-ios, -mail-android, -mail-push, -mail-desktop-core), and connect it to AI assistants through its local MCP helper. Use when the user asks how to install HiTechCloud Mail, add Gmail/Microsoft/IMAP/JMAP accounts, get push notifications on a phone, let Claude/Cursor/VS Code read or draft mail, or build the apps from source."
+    },
+    {
+      "name": "hitechcloud-managed-dns-sdk",
+      "path": "plugins/hitechcloud/skills/hitechcloud-managed-dns-sdk/SKILL.md",
+      "description": "Use the official HiTechCloud Managed DNS SDK (repository hitechcloudvn/hitechcloud-managed-dns-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Managed DNS API from application code. Authoritative managed DNS: read zones and manage RRsets programmatically with a per-customer API token. Use when the user writes code, scripts or integrations for HiTechCloud Managed DNS, asks which package to install, how to authenticate, or needs an example call in a given language."
+    },
+    {
+      "name": "hitechcloud-managed-services-sdk",
+      "path": "plugins/hitechcloud/skills/hitechcloud-managed-services-sdk/SKILL.md",
+      "description": "Use the official HiTechCloud Managed Services SDK (repository hitechcloudvn/hitechcloud-managed-services-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Managed Services API from application code. Lifecycle management through the User API for HiTechCloud services without a dedicated operations API yet: Kubernetes, container registry, managed databases, security (vWAF, vCWAF, Anti-DDoS, SOC), monitoring and AI services. Use when the user writes code, scripts or integrations for HiTechCloud Managed Services, asks which package to install, how to authenticate, or needs an example call in a given language."
+    },
+    {
+      "name": "hitechcloud-mcp",
+      "path": "plugins/hitechcloud/skills/hitechcloud-mcp/SKILL.md",
+      "description": "Work on a customer's HiTechCloud account through the HiTechCloud customer MCP server (https://mcp.hitechcloud.vn/mcp). Use when HiTechCloud MCP tools are connected (whoami, my_* tools, registrar_*, managed_dns_*), when the user asks to connect Claude, ChatGPT, Cursor or VS Code to HiTechCloud, when a tool returns forbidden / confirmation_required / rate_limited, or before any paid, destructive or secret-revealing MCP action."
+    },
+    {
+      "name": "hitechcloud-mcp-admin",
+      "path": "plugins/hitechcloud/skills/hitechcloud-mcp-admin/SKILL.md",
+      "description": "Rules for HiTechCloud staff who connect an AI assistant to the internal administrative MCP server (support, billing, legal, website and operations tools). Use only when the user is HiTechCloud staff, says they are connecting the staff or admin MCP, or admin tools are already connected. Customers must use the customer MCP server (hitechcloud-mcp skill) instead."
+    },
+    {
+      "name": "hitechcloud-network-sdk",
+      "path": "plugins/hitechcloud/skills/hitechcloud-network-sdk/SKILL.md",
+      "description": "Use the official HiTechCloud Network SDK (repository hitechcloudvn/hitechcloud-network-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Network API from application code. Manage IP addresses, reverse DNS, IPAM and networking services (load balancer, VPN, CDN, InterConnect) through the User API. Use when the user writes code, scripts or integrations for HiTechCloud Network, asks which package to install, how to authenticate, or needs an example call in a given language."
+    },
+    {
+      "name": "hitechcloud-omnichannel-sdk",
+      "path": "plugins/hitechcloud/skills/hitechcloud-omnichannel-sdk/SKILL.md",
+      "description": "Integrate the HiTechCloud Omnichannel API, which unifies Facebook, Instagram, Zalo, TikTok and website chat conversations behind one REST API, using the official hitechcloudvn/hitechcloud-omnichannel-sdk (Node.js/TypeScript, Python, PHP, Go, Java) or its MCP server. Use when the user wants to read or reply to customer conversations, tag or assign them, manage customers and orders, pull channel statistics, or verify X-HTC-Signature webhooks."
+    },
+    {
+      "name": "hitechcloud-payconnect-sdk",
+      "path": "plugins/hitechcloud/skills/hitechcloud-payconnect-sdk/SKILL.md",
+      "description": "Use the official HiTechCloud Pay Connect SDK (repository hitechcloudvn/hitechcloud-payconnect-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Pay Connect API from application code. Create VietQR payment orders and reconcile bank transfers into your own bank account. Use when the user writes code, scripts or integrations for HiTechCloud Pay Connect, asks which package to install, how to authenticate, or needs an example call in a given language."
+    },
+    {
+      "name": "hitechcloud-pdp-sdk",
+      "path": "plugins/hitechcloud/skills/hitechcloud-pdp-sdk/SKILL.md",
+      "description": "Use the official HiTechCloud PDP Suite — Consent API SDK (repository hitechcloudvn/hitechcloud-pdp-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud PDP Suite — Consent API from application code. Website cookie/data-processing consent banner with tamper-evident receipts. Use when the user writes code, scripts or integrations for HiTechCloud PDP Suite — Consent API, asks which package to install, how to authenticate, or needs an example call in a given language."
+    },
+    {
+      "name": "hitechcloud-pki-sdk",
+      "path": "plugins/hitechcloud/skills/hitechcloud-pki-sdk/SKILL.md",
+      "description": "Use the official HiTechCloud Private PKI — Public Repository SDK (repository hitechcloudvn/hitechcloud-pki-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Private PKI — Public Repository API from application code. Public, unauthenticated repository of each customer CA: root/issuing certificates, chain, CRLs and OCSP responder. Use when the user writes code, scripts or integrations for HiTechCloud Private PKI — Public Repository, asks which package to install, how to authenticate, or needs an example call in a given language."
+    },
+    {
+      "name": "hitechcloud-rdap-sdk",
+      "path": "plugins/hitechcloud/skills/hitechcloud-rdap-sdk/SKILL.md",
+      "description": "Use the official HiTechCloud RDAP SDK (repository hitechcloudvn/hitechcloud-rdap-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud RDAP API from application code. Public RDAP (RFC 7480-9083) service of the HiTechCloud registrar, plus legacy plain-text check/WHOIS endpoints. Use when the user writes code, scripts or integrations for HiTechCloud RDAP, asks which package to install, how to authenticate, or needs an example call in a given language."
+    },
+    {
+      "name": "hitechcloud-registrar-sdk",
+      "path": "plugins/hitechcloud/skills/hitechcloud-registrar-sdk/SKILL.md",
+      "description": "Use the official HiTechCloud Registrar SDK (repository hitechcloudvn/hitechcloud-registrar-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Registrar API from application code. Domain registrar API for resellers and partners: availability, pricing, registration, transfer, renewal, DNS/DNSSEC, contacts and an event poll queue. Use when the user writes code, scripts or integrations for HiTechCloud Registrar, asks which package to install, how to authenticate, or needs an example call in a given language."
+    },
+    {
+      "name": "hitechcloud-reseller",
+      "path": "plugins/hitechcloud/skills/hitechcloud-reseller/SKILL.md",
+      "description": "Install, configure and troubleshoot the HiTechCloud reseller modules that let a hosting company resell my.hitechcloud.vn services (cloud servers, GPU, dedicated, storage, hosting and email, SSL, DNS, software licences, managed services, domains) from its own billing platform - WHMCS, HostBill, FOSSBilling, Paymenter, Blesta, ClientExec or BILLmanager 6 - or build a custom integration on the platform-neutral PHP engine hitechcloud/reseller. Use when the user asks which reseller module to install, how to install or verify a release zip, how to connect it to the OTE sandbox or production with an hbuat_ token, how to set markup and import products, how upstream sync, renewal or suspension behave, or why an action fails (unpaid invoice, 501 ote_not_simulated, 429, unsupported operation)."
+    },
+    {
+      "name": "hitechcloud-rust-core",
+      "path": "plugins/hitechcloud/skills/hitechcloud-rust-core/SKILL.md",
+      "description": "Use the hitechcloud-core Rust crate (repository hitechcloud-rust-core) with axum 0.8 or actix-web 4 - configuration from environment variables, verified webhook extractors, shared SDK client - and relate it to the HiTechCloud product SDK crates (hitechcloud-PRODUCT) and framework crates (hitechcloud-PRODUCT-web). Use when the user builds a Rust web service that calls a HiTechCloud API or receives HiTechCloud webhooks, or writes a new HiTechCloud product integration for axum or actix-web."
+    },
+    {
+      "name": "hitechcloud-sale-ai-sdk",
+      "path": "plugins/hitechcloud/skills/hitechcloud-sale-ai-sdk/SKILL.md",
+      "description": "Integrate HiTechCloud Sale AI, the multichannel sales chatbot and conversation automation platform (Facebook Messenger, Instagram, Zalo, website), using the official hitechcloudvn/hitechcloud-sale-ai-sdk for Node.js/TypeScript, Python, PHP, Go or Java, or its MCP server. Use when the user wants to manage bots, flows, keywords, sequences, broadcasts, subscribers, products and orders, send rich messages, use the AI assistant, read analytics, or verify X-SaleAI-Signature webhooks."
+    },
+    {
+      "name": "hitechcloud-sdk",
+      "path": "plugins/hitechcloud/skills/hitechcloud-sdk/SKILL.md",
+      "description": "Pick and use the official HiTechCloud User API SDK (hitechcloud-sdk v2.1.0) for a given programming language (Python, Node.js/TypeScript, PHP, Go, Java, C#, Ruby, Rust and more) from the hitechcloudvn/hitechcloud-sdk repository. Use when the user is writing an application, integration or script against the HiTechCloud User API and wants typed client code instead of raw HTTP, or asks which package to install."
+    },
+    {
+      "name": "hitechcloud-sender-sdk",
+      "path": "plugins/hitechcloud/skills/hitechcloud-sender-sdk/SKILL.md",
+      "description": "Use the official HiTechCloud Sender SDK (repository hitechcloudvn/hitechcloud-sender-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Sender API from application code. Transactional and marketing email API (send, analytics, domains, suppressions, webhooks, templates, lists/contacts/campaigns, inbound routing). Use when the user writes code, scripts or integrations for HiTechCloud Sender, asks which package to install, how to authenticate, or needs an example call in a given language."
+    },
+    {
+      "name": "hitechcloud-software-licenses-sdk",
+      "path": "plugins/hitechcloud/skills/hitechcloud-software-licenses-sdk/SKILL.md",
+      "description": "Use the official HiTechCloud Software Licenses SDK (repository hitechcloudvn/hitechcloud-software-licenses-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Software Licenses API from application code. Manage software licences bought from HiTechCloud (cPanel, DirectAdmin, Plesk, CloudLinux, Imunify360, LiteSpeed, JetBackup, Softaculous, Microsoft) through the User API: licence status, details and keys. Use when the user writes code, scripts or integrations for HiTechCloud Software Licenses, asks which package to install, how to authenticate, or needs an example call in a given language."
+    },
+    {
+      "name": "hitechcloud-status-page-sdk",
+      "path": "plugins/hitechcloud/skills/hitechcloud-status-page-sdk/SKILL.md",
+      "description": "Use the official HiTechCloud Status Page SDK (repository hitechcloudvn/hitechcloud-status-page-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Status Page API from application code. Hosted status pages: public read endpoints (JSON status, SVG badge, Atom/RSS feeds) and signed webhooks for incident and maintenance events. Use when the user writes code, scripts or integrations for HiTechCloud Status Page, asks which package to install, how to authenticate, or needs an example call in a given language."
+    },
+    {
+      "name": "hitechcloud-storage-sdk",
+      "path": "plugins/hitechcloud/skills/hitechcloud-storage-sdk/SKILL.md",
+      "description": "Use the official HiTechCloud Storage SDK (repository hitechcloudvn/hitechcloud-storage-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Storage API from application code. Manage vStorage, Cloud Object Storage (S3), file storage, HA-NAS and backup services through the User API: S3 buckets and keys, usage and service lifecycle per product. Use when the user writes code, scripts or integrations for HiTechCloud Storage, asks which package to install, how to authenticate, or needs an example call in a given language."
+    },
+    {
+      "name": "hitechcloud-support-tickets",
+      "path": "plugins/hitechcloud/skills/hitechcloud-support-tickets/SKILL.md",
+      "description": "Read, open, reply to and close HiTechCloud support tickets through the HiTechCloud MCP tools or the User API. Use when the user wants to contact HiTechCloud support, check ticket status or replies, draft a clear ticket about a service, domain, DNS or billing problem, or follow up on an existing ticket."
+    },
+    {
+      "name": "hitechcloud-terraform",
+      "path": "plugins/hitechcloud/skills/hitechcloud-terraform/SKILL.md",
+      "description": "Manage HiTechCloud infrastructure as code with the official Terraform / OpenTofu provider hitechcloudvn/hitechcloud (repository hitechcloudvn/terraform-provider-hitechcloud) - VMs, AI Factory GPU instances, DNS zones and records, domains, S3 buckets, rDNS, tickets and account data sources. Use when the user writes or reviews Terraform/OpenTofu code for HiTechCloud, imports existing resources, or asks how to install and authenticate the provider."
+    },
+    {
+      "name": "hitechcloud-tools-sdk",
+      "path": "plugins/hitechcloud/skills/hitechcloud-tools-sdk/SKILL.md",
+      "description": "Call the HiTechCloud Tools API, the developer API behind the tools.hitechcloud.vn portal with 455 endpoints in 15 groups (network and GeoIP, domains and SSL, email and DNS, developer tools, SEO, Vietnam open data, logistics, encryption and validation, conversion, time and calendar, finance and exchange rates, legal, QR and payments, business and tax), using the official hitechcloudvn/hitechcloud-tools-sdk or its MCP server. Use when the user wants WHOIS, SSL checks, DNS or GeoIP lookups, Vietnamese administrative or business data, exchange rates, hashing or format conversion from code or an AI assistant."
+    },
+    {
+      "name": "hitechcloud-user-api",
+      "path": "plugins/hitechcloud/skills/hitechcloud-user-api/SKILL.md",
+      "description": "Call the HiTechCloud User API (REST/JSON for the my.hitechcloud.vn customer portal) with a personal access token or JWT. Use when the user wants to script or automate their HiTechCloud account over HTTP (services, VPS, domains, DNS, invoices, balance, tickets), asks which base URL to use (production, OTE sandbox, legacy my.hitechcloud.vn/api), how to authenticate, or how to handle 429/503 rate limits and retries."
+    },
+    {
+      "name": "hitechcloud-vneid-sdk",
+      "path": "plugins/hitechcloud/skills/hitechcloud-vneid-sdk/SKILL.md",
+      "description": "Integrate the HiTechCloud eKYC VNeID gateway (Agent Gateway to the Ministry of Public Security C06 identity platform) using the official hitechcloudvn/hitechcloud-vneid-sdk for Node.js/TypeScript, Python, PHP, Go or Java, or its MCP server. Use when the user needs chip CCCD (eID) verification, VNeID citizen data sharing with consent, verify-info, biometric face matching, VNeID SSO, organization identity or CTS/SmartCA issuance, or must verify the JWS (ES256) userInfo returned by C06."
+    },
+    {
+      "name": "hitechcloud-waf-sdk",
+      "path": "plugins/hitechcloud/skills/hitechcloud-waf-sdk/SKILL.md",
+      "description": "Automate the HiTechCloud WAF (web application firewall) administration API, 227 endpoints in 25 groups such as sites, policies, Skynet AI rules, ACL and rate limits, anti-bot, SSL certificates, attack events, statistics and licensing, using the official hitechcloudvn/hitechcloud-waf-sdk for Node.js/TypeScript, Python, PHP, Go or Java, or its MCP server. Use when the user wants to script WAF configuration, pull attack and QPS statistics, manage protected sites or certificates, or let an AI assistant inspect WAF status."
+    },
+    {
+      "name": "hitechcloud-webhooks",
+      "path": "plugins/hitechcloud/skills/hitechcloud-webhooks/SKILL.md",
+      "description": "Receive and verify HiTechCloud webhooks from Pay Connect, Registrar, Sender and Status Page in Go (net/http, Gin, Echo, Fiber via hitechcloud-PRODUCT-go-web), Rust (axum, actix-web via the hitechcloud-PRODUCT-web crates) or Laravel (hitechcloud/PRODUCT-laravel middleware) - signature headers and algorithms, timestamp tolerance against replay, fast 2xx answers and idempotent processing. Use when the user needs a webhook endpoint for HiTechCloud payments, domain events, email delivery events or status page incidents, or debugs 401 invalid_signature errors."
+    },
+    {
+      "name": "hitechpos-sdk",
+      "path": "plugins/hitechcloud/skills/hitechpos-sdk/SKILL.md",
+      "description": "Integrate HiTechPos, HiTechCloud's multi-channel sales and point-of-sale platform (products, orders, per-warehouse inventory, customers, suppliers, promotions, cash book and debt, analytics, Shopee/Lazada/TikTok Shop marketplaces), using the official hitechcloudvn/hitechpos-sdk for Node.js/TypeScript, Python, PHP, Go or Java, or its read-only MCP server. Use when the user wants to sync products or stock, push or read orders, build sales reports, or verify X-HitechPos-Signature webhooks."
+    },
+    {
+      "name": "vietqr-core-sdk",
+      "path": "plugins/hitechcloud/skills/vietqr-core-sdk/SKILL.md",
+      "description": "Generate, decode and validate VietQR (NAPAS 247 / EMVCo) bank-transfer QR codes offline with the open-source hitechcloudvn/vietqr-core-sdk, which has native SDKs (Node.js/TypeScript, Python with CLI, PHP/Laravel, Go, Rust, .NET and many more), bank catalogue and banking-app deeplinks, VNPay helpers, a self-hosted Rust gateway that renders SVG/PNG QR cards, and WooCommerce, WHMCS and HostBill plugins. Use when the user needs a VietQR payment string or image for an invoice, checkout or POS, wants to parse an existing VietQR, or wants to self-host a QR image service."
+    }
+  ],
+  "repositories": [
+    {
+      "name": "hitechcloud-ai-laravel",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-ai-laravel",
+      "category": "framework-laravel",
+      "latest_release": "v0.1.1",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/ai-laravel",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.1"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-ai-sdk",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-ai-sdk",
+      "category": "sdk-product",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/ai-sdk",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "nuget",
+          "name": "HiTechCloud.Ai",
+          "path": "csharp/src/HiTechCloud.Ai/HiTechCloud.Ai.csproj",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-ai-sdk/go",
+          "path": "go/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "maven",
+          "name": "vn.hitechcloud:hitechcloud-ai",
+          "path": "java/pom.xml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "pypi",
+          "name": "hitechcloud-ai",
+          "path": "python/pyproject.toml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "rubygems",
+          "name": "hitechcloud-ai",
+          "path": "ruby/hitechcloud-ai.gemspec",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "crates.io",
+          "name": "hitechcloud-ai",
+          "path": "rust/Cargo.toml",
+          "published": true,
+          "registry_version": "0.1.0"
+        },
+        {
+          "registry": "npm",
+          "name": "hitechcloud-ai",
+          "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-ai-shield-laravel",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-ai-shield-laravel",
+      "category": "framework-laravel",
+      "latest_release": "v0.1.1",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/ai-shield-laravel",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.1"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-ai-shield-sdk",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-ai-shield-sdk",
+      "category": "sdk-product",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/ai-shield-sdk",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "nuget",
+          "name": "HiTechCloud.AiShield",
+          "path": "csharp/src/HiTechCloud.AiShield/HiTechCloud.AiShield.csproj",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-ai-shield-sdk/go",
+          "path": "go/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "maven",
+          "name": "vn.hitechcloud:hitechcloud-ai-shield",
+          "path": "java/pom.xml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "pypi",
+          "name": "hitechcloud-ai-shield",
+          "path": "python/pyproject.toml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "rubygems",
+          "name": "hitechcloud-ai-shield",
+          "path": "ruby/hitechcloud-ai-shield.gemspec",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "crates.io",
+          "name": "hitechcloud-ai-shield",
+          "path": "rust/Cargo.toml",
+          "published": true,
+          "registry_version": "0.1.0"
+        },
+        {
+          "registry": "npm",
+          "name": "hitechcloud-ai-shield",
+          "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-billmanager-cloudserver",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-billmanager-cloudserver",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/billmanager-cloudserver",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-billmanager-core",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-billmanager-core",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/billmanager-core",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.0"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-billmanager-dedicated",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-billmanager-dedicated",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/billmanager-dedicated",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-billmanager-dns",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-billmanager-dns",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/billmanager-dns",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-billmanager-domains",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-billmanager-domains",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/billmanager-domains",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-billmanager-gpu",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-billmanager-gpu",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/billmanager-gpu",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-billmanager-hostingemail",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-billmanager-hostingemail",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/billmanager-hostingemail",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-billmanager-licenses",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-billmanager-licenses",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/billmanager-licenses",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-billmanager-services",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-billmanager-services",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/billmanager-services",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-billmanager-ssl",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-billmanager-ssl",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/billmanager-ssl",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-billmanager-storage",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-billmanager-storage",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/billmanager-storage",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-blesta-cloudserver",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-blesta-cloudserver",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/blesta-cloudserver",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-blesta-core",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-blesta-core",
+      "category": "reseller-module",
+      "latest_release": "v0.1.1",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/blesta-core",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.1"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-blesta-dedicated",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-blesta-dedicated",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/blesta-dedicated",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-blesta-dns",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-blesta-dns",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/blesta-dns",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-blesta-domains",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-blesta-domains",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/blesta-domains",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-blesta-gpu",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-blesta-gpu",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/blesta-gpu",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-blesta-hostingemail",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-blesta-hostingemail",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/blesta-hostingemail",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-blesta-licenses",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-blesta-licenses",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/blesta-licenses",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-blesta-services",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-blesta-services",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/blesta-services",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-blesta-ssl",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-blesta-ssl",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/blesta-ssl",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-blesta-storage",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-blesta-storage",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/blesta-storage",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-cli",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-cli",
+      "category": "cli",
+      "latest_release": "v0.2.1",
+      "packages": [
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-cli",
+          "path": "go.mod",
+          "published": true,
+          "registry_version": "v0.2.1"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-clientexec-cloudserver",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-clientexec-cloudserver",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/clientexec-cloudserver",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-clientexec-core",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-clientexec-core",
+      "category": "reseller-module",
+      "latest_release": "v0.1.1",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/clientexec-core",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.1"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-clientexec-dedicated",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-clientexec-dedicated",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/clientexec-dedicated",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-clientexec-dns",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-clientexec-dns",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/clientexec-dns",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-clientexec-domains",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-clientexec-domains",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/clientexec-domains",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-clientexec-gpu",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-clientexec-gpu",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/clientexec-gpu",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-clientexec-hostingemail",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-clientexec-hostingemail",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/clientexec-hostingemail",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-clientexec-licenses",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-clientexec-licenses",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/clientexec-licenses",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-clientexec-services",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-clientexec-services",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/clientexec-services",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-clientexec-ssl",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-clientexec-ssl",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/clientexec-ssl",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-clientexec-storage",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-clientexec-storage",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/clientexec-storage",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-compute-laravel",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-compute-laravel",
+      "category": "framework-laravel",
+      "latest_release": "v0.1.1",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/compute-laravel",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.1"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-compute-sdk",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-compute-sdk",
+      "category": "sdk-product",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/compute-sdk",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "nuget",
+          "name": "HiTechCloud.Compute",
+          "path": "csharp/src/HiTechCloud.Compute/HiTechCloud.Compute.csproj",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-compute-sdk/go",
+          "path": "go/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "maven",
+          "name": "vn.hitechcloud:hitechcloud-compute",
+          "path": "java/pom.xml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "pypi",
+          "name": "hitechcloud-compute",
+          "path": "python/pyproject.toml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "rubygems",
+          "name": "hitechcloud-compute",
+          "path": "ruby/hitechcloud-compute.gemspec",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "crates.io",
+          "name": "hitechcloud-compute",
+          "path": "rust/Cargo.toml",
+          "published": true,
+          "registry_version": "0.1.0"
+        },
+        {
+          "registry": "npm",
+          "name": "hitechcloud-compute",
+          "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-crm-sdk",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-crm-sdk",
+      "category": "sdk-product",
+      "latest_release": "v1.0.1",
+      "packages": [
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-crm-sdk/sdk/go",
+          "path": "sdk/go/go.mod",
+          "published": true,
+          "registry_version": "v1.0.1"
+        },
+        {
+          "registry": "maven",
+          "name": "vn.hitechcloud:crm-sdk",
+          "path": "sdk/java/pom.xml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "npm",
+          "name": "@hitechcloudvn/crm-sdk",
+          "path": "sdk/nodejs/package.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "packagist",
+          "name": "hitechcloudvn/crm-sdk",
+          "path": "sdk/php/composer.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "pypi",
+          "name": "hitechcloud-crm",
+          "path": "sdk/python/pyproject.toml",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-datacenter-laravel",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-datacenter-laravel",
+      "category": "framework-laravel",
+      "latest_release": "v0.1.1",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/datacenter-laravel",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.1"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-datacenter-sdk",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-datacenter-sdk",
+      "category": "sdk-product",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/datacenter-sdk",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "nuget",
+          "name": "HiTechCloud.Datacenter",
+          "path": "csharp/src/HiTechCloud.Datacenter/HiTechCloud.Datacenter.csproj",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-datacenter-sdk/go",
+          "path": "go/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "maven",
+          "name": "vn.hitechcloud:hitechcloud-datacenter",
+          "path": "java/pom.xml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "pypi",
+          "name": "hitechcloud-datacenter",
+          "path": "python/pyproject.toml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "rubygems",
+          "name": "hitechcloud-datacenter",
+          "path": "ruby/hitechcloud-datacenter.gemspec",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "crates.io",
+          "name": "hitechcloud-datacenter",
+          "path": "rust/Cargo.toml",
+          "published": true,
+          "registry_version": "0.1.0"
+        },
+        {
+          "registry": "npm",
+          "name": "hitechcloud-datacenter",
+          "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-domain-laravel",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-domain-laravel",
+      "category": "framework-laravel",
+      "latest_release": "v0.1.1",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/domain-laravel",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.1"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-domain-sdk",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-domain-sdk",
+      "category": "sdk-product",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/domain-sdk",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "nuget",
+          "name": "HiTechCloud.Domain",
+          "path": "csharp/src/HiTechCloud.Domain/HiTechCloud.Domain.csproj",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-domain-sdk/go",
+          "path": "go/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "maven",
+          "name": "vn.hitechcloud:hitechcloud-domain",
+          "path": "java/pom.xml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "pypi",
+          "name": "hitechcloud-domain",
+          "path": "python/pyproject.toml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "rubygems",
+          "name": "hitechcloud-domain",
+          "path": "ruby/hitechcloud-domain.gemspec",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "crates.io",
+          "name": "hitechcloud-domain",
+          "path": "rust/Cargo.toml",
+          "published": true,
+          "registry_version": "0.1.0"
+        },
+        {
+          "registry": "npm",
+          "name": "hitechcloud-domain",
+          "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-einvoice-laravel",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-einvoice-laravel",
+      "category": "framework-laravel",
+      "latest_release": "v0.1.1",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/einvoice-laravel",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.1"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-einvoice-sdk",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-einvoice-sdk",
+      "category": "sdk-product",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/einvoice-sdk",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "nuget",
+          "name": "HiTechCloud.Einvoice",
+          "path": "csharp/src/HiTechCloud.Einvoice/HiTechCloud.Einvoice.csproj",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-einvoice-sdk/go",
+          "path": "go/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "maven",
+          "name": "vn.hitechcloud:hitechcloud-einvoice",
+          "path": "java/pom.xml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "pypi",
+          "name": "hitechcloud-einvoice",
+          "path": "python/pyproject.toml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "rubygems",
+          "name": "hitechcloud-einvoice",
+          "path": "ruby/hitechcloud-einvoice.gemspec",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "crates.io",
+          "name": "hitechcloud-einvoice",
+          "path": "rust/Cargo.toml",
+          "published": true,
+          "registry_version": "0.1.0"
+        },
+        {
+          "registry": "npm",
+          "name": "hitechcloud-einvoice",
+          "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-ekyc-ios-sdk",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-ekyc-ios-sdk",
+      "category": "sdk-product",
+      "latest_release": "v1.0.0",
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-ekyc-laravel",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-ekyc-laravel",
+      "category": "framework-laravel",
+      "latest_release": "v0.1.1",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/ekyc-laravel",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.1"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-ekyc-sdk",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-ekyc-sdk",
+      "category": "sdk-product",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/ekyc-sdk",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "nuget",
+          "name": "HiTechCloud.Ekyc",
+          "path": "csharp/src/HiTechCloud.Ekyc/HiTechCloud.Ekyc.csproj",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-ekyc-sdk/go",
+          "path": "go/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "maven",
+          "name": "vn.hitechcloud:hitechcloud-ekyc",
+          "path": "java/pom.xml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "pypi",
+          "name": "hitechcloud-ekyc",
+          "path": "python/pyproject.toml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "rubygems",
+          "name": "hitechcloud-ekyc",
+          "path": "ruby/hitechcloud-ekyc.gemspec",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "crates.io",
+          "name": "hitechcloud-ekyc",
+          "path": "rust/Cargo.toml",
+          "published": true,
+          "registry_version": "0.1.0"
+        },
+        {
+          "registry": "npm",
+          "name": "hitechcloud-ekyc",
+          "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-fossbilling-cloudserver",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-fossbilling-cloudserver",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/fossbilling-cloudserver",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-fossbilling-core",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-fossbilling-core",
+      "category": "reseller-module",
+      "latest_release": "v0.1.1",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/fossbilling-core",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.1"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-fossbilling-dedicated",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-fossbilling-dedicated",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/fossbilling-dedicated",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-fossbilling-dns",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-fossbilling-dns",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/fossbilling-dns",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-fossbilling-domains",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-fossbilling-domains",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/fossbilling-domains",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-fossbilling-gpu",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-fossbilling-gpu",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/fossbilling-gpu",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-fossbilling-hostingemail",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-fossbilling-hostingemail",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/fossbilling-hostingemail",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-fossbilling-licenses",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-fossbilling-licenses",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/fossbilling-licenses",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-fossbilling-services",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-fossbilling-services",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/fossbilling-services",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-fossbilling-ssl",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-fossbilling-ssl",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/fossbilling-ssl",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-fossbilling-storage",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-fossbilling-storage",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/fossbilling-storage",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-go-core",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-go-core",
+      "category": "framework",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-go-core/echo",
+          "path": "echo/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-go-core/fiber",
+          "path": "fiber/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-go-core/gin",
+          "path": "gin/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-go-core",
+          "path": "go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-gpu-laravel",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-gpu-laravel",
+      "category": "framework-laravel",
+      "latest_release": "v0.1.1",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/gpu-laravel",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.1"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-gpu-sdk",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-gpu-sdk",
+      "category": "sdk-product",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/gpu-sdk",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "nuget",
+          "name": "HiTechCloud.Gpu",
+          "path": "csharp/src/HiTechCloud.Gpu/HiTechCloud.Gpu.csproj",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-gpu-sdk/go",
+          "path": "go/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "maven",
+          "name": "vn.hitechcloud:hitechcloud-gpu",
+          "path": "java/pom.xml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "pypi",
+          "name": "hitechcloud-gpu",
+          "path": "python/pyproject.toml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "rubygems",
+          "name": "hitechcloud-gpu",
+          "path": "ruby/hitechcloud-gpu.gemspec",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "crates.io",
+          "name": "hitechcloud-gpu",
+          "path": "rust/Cargo.toml",
+          "published": true,
+          "registry_version": "0.1.0"
+        },
+        {
+          "registry": "npm",
+          "name": "hitechcloud-gpu",
+          "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-hostbill-cloud-server",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-hostbill-cloud-server",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-hostbill-core",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-hostbill-core",
+      "category": "reseller-module",
+      "latest_release": "v0.1.1",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/hostbill-reseller-core",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-hostbill-dedicated",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-hostbill-dedicated",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-hostbill-dns",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-hostbill-dns",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-hostbill-domains",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-hostbill-domains",
+      "category": "reseller-module",
+      "latest_release": "v0.1.1",
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-hostbill-gpu",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-hostbill-gpu",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-hostbill-hosting-email",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-hostbill-hosting-email",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-hostbill-licenses",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-hostbill-licenses",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-hostbill-services",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-hostbill-services",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-hostbill-ssl",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-hostbill-ssl",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-hostbill-storage",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-hostbill-storage",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-hosting-email-laravel",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-hosting-email-laravel",
+      "category": "framework-laravel",
+      "latest_release": "v0.1.1",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/hosting-email-laravel",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.1"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-hosting-email-sdk",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-hosting-email-sdk",
+      "category": "sdk-product",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/hosting-email-sdk",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "nuget",
+          "name": "HiTechCloud.HostingEmail",
+          "path": "csharp/src/HiTechCloud.HostingEmail/HiTechCloud.HostingEmail.csproj",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-hosting-email-sdk/go",
+          "path": "go/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "maven",
+          "name": "vn.hitechcloud:hitechcloud-hosting-email",
+          "path": "java/pom.xml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "pypi",
+          "name": "hitechcloud-hosting-email",
+          "path": "python/pyproject.toml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "rubygems",
+          "name": "hitechcloud-hosting-email",
+          "path": "ruby/hitechcloud-hosting-email.gemspec",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "crates.io",
+          "name": "hitechcloud-hosting-email",
+          "path": "rust/Cargo.toml",
+          "published": true,
+          "registry_version": "0.1.0"
+        },
+        {
+          "registry": "npm",
+          "name": "hitechcloud-hosting-email",
+          "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-id-laravel",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-id-laravel",
+      "category": "framework-laravel",
+      "latest_release": "v0.1.1",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/id-laravel",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.1"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-id-sdk",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-id-sdk",
+      "category": "sdk-product",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/id-sdk",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "nuget",
+          "name": "HiTechCloud.Id",
+          "path": "csharp/src/HiTechCloud.Id/HiTechCloud.Id.csproj",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-id-sdk/go",
+          "path": "go/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "maven",
+          "name": "vn.hitechcloud:hitechcloud-id",
+          "path": "java/pom.xml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "pypi",
+          "name": "hitechcloud-id",
+          "path": "python/pyproject.toml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "rubygems",
+          "name": "hitechcloud-id",
+          "path": "ruby/hitechcloud-id.gemspec",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "crates.io",
+          "name": "hitechcloud-id",
+          "path": "rust/Cargo.toml",
+          "published": true,
+          "registry_version": "0.1.0"
+        },
+        {
+          "registry": "npm",
+          "name": "hitechcloud-id",
+          "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-laravel-core",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-laravel-core",
+      "category": "framework-laravel",
+      "latest_release": "v0.1.1",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/laravel-core",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.1"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-legaldocs-laravel",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-legaldocs-laravel",
+      "category": "framework-laravel",
+      "latest_release": "v0.1.1",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/legaldocs-laravel",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.1"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-legaldocs-sdk",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-legaldocs-sdk",
+      "category": "sdk-product",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/legaldocs-sdk",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "nuget",
+          "name": "HiTechCloud.Legaldocs",
+          "path": "csharp/src/HiTechCloud.Legaldocs/HiTechCloud.Legaldocs.csproj",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-legaldocs-sdk/go",
+          "path": "go/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "maven",
+          "name": "vn.hitechcloud:hitechcloud-legaldocs",
+          "path": "java/pom.xml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "pypi",
+          "name": "hitechcloud-legaldocs",
+          "path": "python/pyproject.toml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "rubygems",
+          "name": "hitechcloud-legaldocs",
+          "path": "ruby/hitechcloud-legaldocs.gemspec",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "crates.io",
+          "name": "hitechcloud-legaldocs",
+          "path": "rust/Cargo.toml",
+          "published": true,
+          "registry_version": "0.1.0"
+        },
+        {
+          "registry": "npm",
+          "name": "hitechcloud-legaldocs",
+          "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-licensing-laravel",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-licensing-laravel",
+      "category": "framework-laravel",
+      "latest_release": "v0.1.1",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/licensing-laravel",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.1"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-licensing-sdk",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-licensing-sdk",
+      "category": "sdk-product",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/licensing-sdk",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "nuget",
+          "name": "HiTechCloud.Licensing",
+          "path": "csharp/src/HiTechCloud.Licensing/HiTechCloud.Licensing.csproj",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-licensing-sdk/go",
+          "path": "go/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "maven",
+          "name": "vn.hitechcloud:hitechcloud-licensing",
+          "path": "java/pom.xml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "pypi",
+          "name": "hitechcloud-licensing",
+          "path": "python/pyproject.toml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "rubygems",
+          "name": "hitechcloud-licensing",
+          "path": "ruby/hitechcloud-licensing.gemspec",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "crates.io",
+          "name": "hitechcloud-licensing",
+          "path": "rust/Cargo.toml",
+          "published": true,
+          "registry_version": "0.1.0"
+        },
+        {
+          "registry": "npm",
+          "name": "hitechcloud-licensing",
+          "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-mail-android",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-mail-android",
+      "category": "mail-and-distribution",
+      "latest_release": null,
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-mail-desktop",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-mail-desktop",
+      "category": "mail-and-distribution",
+      "latest_release": "v0.1.88-hitechcloud.1",
+      "packages": [
+        {
+          "registry": "crates.io",
+          "name": "hitechcloud-mail",
+          "path": "Cargo.toml",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-mail-desktop-core",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-mail-desktop-core",
+      "category": "mail-and-distribution",
+      "latest_release": "v0.1.132-hitechcloud.1",
+      "packages": [
+        {
+          "registry": "swiftpm",
+          "name": "HiTechCloudMailFFI",
+          "path": "Package.swift",
+          "published": null,
+          "registry_version": null
+        },
+        {
+          "registry": "crates.io",
+          "name": "hitechcloud-mail-core",
+          "path": "crates/hitechcloud-mail-core/Cargo.toml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "crates.io",
+          "name": "hitechcloud-mail-ffi",
+          "path": "crates/hitechcloud-mail-ffi/Cargo.toml",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-mail-ios",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-mail-ios",
+      "category": "mail-and-distribution",
+      "latest_release": null,
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-mail-push",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-mail-push",
+      "category": "mail-and-distribution",
+      "latest_release": null,
+      "packages": [
+        {
+          "registry": "npm",
+          "name": "hitechcloud-mail-push",
+          "path": "package.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-managed-dns-laravel",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-managed-dns-laravel",
+      "category": "framework-laravel",
+      "latest_release": "v0.1.1",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/managed-dns-laravel",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.1"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-managed-dns-sdk",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-managed-dns-sdk",
+      "category": "sdk-product",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/managed-dns-sdk",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "nuget",
+          "name": "HiTechCloud.ManagedDns",
+          "path": "csharp/src/HiTechCloud.ManagedDns/HiTechCloud.ManagedDns.csproj",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-managed-dns-sdk/go",
+          "path": "go/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "maven",
+          "name": "vn.hitechcloud:hitechcloud-managed-dns",
+          "path": "java/pom.xml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "pypi",
+          "name": "hitechcloud-managed-dns",
+          "path": "python/pyproject.toml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "rubygems",
+          "name": "hitechcloud-managed-dns",
+          "path": "ruby/hitechcloud-managed-dns.gemspec",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "crates.io",
+          "name": "hitechcloud-managed-dns",
+          "path": "rust/Cargo.toml",
+          "published": true,
+          "registry_version": "0.1.0"
+        },
+        {
+          "registry": "npm",
+          "name": "hitechcloud-managed-dns",
+          "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-managed-services-laravel",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-managed-services-laravel",
+      "category": "framework-laravel",
+      "latest_release": "v0.1.1",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/managed-services-laravel",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.1"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-managed-services-sdk",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-managed-services-sdk",
+      "category": "sdk-product",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/managed-services-sdk",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "nuget",
+          "name": "HiTechCloud.ManagedServices",
+          "path": "csharp/src/HiTechCloud.ManagedServices/HiTechCloud.ManagedServices.csproj",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-managed-services-sdk/go",
+          "path": "go/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "maven",
+          "name": "vn.hitechcloud:hitechcloud-managed-services",
+          "path": "java/pom.xml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "pypi",
+          "name": "hitechcloud-managed-services",
+          "path": "python/pyproject.toml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "rubygems",
+          "name": "hitechcloud-managed-services",
+          "path": "ruby/hitechcloud-managed-services.gemspec",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "crates.io",
+          "name": "hitechcloud-managed-services",
+          "path": "rust/Cargo.toml",
+          "published": true,
+          "registry_version": "0.1.0"
+        },
+        {
+          "registry": "npm",
+          "name": "hitechcloud-managed-services",
+          "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-network-laravel",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-network-laravel",
+      "category": "framework-laravel",
+      "latest_release": "v0.1.1",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/network-laravel",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.1"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-network-sdk",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-network-sdk",
+      "category": "sdk-product",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/network-sdk",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "nuget",
+          "name": "HiTechCloud.Network",
+          "path": "csharp/src/HiTechCloud.Network/HiTechCloud.Network.csproj",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-network-sdk/go",
+          "path": "go/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "maven",
+          "name": "vn.hitechcloud:hitechcloud-network",
+          "path": "java/pom.xml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "pypi",
+          "name": "hitechcloud-network",
+          "path": "python/pyproject.toml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "rubygems",
+          "name": "hitechcloud-network",
+          "path": "ruby/hitechcloud-network.gemspec",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "crates.io",
+          "name": "hitechcloud-network",
+          "path": "rust/Cargo.toml",
+          "published": true,
+          "registry_version": "0.1.0"
+        },
+        {
+          "registry": "npm",
+          "name": "hitechcloud-network",
+          "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-omnichannel-sdk",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-omnichannel-sdk",
+      "category": "sdk-product",
+      "latest_release": "v1.0.0",
+      "packages": [
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-omnichannel-sdk/sdk/go",
+          "path": "sdk/go/go.mod",
+          "published": true,
+          "registry_version": "v1.0.0"
+        },
+        {
+          "registry": "maven",
+          "name": "vn.hitechcloud:omnichannel-sdk",
+          "path": "sdk/java/pom.xml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "npm",
+          "name": "@hitechcloudvn/omnichannel-sdk",
+          "path": "sdk/nodejs/package.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "packagist",
+          "name": "hitechcloudvn/omnichannel-sdk",
+          "path": "sdk/php/composer.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "pypi",
+          "name": "hitechcloud-omnichannel",
+          "path": "sdk/python/pyproject.toml",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-payconnect-go-web",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-payconnect-go-web",
+      "category": "framework",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-payconnect-go-web/echo",
+          "path": "echo/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-payconnect-go-web/fiber",
+          "path": "fiber/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-payconnect-go-web/gin",
+          "path": "gin/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-payconnect-go-web",
+          "path": "go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-payconnect-laravel",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-payconnect-laravel",
+      "category": "framework-laravel",
+      "latest_release": "v0.1.1",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/payconnect-laravel",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.1"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-payconnect-rust-web",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-payconnect-rust-web",
+      "category": "framework",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "crates.io",
+          "name": "hitechcloud-payconnect-web",
+          "path": "Cargo.toml",
+          "published": true,
+          "registry_version": "0.1.0"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-payconnect-sdk",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-payconnect-sdk",
+      "category": "sdk-product",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/payconnect-sdk",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "nuget",
+          "name": "HiTechCloud.Payconnect",
+          "path": "csharp/src/HiTechCloud.Payconnect/HiTechCloud.Payconnect.csproj",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-payconnect-sdk/go",
+          "path": "go/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "maven",
+          "name": "vn.hitechcloud:hitechcloud-payconnect",
+          "path": "java/pom.xml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "pypi",
+          "name": "hitechcloud-payconnect",
+          "path": "python/pyproject.toml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "rubygems",
+          "name": "hitechcloud-payconnect",
+          "path": "ruby/hitechcloud-payconnect.gemspec",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "crates.io",
+          "name": "hitechcloud-payconnect",
+          "path": "rust/Cargo.toml",
+          "published": true,
+          "registry_version": "0.1.0"
+        },
+        {
+          "registry": "npm",
+          "name": "hitechcloud-payconnect",
+          "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-paymenter-cloudserver",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-paymenter-cloudserver",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/paymenter-cloudserver",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-paymenter-core",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-paymenter-core",
+      "category": "reseller-module",
+      "latest_release": "v0.1.1",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/paymenter-core",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.1"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-paymenter-dedicated",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-paymenter-dedicated",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/paymenter-dedicated",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-paymenter-dns",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-paymenter-dns",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/paymenter-dns",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-paymenter-gpu",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-paymenter-gpu",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/paymenter-gpu",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-paymenter-hostingemail",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-paymenter-hostingemail",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/paymenter-hostingemail",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-paymenter-licenses",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-paymenter-licenses",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/paymenter-licenses",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-paymenter-services",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-paymenter-services",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/paymenter-services",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-paymenter-ssl",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-paymenter-ssl",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/paymenter-ssl",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-paymenter-storage",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-paymenter-storage",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/paymenter-storage",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-pdp-laravel",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-pdp-laravel",
+      "category": "framework-laravel",
+      "latest_release": "v0.1.1",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/pdp-laravel",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.1"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-pdp-sdk",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-pdp-sdk",
+      "category": "sdk-product",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/pdp-sdk",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "nuget",
+          "name": "HiTechCloud.Pdp",
+          "path": "csharp/src/HiTechCloud.Pdp/HiTechCloud.Pdp.csproj",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-pdp-sdk/go",
+          "path": "go/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "maven",
+          "name": "vn.hitechcloud:hitechcloud-pdp",
+          "path": "java/pom.xml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "pypi",
+          "name": "hitechcloud-pdp",
+          "path": "python/pyproject.toml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "rubygems",
+          "name": "hitechcloud-pdp",
+          "path": "ruby/hitechcloud-pdp.gemspec",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "crates.io",
+          "name": "hitechcloud-pdp",
+          "path": "rust/Cargo.toml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "npm",
+          "name": "hitechcloud-pdp",
+          "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-pki-laravel",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-pki-laravel",
+      "category": "framework-laravel",
+      "latest_release": "v0.1.1",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/pki-laravel",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.1"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-pki-sdk",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-pki-sdk",
+      "category": "sdk-product",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/pki-sdk",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "nuget",
+          "name": "HiTechCloud.Pki",
+          "path": "csharp/src/HiTechCloud.Pki/HiTechCloud.Pki.csproj",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-pki-sdk/go",
+          "path": "go/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "maven",
+          "name": "vn.hitechcloud:hitechcloud-pki",
+          "path": "java/pom.xml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "pypi",
+          "name": "hitechcloud-pki",
+          "path": "python/pyproject.toml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "rubygems",
+          "name": "hitechcloud-pki",
+          "path": "ruby/hitechcloud-pki.gemspec",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "crates.io",
+          "name": "hitechcloud-pki",
+          "path": "rust/Cargo.toml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "npm",
+          "name": "hitechcloud-pki",
+          "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-rdap-laravel",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-rdap-laravel",
+      "category": "framework-laravel",
+      "latest_release": "v0.1.1",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/rdap-laravel",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.1"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-rdap-sdk",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-rdap-sdk",
+      "category": "sdk-product",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/rdap-sdk",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "nuget",
+          "name": "HiTechCloud.Rdap",
+          "path": "csharp/src/HiTechCloud.Rdap/HiTechCloud.Rdap.csproj",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-rdap-sdk/go",
+          "path": "go/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "maven",
+          "name": "vn.hitechcloud:hitechcloud-rdap",
+          "path": "java/pom.xml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "pypi",
+          "name": "hitechcloud-rdap",
+          "path": "python/pyproject.toml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "rubygems",
+          "name": "hitechcloud-rdap",
+          "path": "ruby/hitechcloud-rdap.gemspec",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "crates.io",
+          "name": "hitechcloud-rdap",
+          "path": "rust/Cargo.toml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "npm",
+          "name": "hitechcloud-rdap",
+          "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-registrar-go-web",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-registrar-go-web",
+      "category": "framework",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-registrar-go-web/echo",
+          "path": "echo/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-registrar-go-web/fiber",
+          "path": "fiber/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-registrar-go-web/gin",
+          "path": "gin/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-registrar-go-web",
+          "path": "go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-registrar-laravel",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-registrar-laravel",
+      "category": "framework-laravel",
+      "latest_release": "v0.1.1",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/registrar-laravel",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.1"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-registrar-rust-web",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-registrar-rust-web",
+      "category": "framework",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "crates.io",
+          "name": "hitechcloud-registrar-web",
+          "path": "Cargo.toml",
+          "published": true,
+          "registry_version": "0.1.0"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-registrar-sdk",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-registrar-sdk",
+      "category": "sdk-product",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/registrar-sdk",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "nuget",
+          "name": "HiTechCloud.Registrar",
+          "path": "csharp/src/HiTechCloud.Registrar/HiTechCloud.Registrar.csproj",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-registrar-sdk/go",
+          "path": "go/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "maven",
+          "name": "vn.hitechcloud:hitechcloud-registrar",
+          "path": "java/pom.xml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "pypi",
+          "name": "hitechcloud-registrar",
+          "path": "python/pyproject.toml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "rubygems",
+          "name": "hitechcloud-registrar",
+          "path": "ruby/hitechcloud-registrar.gemspec",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "crates.io",
+          "name": "hitechcloud-registrar",
+          "path": "rust/Cargo.toml",
+          "published": true,
+          "registry_version": "0.1.0"
+        },
+        {
+          "registry": "npm",
+          "name": "hitechcloud-registrar",
+          "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-reseller-php",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-reseller-php",
+      "category": "reseller-module",
+      "latest_release": "v0.1.2",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/reseller",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.2"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-rust-core",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-rust-core",
+      "category": "framework",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "crates.io",
+          "name": "hitechcloud-core",
+          "path": "Cargo.toml",
+          "published": true,
+          "registry_version": "0.1.0"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-sale-ai-sdk",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-sale-ai-sdk",
+      "category": "sdk-product",
+      "latest_release": "v1.0.1",
+      "packages": [
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-sale-ai-sdk/sdk/go",
+          "path": "sdk/go/go.mod",
+          "published": true,
+          "registry_version": "v1.0.1"
+        },
+        {
+          "registry": "maven",
+          "name": "vn.hitechcloud:sale-ai-sdk",
+          "path": "sdk/java/pom.xml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "npm",
+          "name": "@hitechcloudvn/sale-ai-sdk",
+          "path": "sdk/nodejs/package.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "packagist",
+          "name": "hitechcloudvn/sale-ai-sdk",
+          "path": "sdk/php/composer.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "pypi",
+          "name": "hitechcloud-sale-ai",
+          "path": "sdk/python/pyproject.toml",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-sdk",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-sdk",
+      "category": "sdk-core",
+      "latest_release": "v2.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/sdk",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v2.1.0"
+        },
+        {
+          "registry": "nuget",
+          "name": "HiTechCloud.SDK",
+          "path": "sdk/csharp/HiTechCloud.SDK.csproj",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-sdk/sdk/go/v2",
+          "path": "sdk/go/go.mod",
+          "published": true,
+          "registry_version": "v2.1.0"
+        },
+        {
+          "registry": "maven",
+          "name": "vn.hitechcloud:hitechcloud-sdk",
+          "path": "sdk/java/pom.xml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "npm",
+          "name": "hitechcloud-sdk",
+          "path": "sdk/nodejs/package.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "pypi",
+          "name": "hitechcloud-sdk",
+          "path": "sdk/python/pyproject.toml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "rubygems",
+          "name": "hitechcloud",
+          "path": "sdk/ruby/hitechcloud.gemspec",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "crates.io",
+          "name": "hitechcloud-sdk",
+          "path": "sdk/rust/Cargo.toml",
+          "published": true,
+          "registry_version": "2.1.0"
+        },
+        {
+          "registry": "swiftpm",
+          "name": "HiTechCloudSDK",
+          "path": "sdk/swift/Package.swift",
+          "published": null,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-sender-go-web",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-sender-go-web",
+      "category": "framework",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-sender-go-web/echo",
+          "path": "echo/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-sender-go-web/fiber",
+          "path": "fiber/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-sender-go-web/gin",
+          "path": "gin/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-sender-go-web",
+          "path": "go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-sender-laravel",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-sender-laravel",
+      "category": "framework-laravel",
+      "latest_release": "v0.1.1",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/sender-laravel",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.1"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-sender-rust-web",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-sender-rust-web",
+      "category": "framework",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "crates.io",
+          "name": "hitechcloud-sender-web",
+          "path": "Cargo.toml",
+          "published": true,
+          "registry_version": "0.1.0"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-sender-sdk",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-sender-sdk",
+      "category": "sdk-product",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/sender-sdk",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "nuget",
+          "name": "HiTechCloud.Sender",
+          "path": "csharp/src/HiTechCloud.Sender/HiTechCloud.Sender.csproj",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-sender-sdk/go",
+          "path": "go/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "maven",
+          "name": "vn.hitechcloud:hitechcloud-sender",
+          "path": "java/pom.xml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "pypi",
+          "name": "hitechcloud-sender",
+          "path": "python/pyproject.toml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "rubygems",
+          "name": "hitechcloud-sender",
+          "path": "ruby/hitechcloud-sender.gemspec",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "crates.io",
+          "name": "hitechcloud-sender",
+          "path": "rust/Cargo.toml",
+          "published": true,
+          "registry_version": "0.1.0"
+        },
+        {
+          "registry": "npm",
+          "name": "hitechcloud-sender",
+          "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-software-licenses-laravel",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-software-licenses-laravel",
+      "category": "framework-laravel",
+      "latest_release": "v0.1.1",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/software-licenses-laravel",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.1"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-software-licenses-sdk",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-software-licenses-sdk",
+      "category": "sdk-product",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/software-licenses-sdk",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "nuget",
+          "name": "HiTechCloud.SoftwareLicenses",
+          "path": "csharp/src/HiTechCloud.SoftwareLicenses/HiTechCloud.SoftwareLicenses.csproj",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-software-licenses-sdk/go",
+          "path": "go/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "maven",
+          "name": "vn.hitechcloud:hitechcloud-software-licenses",
+          "path": "java/pom.xml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "pypi",
+          "name": "hitechcloud-software-licenses",
+          "path": "python/pyproject.toml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "rubygems",
+          "name": "hitechcloud-software-licenses",
+          "path": "ruby/hitechcloud-software-licenses.gemspec",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "crates.io",
+          "name": "hitechcloud-software-licenses",
+          "path": "rust/Cargo.toml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "npm",
+          "name": "hitechcloud-software-licenses",
+          "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-status-page-go-web",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-status-page-go-web",
+      "category": "framework",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-status-page-go-web/echo",
+          "path": "echo/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-status-page-go-web/fiber",
+          "path": "fiber/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-status-page-go-web/gin",
+          "path": "gin/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-status-page-go-web",
+          "path": "go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-status-page-laravel",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-status-page-laravel",
+      "category": "framework-laravel",
+      "latest_release": "v0.1.1",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/status-page-laravel",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.1"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-status-page-rust-web",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-status-page-rust-web",
+      "category": "framework",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "crates.io",
+          "name": "hitechcloud-status-page-web",
+          "path": "Cargo.toml",
+          "published": true,
+          "registry_version": "0.1.0"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-status-page-sdk",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-status-page-sdk",
+      "category": "sdk-product",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/status-page-sdk",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "nuget",
+          "name": "HiTechCloud.StatusPage",
+          "path": "csharp/src/HiTechCloud.StatusPage/HiTechCloud.StatusPage.csproj",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-status-page-sdk/go",
+          "path": "go/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "maven",
+          "name": "vn.hitechcloud:hitechcloud-status-page",
+          "path": "java/pom.xml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "pypi",
+          "name": "hitechcloud-status-page",
+          "path": "python/pyproject.toml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "rubygems",
+          "name": "hitechcloud-status-page",
+          "path": "ruby/hitechcloud-status-page.gemspec",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "crates.io",
+          "name": "hitechcloud-status-page",
+          "path": "rust/Cargo.toml",
+          "published": true,
+          "registry_version": "0.1.0"
+        },
+        {
+          "registry": "npm",
+          "name": "hitechcloud-status-page",
+          "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-storage-laravel",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-storage-laravel",
+      "category": "framework-laravel",
+      "latest_release": "v0.1.1",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/storage-laravel",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.1"
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-storage-sdk",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-storage-sdk",
+      "category": "sdk-product",
+      "latest_release": "v0.1.0",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/storage-sdk",
+          "path": "composer.json",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "nuget",
+          "name": "HiTechCloud.Storage",
+          "path": "csharp/src/HiTechCloud.Storage/HiTechCloud.Storage.csproj",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-storage-sdk/go",
+          "path": "go/go.mod",
+          "published": true,
+          "registry_version": "v0.1.0"
+        },
+        {
+          "registry": "maven",
+          "name": "vn.hitechcloud:hitechcloud-storage",
+          "path": "java/pom.xml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "pypi",
+          "name": "hitechcloud-storage",
+          "path": "python/pyproject.toml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "rubygems",
+          "name": "hitechcloud-storage",
+          "path": "ruby/hitechcloud-storage.gemspec",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "crates.io",
+          "name": "hitechcloud-storage",
+          "path": "rust/Cargo.toml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "npm",
+          "name": "hitechcloud-storage",
+          "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-tools-sdk",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-tools-sdk",
+      "category": "sdk-product",
+      "latest_release": "v1.1.0",
+      "packages": [
+        {
+          "registry": "nuget",
+          "name": "HiTechCloud.Tools",
+          "path": "sdk/csharp/HiTechCloud.Tools/HiTechCloud.Tools.csproj",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-tools-sdk/sdk/go",
+          "path": "sdk/go/go.mod",
+          "published": true,
+          "registry_version": "v1.1.0"
+        },
+        {
+          "registry": "maven",
+          "name": "vn.hitechcloud:hitechcloud-tools-sdk",
+          "path": "sdk/java/pom.xml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "npm",
+          "name": "@hitechcloudvn/hitechcloud-tools-sdk",
+          "path": "sdk/nodejs/package.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/tools-sdk",
+          "path": "sdk/php/composer.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "pypi",
+          "name": "hitechcloud-tools-sdk",
+          "path": "sdk/python/pyproject.toml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "rubygems",
+          "name": "hitechcloud_tools",
+          "path": "sdk/ruby/hitechcloud_tools.gemspec",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "crates.io",
+          "name": "hitechcloud_tools_sdk",
+          "path": "sdk/rust/Cargo.toml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "swiftpm",
+          "name": "HiTechCloudSDK",
+          "path": "sdk/swift/Package.swift",
+          "published": null,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-vneid-sdk",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-vneid-sdk",
+      "category": "sdk-product",
+      "latest_release": "v1.0.0",
+      "packages": [
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-vneid-sdk/sdk/go",
+          "path": "sdk/go/go.mod",
+          "published": true,
+          "registry_version": "v1.0.0"
+        },
+        {
+          "registry": "maven",
+          "name": "vn.hitechcloud:vneid-sdk",
+          "path": "sdk/java/pom.xml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "npm",
+          "name": "@hitechcloudvn/vneid-sdk",
+          "path": "sdk/nodejs/package.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "packagist",
+          "name": "hitechcloudvn/vneid-sdk",
+          "path": "sdk/php/composer.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "pypi",
+          "name": "hitechcloud-vneid",
+          "path": "sdk/python/pyproject.toml",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-waf-sdk",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-waf-sdk",
+      "category": "sdk-product",
+      "latest_release": "v1.0.1",
+      "packages": [
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechcloud-waf-sdk/sdk/go",
+          "path": "sdk/go/go.mod",
+          "published": true,
+          "registry_version": "v1.0.1"
+        },
+        {
+          "registry": "maven",
+          "name": "vn.hitechcloud:waf-sdk",
+          "path": "sdk/java/pom.xml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "npm",
+          "name": "@hitechcloudvn/waf-sdk",
+          "path": "sdk/nodejs/package.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "packagist",
+          "name": "hitechcloudvn/waf-sdk",
+          "path": "sdk/php/composer.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "pypi",
+          "name": "hitechcloud-waf",
+          "path": "sdk/python/pyproject.toml",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-whmcs-cloud-server",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-whmcs-cloud-server",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-whmcs-core",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-whmcs-core",
+      "category": "reseller-module",
+      "latest_release": "v0.1.1",
+      "packages": [
+        {
+          "registry": "packagist",
+          "name": "hitechcloud/whmcs-reseller-core",
+          "path": "composer.json",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-whmcs-dedicated",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-whmcs-dedicated",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-whmcs-dns",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-whmcs-dns",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-whmcs-domains",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-whmcs-domains",
+      "category": "reseller-module",
+      "latest_release": "v0.1.1",
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-whmcs-gpu",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-whmcs-gpu",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-whmcs-hosting-email",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-whmcs-hosting-email",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-whmcs-licenses",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-whmcs-licenses",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-whmcs-services",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-whmcs-services",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-whmcs-ssl",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-whmcs-ssl",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-whmcs-storage",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-whmcs-storage",
+      "category": "reseller-module",
+      "latest_release": "v0.1.0",
+      "packages": []
+    },
+    {
+      "name": "hitechpos-sdk",
+      "url": "https://github.com/hitechcloudvn/hitechpos-sdk",
+      "category": "sdk-product",
+      "latest_release": "v1.0.1",
+      "packages": [
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/hitechpos-sdk/sdk/go",
+          "path": "sdk/go/go.mod",
+          "published": true,
+          "registry_version": "v1.0.1"
+        },
+        {
+          "registry": "maven",
+          "name": "vn.hitechcloud:hitechpos-sdk",
+          "path": "sdk/java/pom.xml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "npm",
+          "name": "@hitechcloudvn/hitechpos-sdk",
+          "path": "sdk/nodejs/package.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "packagist",
+          "name": "hitechcloudvn/hitechpos-sdk",
+          "path": "sdk/php/composer.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "pypi",
+          "name": "hitechpos",
+          "path": "sdk/python/pyproject.toml",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "terraform-provider-hitechcloud",
+      "url": "https://github.com/hitechcloudvn/terraform-provider-hitechcloud",
+      "category": "infrastructure-as-code",
+      "latest_release": "v1.2.2",
+      "packages": [
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/terraform-provider-hitechcloud",
+          "path": "go.mod",
+          "published": true,
+          "registry_version": "v1.2.2"
+        }
+      ]
+    },
+    {
+      "name": "vietqr-core-sdk",
+      "url": "https://github.com/hitechcloudvn/vietqr-core-sdk",
+      "category": "sdk-product",
+      "latest_release": "v1.0.0",
+      "packages": [
+        {
+          "registry": "swiftpm",
+          "name": "VietQR",
+          "path": "Package.swift",
+          "published": null,
+          "registry_version": null
+        },
+        {
+          "registry": "nuget",
+          "name": "VietQR.Core.SDK",
+          "path": "sdks/dotnet/VietQR.Core/VietQR.Core.csproj",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "go",
+          "name": "github.com/hitechcloudvn/vietqr-core-sdk/sdks/golang",
+          "path": "sdks/golang/go.mod",
+          "published": true,
+          "registry_version": "v1.0.0"
+        },
+        {
+          "registry": "maven",
+          "name": "io.vietqr:vietqr-core-sdk",
+          "path": "sdks/java/pom.xml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "npm",
+          "name": "@vietqr/core-sdk",
+          "path": "sdks/nodejs/package.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "packagist",
+          "name": "vietqr/core-sdk",
+          "path": "sdks/php/composer.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "pypi",
+          "name": "vietqr-core",
+          "path": "sdks/python/pyproject.toml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "rubygems",
+          "name": "vietqr",
+          "path": "sdks/ruby/vietqr.gemspec",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "crates.io",
+          "name": "vietqr",
+          "path": "sdks/rust/Cargo.toml",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "crates.io",
+          "name": "vietqr-gateway",
+          "path": "server/Cargo.toml",
+          "published": false,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "homebrew-tap",
+      "url": "https://github.com/hitechcloudvn/homebrew-tap",
+      "category": "mail-and-distribution",
+      "latest_release": null,
+      "packages": [
+        {
+          "registry": "homebrew",
+          "name": "hitechcloudvn/tap/hitechcloud-cli",
+          "path": "Formula/hitechcloud-cli.rb",
+          "published": true,
+          "registry_version": null
+        },
+        {
+          "registry": "homebrew-cask",
+          "name": "hitechcloudvn/tap/hitechcloud-mail",
+          "path": "Casks/hitechcloud-mail.rb",
+          "published": true,
+          "registry_version": null
+        }
+      ]
+    },
+    {
+      "name": "hitechcloud-skills",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-skills",
+      "category": "ai-client-plugin",
+      "latest_release": "v0.1.2",
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-codex",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-codex",
+      "category": "ai-client-plugin",
+      "latest_release": "v0.1.1",
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-chatgpt",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-chatgpt",
+      "category": "ai-client-plugin",
+      "latest_release": "v0.1.1",
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-gemini",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-gemini",
+      "category": "ai-client-plugin",
+      "latest_release": "v0.1.1",
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-adk",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-adk",
+      "category": "ai-client-plugin",
+      "latest_release": "v0.1.0",
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-copilot",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-copilot",
+      "category": "ai-client-plugin",
+      "latest_release": "v0.1.2",
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-copilot-studio",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-copilot-studio",
+      "category": "ai-client-plugin",
+      "latest_release": "v0.1.0",
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-kiro",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-kiro",
+      "category": "ai-client-plugin",
+      "latest_release": "v0.1.2",
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-cursor",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-cursor",
+      "category": "ai-client-plugin",
+      "latest_release": "v0.1.0",
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-windsurf",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-windsurf",
+      "category": "ai-client-plugin",
+      "latest_release": "v0.1.0",
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-cline",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-cline",
+      "category": "ai-client-plugin",
+      "latest_release": "v0.1.0",
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-roo",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-roo",
+      "category": "ai-client-plugin",
+      "latest_release": "v0.1.0",
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-continue",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-continue",
+      "category": "ai-client-plugin",
+      "latest_release": "v0.1.0",
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-zed",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-zed",
+      "category": "ai-client-plugin",
+      "latest_release": "v0.1.1",
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-neovim",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-neovim",
+      "category": "ai-client-plugin",
+      "latest_release": "v0.1.0",
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-jetbrains",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-jetbrains",
+      "category": "ai-client-plugin",
+      "latest_release": "v0.1.0",
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-vscode",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-vscode",
+      "category": "ai-client-plugin",
+      "latest_release": "v0.1.0",
+      "packages": []
+    },
+    {
+      "name": "hitechcloud-visualstudio",
+      "url": "https://github.com/hitechcloudvn/hitechcloud-visualstudio",
+      "category": "ai-client-plugin",
+      "latest_release": "v0.1.0",
+      "packages": []
+    }
+  ]
+}

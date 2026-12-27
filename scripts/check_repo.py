@@ -194,6 +194,24 @@ def check_links() -> None:
                 fail(f"{md.relative_to(ROOT)}: broken link '{target}'")
 
 
+def check_catalogue(skill_names: set[str]) -> None:
+    catalogue = load_json(ROOT / "catalogue.json")
+    if not isinstance(catalogue, dict):
+        return
+    for key in ("endpoints", "skills", "repositories"):
+        if key not in catalogue:
+            fail(f"catalogue.json: missing '{key}'")
+    listed = {s.get("name") for s in catalogue.get("skills", [])}
+    if listed != skill_names:
+        fail(f"catalogue.json: skills differ from the skills folder: {sorted(listed ^ skill_names)}")
+    for repo in catalogue.get("repositories", []):
+        if not str(repo.get("url", "")).startswith("https://github.com/hitechcloudvn/"):
+            fail(f"catalogue.json: repository {repo.get('name')!r} needs a github.com/hitechcloudvn URL")
+    llms = ROOT / "llms.txt"
+    if not llms.is_file() or not llms.read_text(encoding="utf-8").startswith("# "):
+        fail("llms.txt: missing or does not start with a '# ' title")
+
+
 def main() -> int:
     marketplace = load_json(MARKETPLACE)
     if isinstance(marketplace, dict):
@@ -206,6 +224,8 @@ def main() -> int:
             if not NAME_RE.match(str(entry.get("name", ""))):
                 fail(f"marketplace.json: bad plugin name {entry.get('name')!r}")
             check_plugin(entry)
+    skills_root = ROOT / "plugins" / "hitechcloud" / "skills"
+    check_catalogue({p.name for p in skills_root.iterdir() if p.is_dir()} if skills_root.is_dir() else set())
     check_links()
     if errors:
         for message in errors:

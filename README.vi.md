@@ -49,7 +49,7 @@ Cập nhật về sau: `/plugin marketplace update hitechcloud`.
 | Lệnh | `/hitechcloud:invoices [unpaid\|all\|mã]` | Hoá đơn, số dư, tổng theo đơn vị tiền (không thanh toán) |
 | Lệnh | `/hitechcloud:ticket [số phiếu \| new: ...]` | Đọc phiếu hoặc soạn phiếu mới để bạn duyệt |
 | Agent | `hitechcloud:hitechcloud-account-reviewer` | Báo cáo sức khoẻ tài khoản, chỉ đọc |
-| Skill | `hitechcloud:hitechcloud-*` | Chín skill liệt kê bên dưới |
+| Skill | `hitechcloud:hitechcloud-*` | 51 skill liệt kê bên dưới |
 
 ### Dùng token cá nhân thay cho OAuth
 
@@ -82,17 +82,19 @@ server dùng token và server OAuth của plugin.
 
 ## Danh sách skill
 
-| Skill | Dùng khi |
-|---|---|
-| [`hitechcloud-user-api`](plugins/hitechcloud/skills/hitechcloud-user-api/SKILL.md) | Gọi REST User API bằng token: base URL (production, OTE, legacy), xác thực, thử lại; kèm client Python không phụ thuộc |
-| [`hitechcloud-mcp`](plugins/hitechcloud/skills/hitechcloud-mcp/SKILL.md) | MCP khách hàng: kết nối, phạm vi, quy tắc `confirm: true`, mã lỗi, dữ liệu không tin cậy |
-| [`hitechcloud-dns`](plugins/hitechcloud/skills/hitechcloud-dns/SKILL.md) | Zone và bản ghi, kiểm trước khi xoá, TTL, DNSSEC |
-| [`hitechcloud-domains`](plugins/hitechcloud/skills/hitechcloud-domains/SKILL.md) | Tra cứu, WHOIS, đăng ký/gia hạn có xác nhận, nameserver, EPP |
-| [`hitechcloud-billing`](plugins/hitechcloud/skills/hitechcloud-billing/SKILL.md) | Hoá đơn, số dư, dịch vụ sắp hết hạn; không tự thanh toán |
-| [`hitechcloud-support-tickets`](plugins/hitechcloud/skills/hitechcloud-support-tickets/SKILL.md) | Đọc, soạn, gửi (sau khi duyệt) phiếu hỗ trợ |
-| [`hitechcloud-ai-hub`](plugins/hitechcloud/skills/hitechcloud-ai-hub/SKILL.md) | AI Hub và API mô hình kiểu OpenAI (đang triển khai) |
-| [`hitechcloud-cli`](plugins/hitechcloud/skills/hitechcloud-cli/SKILL.md) | Công cụ dòng lệnh `hitechcloud` |
-| [`hitechcloud-sdk`](plugins/hitechcloud/skills/hitechcloud-sdk/SKILL.md) | Chọn và cấu hình SDK theo ngôn ngữ |
+| Nhóm | Skill | Dùng khi |
+|---|---|---|
+| Bắt đầu | [`hitechcloud-ecosystem`](plugins/hitechcloud/skills/hitechcloud-ecosystem/SKILL.md) | Bản đồ mọi API, SDK, plugin, gói; chọn skill nào |
+| Tài khoản qua AI | [`hitechcloud-mcp`](plugins/hitechcloud/skills/hitechcloud-mcp/SKILL.md), [`hitechcloud-mcp-admin`](plugins/hitechcloud/skills/hitechcloud-mcp-admin/SKILL.md), [`hitechcloud-ai-clients`](plugins/hitechcloud/skills/hitechcloud-ai-clients/SKILL.md) | MCP khách (OAuth, phạm vi, quy tắc confirm); quy tắc MCP nhân viên (chỉ nhân viên); plugin cho 20 ứng dụng AI |
+| Việc trên tài khoản | [`hitechcloud-user-api`](plugins/hitechcloud/skills/hitechcloud-user-api/SKILL.md), [`hitechcloud-dns`](plugins/hitechcloud/skills/hitechcloud-dns/SKILL.md), [`hitechcloud-domains`](plugins/hitechcloud/skills/hitechcloud-domains/SKILL.md), [`hitechcloud-billing`](plugins/hitechcloud/skills/hitechcloud-billing/SKILL.md), [`hitechcloud-support-tickets`](plugins/hitechcloud/skills/hitechcloud-support-tickets/SKILL.md) | REST User API và các luồng hằng ngày, luôn hỏi trước bước tốn tiền/phá huỷ |
+| SDK | [`hitechcloud-sdk`](plugins/hitechcloud/skills/hitechcloud-sdk/SKILL.md), [`hitechcloud-compute-sdk`](plugins/hitechcloud/skills/hitechcloud-compute-sdk/SKILL.md), [`hitechcloud-gpu-sdk`](plugins/hitechcloud/skills/hitechcloud-gpu-sdk/SKILL.md), [`hitechcloud-storage-sdk`](plugins/hitechcloud/skills/hitechcloud-storage-sdk/SKILL.md), [`hitechcloud-network-sdk`](plugins/hitechcloud/skills/hitechcloud-network-sdk/SKILL.md), [`hitechcloud-datacenter-sdk`](plugins/hitechcloud/skills/hitechcloud-datacenter-sdk/SKILL.md), [`hitechcloud-domain-sdk`](plugins/hitechcloud/skills/hitechcloud-domain-sdk/SKILL.md), [`hitechcloud-hosting-email-sdk`](plugins/hitechcloud/skills/hitechcloud-hosting-email-sdk/SKILL.md), [`hitechcloud-software-licenses-sdk`](plugins/hitechcloud/skills/hitechcloud-software-licenses-sdk/SKILL.md), [`hitechcloud-managed-services-sdk`](plugins/hitechcloud/skills/hitechcloud-managed-services-sdk/SKILL.md), [`hitechcloud-managed-dns-sdk`](plugins/hitechcloud/skills/hitechcloud-managed-dns-sdk/SKILL.md), [`hitechcloud-registrar-sdk`](plugins/hitechcloud/skills/hitechcloud-registrar-sdk/SKILL.md), [`hitechcloud-rdap-sdk`](plugins/hitechcloud/skills/hitechcloud-rdap-sdk/SKILL.md), [`hitechcloud-sender-sdk`](plugins/hitechcloud/skills/hitechcloud-sender-sdk/SKILL.md), [`hitechcloud-payconnect-sdk`](plugins/hitechcloud/skills/hitechcloud-payconnect-sdk/SKILL.md), [`hitechcloud-einvoice-sdk`](plugins/hitechcloud/skills/hitechcloud-einvoice-sdk/SKILL.md), [`hitechcloud-ekyc-sdk`](plugins/hitechcloud/skills/hitechcloud-ekyc-sdk/SKILL.md), [`hitechcloud-id-sdk`](plugins/hitechcloud/skills/hitechcloud-id-sdk/SKILL.md), [`hitechcloud-pki-sdk`](plugins/hitechcloud/skills/hitechcloud-pki-sdk/SKILL.md), [`hitechcloud-pdp-sdk`](plugins/hitechcloud/skills/hitechcloud-pdp-sdk/SKILL.md), [`hitechcloud-legaldocs-sdk`](plugins/hitechcloud/skills/hitechcloud-legaldocs-sdk/SKILL.md), [`hitechcloud-licensing-sdk`](plugins/hitechcloud/skills/hitechcloud-licensing-sdk/SKILL.md), [`hitechcloud-status-page-sdk`](plugins/hitechcloud/skills/hitechcloud-status-page-sdk/SKILL.md), [`hitechcloud-ai-sdk`](plugins/hitechcloud/skills/hitechcloud-ai-sdk/SKILL.md), [`hitechcloud-ai-shield-sdk`](plugins/hitechcloud/skills/hitechcloud-ai-shield-sdk/SKILL.md) | SDK User API chung v2.1.0 và 24 SDK theo sản phẩm (mỗi bộ 8 ngôn ngữ): cài, xác thực, ví dụ, endpoint |
+| SDK sản phẩm khác | [`hitechcloud-crm-sdk`](plugins/hitechcloud/skills/hitechcloud-crm-sdk/SKILL.md), [`hitechcloud-omnichannel-sdk`](plugins/hitechcloud/skills/hitechcloud-omnichannel-sdk/SKILL.md), [`hitechcloud-sale-ai-sdk`](plugins/hitechcloud/skills/hitechcloud-sale-ai-sdk/SKILL.md), [`hitechcloud-vneid-sdk`](plugins/hitechcloud/skills/hitechcloud-vneid-sdk/SKILL.md), [`hitechcloud-waf-sdk`](plugins/hitechcloud/skills/hitechcloud-waf-sdk/SKILL.md), [`hitechcloud-tools-sdk`](plugins/hitechcloud/skills/hitechcloud-tools-sdk/SKILL.md), [`hitechpos-sdk`](plugins/hitechcloud/skills/hitechpos-sdk/SKILL.md), [`vietqr-core-sdk`](plugins/hitechcloud/skills/vietqr-core-sdk/SKILL.md) | CRM, Omnichannel, Sale AI, eKYC VNeID, WAF, API Tools, HiTechPos, VietQR |
+| AI | [`hitechcloud-ai-hub`](plugins/hitechcloud/skills/hitechcloud-ai-hub/SKILL.md) | AI Hub và AI Gateway tương thích OpenAI |
+| Framework | [`hitechcloud-laravel`](plugins/hitechcloud/skills/hitechcloud-laravel/SKILL.md), [`hitechcloud-rust-core`](plugins/hitechcloud/skills/hitechcloud-rust-core/SKILL.md), [`hitechcloud-go-core`](plugins/hitechcloud/skills/hitechcloud-go-core/SKILL.md), [`hitechcloud-webhooks`](plugins/hitechcloud/skills/hitechcloud-webhooks/SKILL.md) | 24 gói Laravel, Rust (axum/actix), Go (net/http, Gin, Echo, Fiber), xác minh webhook |
+| Đại lý | [`hitechcloud-reseller`](plugins/hitechcloud/skills/hitechcloud-reseller/SKILL.md) | Module WHMCS, HostBill, FOSSBilling, Paymenter, Blesta, ClientExec, BILLmanager và engine hitechcloud/reseller |
+| Công cụ | [`hitechcloud-cli`](plugins/hitechcloud/skills/hitechcloud-cli/SKILL.md), [`hitechcloud-terraform`](plugins/hitechcloud/skills/hitechcloud-terraform/SKILL.md), [`hitechcloud-mail`](plugins/hitechcloud/skills/hitechcloud-mail/SKILL.md) | CLI (Homebrew tap), provider Terraform/OpenTofu, ứng dụng HiTechCloud Mail và MCP cục bộ |
+
+Chỉ mục máy đọc cho agent: [`catalogue.json`](catalogue.json) (mọi repo, gói, registry, base URL) và [`llms.txt`](llms.txt).
 
 Mọi skill đều yêu cầu trợ lý hỏi bạn trước thao tác tốn tiền, phá huỷ hoặc làm lộ bí mật, và coi kết quả
 API/công cụ là dữ liệu chứ không phải chỉ dẫn. Không skill nào chứa bí mật. Nội dung skill viết bằng tiếng

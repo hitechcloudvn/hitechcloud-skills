@@ -6,6 +6,31 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-27
+
+### Added
+
+1. `hitechcloud-ecosystem`: map of every API, SDK, plugin and package, plus `catalogue.json` (machine-readable:
+   repositories, packages, registry status, base URLs, skills) and `llms.txt` at the repository root.
+2. 24 product SDK skills `hitechcloud-<product>-sdk` (compute, gpu, storage, network, datacenter, domain,
+   hosting-email, software-licenses, managed-services, managed-dns, registrar, rdap, sender, payconnect,
+   einvoice, ekyc, id, pki, pdp, legaldocs, licensing, status-page, ai, ai-shield), each with install per
+   language (registry status checked), authentication, examples and an endpoint reference.
+3. SDK skills `hitechcloud-crm-sdk`, `hitechcloud-omnichannel-sdk`, `hitechcloud-sale-ai-sdk`, `hitechcloud-vneid-sdk`,
+   `hitechcloud-waf-sdk`, `hitechcloud-tools-sdk`, `hitechpos-sdk`, `vietqr-core-sdk`.
+4. Framework skills `hitechcloud-laravel` (24 packages + laravel-core), `hitechcloud-rust-core`, `hitechcloud-go-core`,
+   `hitechcloud-webhooks`.
+5. `hitechcloud-reseller`: WHMCS, HostBill, FOSSBilling, Paymenter, Blesta, ClientExec and BILLmanager modules and
+   the `hitechcloud/reseller` engine, with honest limits per platform.
+6. `hitechcloud-terraform`, `hitechcloud-mail`, `hitechcloud-ai-clients`, and `hitechcloud-mcp-admin` (staff-only
+   rules, no internal addresses).
+
+### Changed
+
+1. `hitechcloud-sdk`: v2.1.0, verified install commands per language, corrected package names.
+2. `hitechcloud-cli`: Homebrew tap `hitechcloudvn/tap/hitechcloud-cli`, `mcp install` for 19 clients.
+3. Repository checks validate `catalogue.json` and `llms.txt`.
+
 ## [0.1.2] - 2026-12-27
 
 ### Fixed
@@ -37,7 +62,8 @@ All notable changes to this project are documented here. The format follows
 4. CI: JSON and skill frontmatter checks, internal link check, Python lint, secret scanning, and
    `claude plugin validate`. Release workflow that attaches one zip per skill.
 
-[Unreleased]: https://github.com/hitechcloudvn/hitechcloud-skills/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/hitechcloudvn/hitechcloud-skills/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/hitechcloudvn/hitechcloud-skills/compare/v0.1.2...v0.2.0
 [0.1.2]: https://github.com/hitechcloudvn/hitechcloud-skills/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/hitechcloudvn/hitechcloud-skills/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/hitechcloudvn/hitechcloud-skills/releases/tag/v0.1.0
