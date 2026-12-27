@@ -32,12 +32,12 @@ https://developers.hitechcloud.vn/cli). The command is `hitechcloud`.
 
 | Preset | Base URL |
 |---|---|
-| `production` (default) | `https://api.hitechcloud.vn` |
-| `ote` (sandbox) | `https://ote.hitechcloud.vn` |
-| `legacy` / `my` | `https://my.hitechcloud.vn/api` |
+| `production` (default) | `https://api.hitechcloud.vn/api` |
+| `ote` (sandbox) | `https://ote.hitechcloud.vn/api` |
+| `legacy` / `my` | `https://api.hitechcloud.vn/api` |
 
-`HITECHCLOUD_API_URL` overrides the preset. Until `api.hitechcloud.vn` is open, use
-`export HITECHCLOUD_API_URL=https://my.hitechcloud.vn/api`.
+`HITECHCLOUD_API_URL` overrides the preset. `legacy` / `my` are aliases of `production`
+(`https://my.hitechcloud.vn/api` redirects there).
 
 ## Usage pattern
 
@@ -53,5 +53,5 @@ https://developers.hitechcloud.vn/cli). The command is `hitechcloud`.
 CLI `hitechcloud` (repo hitechcloudvn/hitechcloud-cli). Kiểm bằng `hitechcloud --version`, xem lệnh bằng
 `hitechcloud --help` (tin vào help hơn tệp này). Đăng nhập mặc định bằng token cá nhân tạo ở
 my.hitechcloud.vn → **API & MCP** (`hitechcloud login`); CI dùng biến `HITECHCLOUD_TOKEN`. Base URL đặt
-bằng preset hoặc `HITECHCLOUD_API_URL` (tạm thời `https://my.hitechcloud.vn/api`). Lệnh tốn tiền/phá huỷ:
+bằng preset hoặc `HITECHCLOUD_API_URL` (production `https://api.hitechcloud.vn/api`). Lệnh tốn tiền/phá huỷ:
 cho người dùng xem lệnh và chờ đồng ý, không tự thêm cờ bỏ qua xác nhận.

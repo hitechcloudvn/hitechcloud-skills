@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- User API base URLs now include `/api` (`https://api.hitechcloud.vn/api`, `https://ote.hitechcloud.vn/api`)
+  in `hitechcloud_api.py` and the user-api, cli and sdk skills; `legacy` / `my` alias production.
+- Removed the temporary "use `https://my.hitechcloud.vn/api`" notes: api/ote are live and
+  `my.hitechcloud.vn/api` redirects (308) for external callers.
+
 ## [0.1.1] - 2026-12-27
 
 ### Changed

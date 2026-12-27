@@ -21,11 +21,10 @@ https://github.com/hitechcloudvn/hitechcloud-sdk.
 
 | Preset | Base URL | Notes |
 |---|---|---|
-| `production` (default) | `https://api.hitechcloud.vn` | Opening soon. Paths have **no** `/api` prefix: `GET https://api.hitechcloud.vn/details` |
-| `ote` | `https://ote.hitechcloud.vn` | Sandbox with sample data (opening soon). Public demo account is printed on developers.hitechcloud.vn |
-| `legacy` / `my` | `https://my.hitechcloud.vn/api` | Live today: `POST https://my.hitechcloud.vn/api/login` |
+| `production` (default) | `https://api.hitechcloud.vn/api` | Real account. The `/api` prefix is part of the base URL; paths never repeat it: `GET https://api.hitechcloud.vn/api/details` |
+| `ote` | `https://ote.hitechcloud.vn/api` | Sandbox with sample data. Public demo account is printed on developers.hitechcloud.vn |
+| `legacy` / `my` | `https://api.hitechcloud.vn/api` | Alias of `production` (`https://my.hitechcloud.vn/api` redirects 308 there) |
 
-Until `api.hitechcloud.vn` is open, set `HITECHCLOUD_API_URL=https://my.hitechcloud.vn/api`.
 Always let `HITECHCLOUD_API_URL` override any preset. The OpenAPI file uses `/api/...` paths; drop that
 prefix when joining with the base URLs above.
 
@@ -64,7 +63,7 @@ More endpoints by area: [references/endpoints.md](references/endpoints.md).
 
 ```bash
 export HITECHCLOUD_TOKEN=...            # set by the user, not by you
-export HITECHCLOUD_API_URL=https://my.hitechcloud.vn/api   # until api.hitechcloud.vn opens
+export HITECHCLOUD_API_URL=https://api.hitechcloud.vn/api   # OTE: https://ote.hitechcloud.vn/api
 python3 scripts/hitechcloud_api.py GET /service
 python3 scripts/hitechcloud_api.py --env ote GET /domain
 ```
@@ -95,8 +94,8 @@ refuses any write method unless `--yes` is passed.
 ## Tóm tắt tiếng Việt
 
 Skill gọi **User API** của HiTechCloud (REST JSON của cổng my.hitechcloud.vn). Base URL: production
-`https://api.hitechcloud.vn` (sắp mở, không có tiền tố `/api`), OTE `https://ote.hitechcloud.vn`
-(sandbox, sắp mở), đang chạy hôm nay `https://my.hitechcloud.vn/api`; biến `HITECHCLOUD_API_URL` ghi đè.
+`https://api.hitechcloud.vn/api` (đường dẫn không lặp lại tiền tố `/api`), OTE `https://ote.hitechcloud.vn/api`
+(sandbox); biến `HITECHCLOUD_API_URL` ghi đè.
 Xác thực `Authorization: Bearer`: token cá nhân tạo ở my.hitechcloud.vn → **API & MCP** (đọc từ biến
 `HITECHCLOUD_TOKEN`) hoặc JWT từ `POST /login` (2FA: làm theo phản hồi của máy chủ). 429/503 có
 `Retry-After`, chỉ tự thử lại GET. Luôn hỏi người dùng trước thao tác tốn tiền, phá huỷ hoặc lộ bí mật;

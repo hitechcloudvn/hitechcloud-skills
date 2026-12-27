@@ -26,10 +26,10 @@ import urllib.error
 import urllib.request
 
 PRESETS = {
-    "production": "https://api.hitechcloud.vn",
-    "ote": "https://ote.hitechcloud.vn",
-    "legacy": "https://my.hitechcloud.vn/api",
-    "my": "https://my.hitechcloud.vn/api",
+    "production": "https://api.hitechcloud.vn/api",
+    "ote": "https://ote.hitechcloud.vn/api",
+    "legacy": "https://api.hitechcloud.vn/api",
+    "my": "https://api.hitechcloud.vn/api",
 }
 SAFE_METHODS = {"GET", "HEAD"}
 USER_AGENT = "hitechcloud-skills/0.1.0 (+https://github.com/hitechcloudvn/hitechcloud-skills)"
