@@ -71,12 +71,13 @@ server: confirm with the user which server it is before running it.
 The old command `curl -sSL https://hitechcloud.org` no longer works: always give the
 `get.panel.hitechcloud.vn` command above.
 
-### New release signing key (Panel 4.3.2)
+### New release signing key (from Panel 4.3.2, being released)
 
-From Panel 4.3.2 the CLI's built-in updater trusts a new Ed25519 release key, `a75d0fef44427f5c`. The
+From Panel 4.3.2 (being released in hitechcloud-panel-releases as `panel-v4.3.2` / `cli-v4.3.2`; check
+that the release exists before quoting it as the latest) the CLI's built-in updater trusts a new Ed25519 release key, `a75d0fef44427f5c`. The
 previous key `e36116ab8dcff9ab` was lost and is no longer used, so servers running `hitechcloudcli`
-4.0.1 to 4.3.1 cannot update themselves to 4.3.2: run the install command above once on each of them
-(it moves the server to 4.3.2); later updates work normally again. Treat
+4.0.1 to 4.3.1 cannot update themselves to 4.3.2: once 4.3.2 is published, run the install command above
+once on each of them (it installs the latest release); later updates work normally again. Treat
 anything signed with `e36116ab8dcff9ab` after this change as untrusted.
 
 ## Package repository
@@ -95,8 +96,8 @@ remains the supported way to set up a new server.
 
 ## Verify downloads
 
-Releases in hitechcloud-panel-releases are named `<component>-v<version>` (for example `panel-v4.3.2`,
-`cli-v4.3.2`). Each release carries `SHA256SUMS` and `SHA256SUMS.asc`, a detached GPG signature by
+Releases in hitechcloud-panel-releases are named `<component>-v<version>` (for example `panel-v4.3.1`,
+`cli-v4.3.1`). Each release carries `SHA256SUMS` and `SHA256SUMS.asc`, a detached GPG signature by
 **HiTechCloud Release Signing**, fingerprint `9A8B5A338EF9F1E58AD25368B005666BC054D302`
 (`9A8B 5A33 8EF9 F1E5 8AD2  5368 B005 666B C054 D302`).
 
@@ -141,7 +142,7 @@ Cài đặt (root, máy chủ Linux mới): `bash <(curl -fsSL https://get.panel
 cùng script `install.sh` trong repo, tự kiểm chữ ký GPG và Ed25519 cùng checksum trước khi chạy); lệnh cũ
 `curl -sSL https://hitechcloud.org` đã bỏ, hitechcloud.org khai tử (chỉ còn `mirrors.hitechcloud.org` để máy chủ
 tải bản phát hành). Từ Panel 4.3.2 khoá ký Ed25519 mới là `a75d0fef44427f5c` (khoá cũ `e36116ab8dcff9ab` đã mất):
-máy đang chạy CLI 4.0.1 đến 4.3.1 phải chạy lại lệnh cài một lần để lên 4.3.2. Kho gói RPM/DEB:
+máy đang chạy CLI 4.0.1 đến 4.3.1 phải chạy lại lệnh cài một lần để lên 4.3.2 (bản 4.3.2 đang phát hành). Kho gói RPM/DEB:
 https://packages.hitechcloud.org (el8/9/10, bookworm/jammy/noble, `index.json`, tệp `.repo`/`.list` mẫu,
 `RPM-GPG-KEY-hitechcloud`). Tài liệu https://panel.hitechcloud.vn/docs/; bản build công khai ở
 https://github.com/hitechcloudvn/hitechcloud-panel-releases, luôn kiểm `SHA256SUMS` và chữ ký GPG
