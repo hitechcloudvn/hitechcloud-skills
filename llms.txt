@@ -230,19 +230,19 @@ Base URLs: User API https://api.hitechcloud.vn/api (sandbox OTE https://ote.hite
 
 ## AI client plugins
 
-- [hitechcloud-skills](https://github.com/hitechcloudvn/hitechcloud-skills): release v0.3.0
-- [hitechcloud-codex](https://github.com/hitechcloudvn/hitechcloud-codex): release v0.3.0
-- [hitechcloud-chatgpt](https://github.com/hitechcloudvn/hitechcloud-chatgpt): release v0.3.0
-- [hitechcloud-gemini](https://github.com/hitechcloudvn/hitechcloud-gemini): release v0.3.0
+- [hitechcloud-skills](https://github.com/hitechcloudvn/hitechcloud-skills): release v0.3.1
+- [hitechcloud-codex](https://github.com/hitechcloudvn/hitechcloud-codex): release v0.3.1
+- [hitechcloud-chatgpt](https://github.com/hitechcloudvn/hitechcloud-chatgpt): release v0.3.1
+- [hitechcloud-gemini](https://github.com/hitechcloudvn/hitechcloud-gemini): release v0.3.1
 - [hitechcloud-adk](https://github.com/hitechcloudvn/hitechcloud-adk): release v0.1.0
-- [hitechcloud-copilot](https://github.com/hitechcloudvn/hitechcloud-copilot): release v0.3.0
+- [hitechcloud-copilot](https://github.com/hitechcloudvn/hitechcloud-copilot): release v0.3.1
 - [hitechcloud-copilot-studio](https://github.com/hitechcloudvn/hitechcloud-copilot-studio): release v0.1.0
-- [hitechcloud-kiro](https://github.com/hitechcloudvn/hitechcloud-kiro): release v0.3.0
-- [hitechcloud-cursor](https://github.com/hitechcloudvn/hitechcloud-cursor): release v0.3.0
-- [hitechcloud-windsurf](https://github.com/hitechcloudvn/hitechcloud-windsurf): release v0.3.0
-- [hitechcloud-cline](https://github.com/hitechcloudvn/hitechcloud-cline): release v0.3.0
-- [hitechcloud-roo](https://github.com/hitechcloudvn/hitechcloud-roo): release v0.3.0
-- [hitechcloud-continue](https://github.com/hitechcloudvn/hitechcloud-continue): release v0.3.0
+- [hitechcloud-kiro](https://github.com/hitechcloudvn/hitechcloud-kiro): release v0.3.1
+- [hitechcloud-cursor](https://github.com/hitechcloudvn/hitechcloud-cursor): release v0.3.1
+- [hitechcloud-windsurf](https://github.com/hitechcloudvn/hitechcloud-windsurf): release v0.3.1
+- [hitechcloud-cline](https://github.com/hitechcloudvn/hitechcloud-cline): release v0.3.1
+- [hitechcloud-roo](https://github.com/hitechcloudvn/hitechcloud-roo): release v0.3.1
+- [hitechcloud-continue](https://github.com/hitechcloudvn/hitechcloud-continue): release v0.3.1
 - [hitechcloud-zed](https://github.com/hitechcloudvn/hitechcloud-zed): release v0.1.1
 - [hitechcloud-neovim](https://github.com/hitechcloudvn/hitechcloud-neovim): release v0.1.0
 - [hitechcloud-jetbrains](https://github.com/hitechcloudvn/hitechcloud-jetbrains): release v0.1.0
@@ -261,6 +261,7 @@ Base URLs: User API https://api.hitechcloud.vn/api (sandbox OTE https://ote.hite
 
 - [HiTechCloud Panel](https://panel.hitechcloud.vn): hosting control panel for Linux servers; docs https://panel.hitechcloud.vn/docs/, demo https://panel.hitechcloud.vn/demo/
 - Plans: Community free (3 accounts, 50 domains); Enterprise 290.000đ/month or 2.900.000đ/year, 30-day trial; Enterprise NOC 190.000đ/IP/month. Order: https://my.hitechcloud.vn/cart/hitechcloud-panel/
+- Install (root, fresh Linux server): `bash <(curl -fsSL https://get.panel.hitechcloud.vn)` (serves install.sh of hitechcloud-panel-releases; verifies GPG signature and checksums before running)
 - Activate a licence on the server: `hitechcloudcli license <key>`
 - [hitechcloud-panel-releases](https://github.com/hitechcloudvn/hitechcloud-panel-releases): built packages, releases `<component>-v<version>` with SHA256SUMS and SHA256SUMS.asc (GPG fingerprint 9A8B5A338EF9F1E58AD25368B005666BC054D302)
 
