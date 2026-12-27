@@ -29,12 +29,12 @@ Source, examples and `openapi.json`: https://github.com/hitechcloudvn/hitechclou
 
 | Setting | Value |
 |---|---|
-| Base URL | `https://api.hitechcloud.vn` (production), `https://ote.hitechcloud.vn` (sandbox), `https://my.hitechcloud.vn/api` (live today) |
+| Base URL | `https://api.hitechcloud.vn/api` (production), `https://ote.hitechcloud.vn/api` (sandbox) |
 | Override | environment variable `HITECHCLOUD_API_URL` |
 | Token | personal access token from my.hitechcloud.vn → **API & MCP**, read from `HITECHCLOUD_TOKEN` |
 | Retries | GET/idempotent only, on 429/503 honouring `Retry-After`, exponential backoff with jitter, small cap |
 
-Until `api.hitechcloud.vn` opens, configure `https://my.hitechcloud.vn/api`.
+The `/api` prefix belongs to the base URL; endpoint paths never repeat it (`GET /details`).
 
 ## Code rules
 
@@ -47,7 +47,7 @@ Until `api.hitechcloud.vn` opens, configure `https://my.hitechcloud.vn/api`.
 ## Tóm tắt tiếng Việt
 
 Chọn SDK theo ngôn ngữ dự án từ repo hitechcloudvn/hitechcloud-sdk (bảng gói ở references/languages.md);
-xem README của từng SDK để có lệnh cài hiện hành. Cấu hình: base URL (production/OTE/tạm thời
-`https://my.hitechcloud.vn/api`, ghi đè bằng `HITECHCLOUD_API_URL`), token cá nhân đọc từ
+xem README của từng SDK để có lệnh cài hiện hành. Cấu hình: base URL (production
+`https://api.hitechcloud.vn/api`, OTE `https://ote.hitechcloud.vn/api`, ghi đè bằng `HITECHCLOUD_API_URL`), token cá nhân đọc từ
 `HITECHCLOUD_TOKEN`, chỉ tự thử lại GET khi 429/503. Không ghi cứng token; dùng OTE khi kiểm thử; hỏi
 người dùng trước khi chạy lệnh tốn tiền hoặc phá huỷ.
