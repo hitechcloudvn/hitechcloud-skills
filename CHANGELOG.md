@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-27
+
 ### Fixed
 
 - User API base URLs now include `/api` (`https://api.hitechcloud.vn/api`, `https://ote.hitechcloud.vn/api`)
@@ -35,6 +37,7 @@ All notable changes to this project are documented here. The format follows
 4. CI: JSON and skill frontmatter checks, internal link check, Python lint, secret scanning, and
    `claude plugin validate`. Release workflow that attaches one zip per skill.
 
-[Unreleased]: https://github.com/hitechcloudvn/hitechcloud-skills/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/hitechcloudvn/hitechcloud-skills/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/hitechcloudvn/hitechcloud-skills/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/hitechcloudvn/hitechcloud-skills/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/hitechcloudvn/hitechcloud-skills/releases/tag/v0.1.0
