@@ -68,7 +68,7 @@ access token from that variable instead. See the hitechcloud-ai-clients skill fo
 
 ## Tóm tắt tiếng Việt
 
-CLI `hitechcloud` (repo hitechcloudvn/hitechcloud-cli, v0.2.1). Cài: `brew install hitechcloudvn/tap/hitechcloud-cli`, `go install ...@latest` hoặc tải bản phát hành kèm checksums.txt. `hitechcloud mcp install <client>` nối trợ lý AI (19 client). Kiểm bằng `hitechcloud version`, xem lệnh bằng
+CLI `hitechcloud` (repo hitechcloudvn/hitechcloud-cli, v0.3.0; khác lệnh `hitechcloudcli` trên máy chủ HiTechCloud Panel, xem skill hitechcloud-panel). Cài: `brew install hitechcloudvn/tap/hitechcloud-cli`, `go install ...@latest` hoặc tải bản phát hành kèm checksums.txt. `hitechcloud mcp install <client>` nối trợ lý AI (19 client). Kiểm bằng `hitechcloud version`, xem lệnh bằng
 `hitechcloud --help` (tin vào help hơn tệp này). Đăng nhập mặc định bằng token cá nhân tạo ở
 my.hitechcloud.vn → **API & MCP** (`hitechcloud login`); CI dùng biến `HITECHCLOUD_TOKEN`. Base URL đặt
 bằng preset hoặc `HITECHCLOUD_API_URL` (production `https://api.hitechcloud.vn/api`). Lệnh tốn tiền/phá huỷ:
