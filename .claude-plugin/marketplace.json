@@ -9,7 +9,7 @@
     {
       "name": "hitechcloud",
       "source": "./plugins/hitechcloud",
-      "description": "Connect Claude Code to your HiTechCloud account through the customer MCP server (OAuth) and get slash commands plus Agent Skills covering account tasks, the User API, every HiTechCloud SDK, Laravel/Rust/Go, webhooks, reseller modules, Terraform, the CLI and AI clients.",
+      "description": "Connect Claude Code to your HiTechCloud account through the customer MCP server (OAuth) and get slash commands plus Agent Skills covering account tasks, the User API, every HiTechCloud SDK, Laravel/Rust/Go, webhooks, reseller modules, Terraform, the CLI, AI clients and HiTechCloud Panel.",
       "category": "cloud",
       "homepage": "https://developers.hitechcloud.vn/claude-plugin"
     }

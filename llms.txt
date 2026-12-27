@@ -2,7 +2,7 @@
 
 > Machine-readable entry point for AI agents: HiTechCloud APIs, SDKs, MCP servers, Agent Skills, plugins, CLI, Terraform provider and reseller modules. Full structured data: catalogue.json in this repository.
 
-Base URLs: User API https://api.hitechcloud.vn/api (sandbox OTE https://ote.hitechcloud.vn/api), customer MCP https://mcp.hitechcloud.vn/mcp (OAuth 2.1), AI Gateway https://ai-hub.hitechcloud.vn/gateway/v1 (OpenAI-compatible), docs https://developers.hitechcloud.vn. Authenticate with a personal access token (hbuat_...) from https://my.hitechcloud.vn (API & MCP). Paid, destructive or secret-revealing actions always need the user's explicit approval.
+Base URLs: User API https://api.hitechcloud.vn/api (sandbox OTE https://ote.hitechcloud.vn/api: simulates /details, /balance, /category, /order, /domain/order, /certificate/*, VM power and suspend), customer MCP https://mcp.hitechcloud.vn/mcp (OAuth 2.1), AI Gateway https://ai-hub.hitechcloud.vn/gateway/v1 (OpenAI-compatible), docs https://developers.hitechcloud.vn. Authenticate with a personal access token (hbuat_...) from https://my.hitechcloud.vn (API & MCP). Paid, destructive or secret-revealing actions always need the user's explicit approval.
 
 ## Start here
 
@@ -43,6 +43,7 @@ Base URLs: User API https://api.hitechcloud.vn/api (sandbox OTE https://ote.hite
 - [hitechcloud-mcp-admin](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-mcp-admin/SKILL.md): Rules for HiTechCloud staff who connect an AI assistant to the internal administrative MCP server (support, billing, legal, website and operations tools). Use only when the user is HiTechCloud staff,...
 - [hitechcloud-network-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-network-sdk/SKILL.md): Use the official HiTechCloud Network SDK (repository hitechcloudvn/hitechcloud-network-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) to call the HiTechCloud Network API...
 - [hitechcloud-omnichannel-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-omnichannel-sdk/SKILL.md): Integrate the HiTechCloud Omnichannel API, which unifies Facebook, Instagram, Zalo, TikTok and website chat conversations behind one REST API, using the official...
+- [hitechcloud-panel](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-panel/SKILL.md): Choose, buy, install, verify and license HiTechCloud Panel, the hosting control panel for Linux servers (website panel.hitechcloud.vn) - Community, Enterprise and Enterprise NOC plans, the 30-day...
 - [hitechcloud-payconnect-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-payconnect-sdk/SKILL.md): Use the official HiTechCloud Pay Connect SDK (repository hitechcloudvn/hitechcloud-payconnect-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) to call the HiTechCloud Pay...
 - [hitechcloud-pdp-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-pdp-sdk/SKILL.md): Use the official HiTechCloud PDP Suite — Consent API SDK (repository hitechcloudvn/hitechcloud-pdp-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) to call the HiTechCloud...
 - [hitechcloud-pki-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-pki-sdk/SKILL.md): Use the official HiTechCloud Private PKI — Public Repository SDK (repository hitechcloudvn/hitechcloud-pki-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) to call the...
@@ -57,7 +58,7 @@ Base URLs: User API https://api.hitechcloud.vn/api (sandbox OTE https://ote.hite
 - [hitechcloud-status-page-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-status-page-sdk/SKILL.md): Use the official HiTechCloud Status Page SDK (repository hitechcloudvn/hitechcloud-status-page-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) to call the HiTechCloud...
 - [hitechcloud-storage-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-storage-sdk/SKILL.md): Use the official HiTechCloud Storage SDK (repository hitechcloudvn/hitechcloud-storage-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) to call the HiTechCloud Storage API...
 - [hitechcloud-support-tickets](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-support-tickets/SKILL.md): Read, open, reply to and close HiTechCloud support tickets through the HiTechCloud MCP tools or the User API. Use when the user wants to contact HiTechCloud support, check ticket status or replies,...
-- [hitechcloud-terraform](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-terraform/SKILL.md): Manage HiTechCloud infrastructure as code with the official Terraform / OpenTofu provider hitechcloudvn/hitechcloud v1.3 (repository hitechcloudvn/terraform-provider-hitechcloud, built on the...
+- [hitechcloud-terraform](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-terraform/SKILL.md): Manage HiTechCloud infrastructure as code with the official Terraform / OpenTofu provider hitechcloudvn/hitechcloud v1.3.1, GPG-signed releases (repository...
 - [hitechcloud-tools-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-tools-sdk/SKILL.md): Call the HiTechCloud Tools API, the developer API behind the tools.hitechcloud.vn portal with 455 endpoints in 15 groups (network and GeoIP, domains and SSL, email and DNS, developer tools, SEO,...
 - [hitechcloud-user-api](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-user-api/SKILL.md): Call the HiTechCloud User API (REST/JSON for the my.hitechcloud.vn customer portal) with a personal access token or JWT. Use when the user wants to script or automate their HiTechCloud account over...
 - [hitechcloud-vneid-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-vneid-sdk/SKILL.md): Integrate the HiTechCloud eKYC VNeID gateway (Agent Gateway to the Ministry of Public Security C06 identity platform) using the official hitechcloudvn/hitechcloud-vneid-sdk for Node.js/TypeScript,...
@@ -229,19 +230,19 @@ Base URLs: User API https://api.hitechcloud.vn/api (sandbox OTE https://ote.hite
 
 ## AI client plugins
 
-- [hitechcloud-skills](https://github.com/hitechcloudvn/hitechcloud-skills): release v0.2.0
-- [hitechcloud-codex](https://github.com/hitechcloudvn/hitechcloud-codex): release v0.1.1
-- [hitechcloud-chatgpt](https://github.com/hitechcloudvn/hitechcloud-chatgpt): release v0.1.1
-- [hitechcloud-gemini](https://github.com/hitechcloudvn/hitechcloud-gemini): release v0.1.1
+- [hitechcloud-skills](https://github.com/hitechcloudvn/hitechcloud-skills): release v0.3.0
+- [hitechcloud-codex](https://github.com/hitechcloudvn/hitechcloud-codex): release v0.3.0
+- [hitechcloud-chatgpt](https://github.com/hitechcloudvn/hitechcloud-chatgpt): release v0.3.0
+- [hitechcloud-gemini](https://github.com/hitechcloudvn/hitechcloud-gemini): release v0.3.0
 - [hitechcloud-adk](https://github.com/hitechcloudvn/hitechcloud-adk): release v0.1.0
-- [hitechcloud-copilot](https://github.com/hitechcloudvn/hitechcloud-copilot): release v0.1.2
+- [hitechcloud-copilot](https://github.com/hitechcloudvn/hitechcloud-copilot): release v0.3.0
 - [hitechcloud-copilot-studio](https://github.com/hitechcloudvn/hitechcloud-copilot-studio): release v0.1.0
-- [hitechcloud-kiro](https://github.com/hitechcloudvn/hitechcloud-kiro): release v0.1.2
-- [hitechcloud-cursor](https://github.com/hitechcloudvn/hitechcloud-cursor): release v0.1.0
-- [hitechcloud-windsurf](https://github.com/hitechcloudvn/hitechcloud-windsurf): release v0.1.0
-- [hitechcloud-cline](https://github.com/hitechcloudvn/hitechcloud-cline): release v0.1.0
-- [hitechcloud-roo](https://github.com/hitechcloudvn/hitechcloud-roo): release v0.1.0
-- [hitechcloud-continue](https://github.com/hitechcloudvn/hitechcloud-continue): release v0.1.0
+- [hitechcloud-kiro](https://github.com/hitechcloudvn/hitechcloud-kiro): release v0.3.0
+- [hitechcloud-cursor](https://github.com/hitechcloudvn/hitechcloud-cursor): release v0.3.0
+- [hitechcloud-windsurf](https://github.com/hitechcloudvn/hitechcloud-windsurf): release v0.3.0
+- [hitechcloud-cline](https://github.com/hitechcloudvn/hitechcloud-cline): release v0.3.0
+- [hitechcloud-roo](https://github.com/hitechcloudvn/hitechcloud-roo): release v0.3.0
+- [hitechcloud-continue](https://github.com/hitechcloudvn/hitechcloud-continue): release v0.3.0
 - [hitechcloud-zed](https://github.com/hitechcloudvn/hitechcloud-zed): release v0.1.1
 - [hitechcloud-neovim](https://github.com/hitechcloudvn/hitechcloud-neovim): release v0.1.0
 - [hitechcloud-jetbrains](https://github.com/hitechcloudvn/hitechcloud-jetbrains): release v0.1.0
@@ -250,11 +251,18 @@ Base URLs: User API https://api.hitechcloud.vn/api (sandbox OTE https://ote.hite
 
 ## CLI
 
-- [hitechcloud-cli](https://github.com/hitechcloudvn/hitechcloud-cli): release v0.2.1; published: go github.com/hitechcloudvn/hitechcloud-cli
+- [hitechcloud-cli](https://github.com/hitechcloudvn/hitechcloud-cli): release v0.3.0; published: go github.com/hitechcloudvn/hitechcloud-cli
 
 ## Terraform
 
-- [terraform-provider-hitechcloud](https://github.com/hitechcloudvn/terraform-provider-hitechcloud): release v1.3.0; published: go github.com/hitechcloudvn/terraform-provider-hitechcloud
+- [terraform-provider-hitechcloud](https://github.com/hitechcloudvn/terraform-provider-hitechcloud): release v1.3.1 (GPG-signed SHA256SUMS); published: go github.com/hitechcloudvn/terraform-provider-hitechcloud
+
+## HiTechCloud Panel
+
+- [HiTechCloud Panel](https://panel.hitechcloud.vn): hosting control panel for Linux servers; docs https://panel.hitechcloud.vn/docs/, demo https://panel.hitechcloud.vn/demo/
+- Plans: Community free (3 accounts, 50 domains); Enterprise 290.000đ/month or 2.900.000đ/year, 30-day trial; Enterprise NOC 190.000đ/IP/month. Order: https://my.hitechcloud.vn/cart/hitechcloud-panel/
+- Activate a licence on the server: `hitechcloudcli license <key>`
+- [hitechcloud-panel-releases](https://github.com/hitechcloudvn/hitechcloud-panel-releases): built packages, releases `<component>-v<version>` with SHA256SUMS and SHA256SUMS.asc (GPG fingerprint 9A8B5A338EF9F1E58AD25368B005666BC054D302)
 
 ## HiTechCloud Mail and Homebrew tap
 

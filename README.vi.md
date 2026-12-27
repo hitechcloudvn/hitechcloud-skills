@@ -49,7 +49,7 @@ Cập nhật về sau: `/plugin marketplace update hitechcloud`.
 | Lệnh | `/hitechcloud:invoices [unpaid\|all\|mã]` | Hoá đơn, số dư, tổng theo đơn vị tiền (không thanh toán) |
 | Lệnh | `/hitechcloud:ticket [số phiếu \| new: ...]` | Đọc phiếu hoặc soạn phiếu mới để bạn duyệt |
 | Agent | `hitechcloud:hitechcloud-account-reviewer` | Báo cáo sức khoẻ tài khoản, chỉ đọc |
-| Skill | `hitechcloud:hitechcloud-*` | 51 skill liệt kê bên dưới |
+| Skill | `hitechcloud:hitechcloud-*` | 52 skill liệt kê bên dưới |
 
 ### Dùng token cá nhân thay cho OAuth
 
@@ -92,7 +92,7 @@ server dùng token và server OAuth của plugin.
 | AI | [`hitechcloud-ai-hub`](plugins/hitechcloud/skills/hitechcloud-ai-hub/SKILL.md) | AI Hub và AI Gateway tương thích OpenAI |
 | Framework | [`hitechcloud-laravel`](plugins/hitechcloud/skills/hitechcloud-laravel/SKILL.md), [`hitechcloud-rust-core`](plugins/hitechcloud/skills/hitechcloud-rust-core/SKILL.md), [`hitechcloud-go-core`](plugins/hitechcloud/skills/hitechcloud-go-core/SKILL.md), [`hitechcloud-webhooks`](plugins/hitechcloud/skills/hitechcloud-webhooks/SKILL.md) | 24 gói Laravel, Rust (axum/actix), Go (net/http, Gin, Echo, Fiber), xác minh webhook |
 | Đại lý | [`hitechcloud-reseller`](plugins/hitechcloud/skills/hitechcloud-reseller/SKILL.md) | Module WHMCS, HostBill, FOSSBilling, Paymenter, Blesta, ClientExec, BILLmanager và engine hitechcloud/reseller |
-| Công cụ | [`hitechcloud-cli`](plugins/hitechcloud/skills/hitechcloud-cli/SKILL.md), [`hitechcloud-terraform`](plugins/hitechcloud/skills/hitechcloud-terraform/SKILL.md), [`hitechcloud-mail`](plugins/hitechcloud/skills/hitechcloud-mail/SKILL.md) | CLI (Homebrew tap), provider Terraform/OpenTofu, ứng dụng HiTechCloud Mail và MCP cục bộ |
+| Công cụ | [`hitechcloud-cli`](plugins/hitechcloud/skills/hitechcloud-cli/SKILL.md), [`hitechcloud-terraform`](plugins/hitechcloud/skills/hitechcloud-terraform/SKILL.md), [`hitechcloud-mail`](plugins/hitechcloud/skills/hitechcloud-mail/SKILL.md), [`hitechcloud-panel`](plugins/hitechcloud/skills/hitechcloud-panel/SKILL.md) | CLI (Homebrew tap), provider Terraform/OpenTofu (bản phát hành có ký), ứng dụng HiTechCloud Mail và MCP cục bộ, gói, license và bản build có ký của HiTechCloud Panel |
 
 Chỉ mục máy đọc cho agent: [`catalogue.json`](catalogue.json) (mọi repo, gói, registry, base URL) và [`llms.txt`](llms.txt).
 
