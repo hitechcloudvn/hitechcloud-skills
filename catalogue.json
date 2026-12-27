@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "name": "HiTechCloud developer catalogue",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "checked": "2026-12-28",
   "endpoints": {
     "user_api": {
@@ -57,10 +57,12 @@
       "releases": "https://github.com/hitechcloudvn/hitechcloud-panel-releases",
       "release_signing_gpg_fingerprint": "9A8B5A338EF9F1E58AD25368B005666BC054D302",
       "release_signing_ed25519_key_id": "a75d0fef44427f5c",
-      "release_signing_note": "Ed25519 key a75d0fef44427f5c from Panel 4.3.2 (old key e36116ab8dcff9ab lost); servers on CLI 4.0.1-4.3.1 must re-run the install command once to reach 4.3.2 (being released)",
-      "packages": "https://packages.hitechcloud.org",
+      "release_signing_note": "Ed25519 key a75d0fef44427f5c from Panel 4.3.2 (old key e36116ab8dcff9ab lost); servers on CLI 4.0.1-4.3.1 must re-run the install command once to get the latest release",
+      "packages": "https://packages.panel.hitechcloud.vn",
       "packages_note": "RPM el8/el9/el10, DEB bookworm/jammy/noble; index.json, sample .repo/.list files, RPM-GPG-KEY-hitechcloud",
-      "mirrors": "https://mirrors.hitechcloud.org (download host used by servers; hitechcloud.org itself is retired)",
+      "mirrors": "https://mirrors.panel.hitechcloud.vn",
+      "ip_lookup": "https://ip.panel.hitechcloud.vn",
+      "domains_note": "every Panel host is under panel.hitechcloud.vn (the previous product domain is retired); Panel 4.3.3 moves servers to these names",
       "activate": "hitechcloudcli license <key>",
       "install": "bash <(curl -fsSL https://get.panel.hitechcloud.vn)",
       "install_script": "https://raw.githubusercontent.com/hitechcloudvn/hitechcloud-panel-releases/main/install.sh"
@@ -240,7 +242,7 @@
     {
       "name": "hitechcloud-panel",
       "path": "plugins/hitechcloud/skills/hitechcloud-panel/SKILL.md",
-      "description": "Choose, buy, install, verify and license HiTechCloud Panel, the hosting control panel for Linux servers (website panel.hitechcloud.vn) - Community, Enterprise and Enterprise NOC plans, the 30-day trial, ordering on my.hitechcloud.vn, activating a key with hitechcloudcli license, verifying the signed builds published in hitechcloudvn/hitechcloud-panel-releases, and the packages.hitechcloud.org RPM/DEB repository. Use when the user asks about HiTechCloud Panel prices or plans, how to get or activate a licence, where to download the panel safely, how to check SHA256SUMS and the GPG signature, or wants to try the demo."
+      "description": "Choose, buy, install, verify and license HiTechCloud Panel, the hosting control panel for Linux servers (website panel.hitechcloud.vn) - Community, Enterprise and Enterprise NOC plans, the 30-day trial, ordering on my.hitechcloud.vn, activating a key with hitechcloudcli license, verifying the signed builds published in hitechcloudvn/hitechcloud-panel-releases, and the packages.panel.hitechcloud.vn RPM/DEB repository. Use when the user asks about HiTechCloud Panel prices or plans, how to get or activate a licence, where to download the panel safely, how to check SHA256SUMS and the GPG signature, or wants to try the demo."
     },
     {
       "name": "hitechcloud-payconnect-sdk",
@@ -4656,28 +4658,28 @@
       "name": "hitechcloud-skills",
       "url": "https://github.com/hitechcloudvn/hitechcloud-skills",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.2",
+      "latest_release": "v0.3.3",
       "packages": []
     },
     {
       "name": "hitechcloud-codex",
       "url": "https://github.com/hitechcloudvn/hitechcloud-codex",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.2",
+      "latest_release": "v0.3.3",
       "packages": []
     },
     {
       "name": "hitechcloud-chatgpt",
       "url": "https://github.com/hitechcloudvn/hitechcloud-chatgpt",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.2",
+      "latest_release": "v0.3.3",
       "packages": []
     },
     {
       "name": "hitechcloud-gemini",
       "url": "https://github.com/hitechcloudvn/hitechcloud-gemini",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.2",
+      "latest_release": "v0.3.3",
       "packages": []
     },
     {
@@ -4691,7 +4693,7 @@
       "name": "hitechcloud-copilot",
       "url": "https://github.com/hitechcloudvn/hitechcloud-copilot",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.2",
+      "latest_release": "v0.3.3",
       "packages": []
     },
     {
@@ -4705,42 +4707,42 @@
       "name": "hitechcloud-kiro",
       "url": "https://github.com/hitechcloudvn/hitechcloud-kiro",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.2",
+      "latest_release": "v0.3.3",
       "packages": []
     },
     {
       "name": "hitechcloud-cursor",
       "url": "https://github.com/hitechcloudvn/hitechcloud-cursor",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.2",
+      "latest_release": "v0.3.3",
       "packages": []
     },
     {
       "name": "hitechcloud-windsurf",
       "url": "https://github.com/hitechcloudvn/hitechcloud-windsurf",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.2",
+      "latest_release": "v0.3.3",
       "packages": []
     },
     {
       "name": "hitechcloud-cline",
       "url": "https://github.com/hitechcloudvn/hitechcloud-cline",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.2",
+      "latest_release": "v0.3.3",
       "packages": []
     },
     {
       "name": "hitechcloud-roo",
       "url": "https://github.com/hitechcloudvn/hitechcloud-roo",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.2",
+      "latest_release": "v0.3.3",
       "packages": []
     },
     {
       "name": "hitechcloud-continue",
       "url": "https://github.com/hitechcloudvn/hitechcloud-continue",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.2",
+      "latest_release": "v0.3.3",
       "packages": []
     },
     {
