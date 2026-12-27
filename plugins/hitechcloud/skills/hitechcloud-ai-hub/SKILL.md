@@ -1,38 +1,42 @@
 ---
 name: hitechcloud-ai-hub
-description: Use HiTechCloud AI Hub and its OpenAI-compatible model API (https://ai-mcpgw.hitechcloud.vn/v1) from code - list models, chat completions with streaming, embeddings, API keys and usage. Use when the user wants to call HiTechCloud-hosted AI models, point an OpenAI-compatible SDK or tool at HiTechCloud, or asks about AI Hub (MCP marketplace, skills, chat, models, keys, usage). The service is still being rolled out.
+description: Use HiTechCloud AI Hub and its OpenAI-compatible model API (https://ai-hub.hitechcloud.vn/gateway/v1) from code - list models, chat completions with streaming, embeddings, API keys and usage. Use when the user wants to call HiTechCloud-hosted AI models, point an OpenAI-compatible SDK or tool at HiTechCloud, or asks about AI Hub (MCP marketplace, skills, chat, models, keys, usage).
 license: MIT
-compatibility: Needs network access to ai-mcpgw.hitechcloud.vn and an AI Hub API key. Works with any OpenAI-compatible client library.
+compatibility: Needs network access to ai-hub.hitechcloud.vn and an AI Hub API key (sk-...). Works with any OpenAI-compatible client library.
 metadata:
   author: HiTechCloud
-  version: "0.1.0"
+  version: "0.1.1"
   docs: https://developers.hitechcloud.vn/ai-hub
-  status: rolling-out
 ---
 
 # HiTechCloud AI Hub
 
-> **Status: being rolled out.** The endpoints below may not answer yet. If a call fails with a 5xx or
-> connection error, tell the user the service is still being deployed and point them to
-> https://developers.hitechcloud.vn/ai-hub and https://hitechcloud.vn/trang-thai-dich-vu/ rather than
-> retrying in a loop.
+> If a call fails with a 5xx or connection error, tell the user the service may be under maintenance
+> and point them to https://developers.hitechcloud.vn/ai-hub and
+> https://hitechcloud.vn/trang-thai-dich-vu/ rather than retrying in a loop.
 
 ## What it is
 
 1. **AI Hub** (`https://ai-hub.hitechcloud.vn`) is the single customer interface: MCP marketplace,
-   skills, chat, models, API keys, usage. Sign-in is HiTechCloud ID. Payments go through invoices on
-   my.hitechcloud.vn.
-2. **Model API** for code: `https://ai-mcpgw.hitechcloud.vn/v1`, OpenAI-compatible:
-   `GET /models`, `POST /chat/completions` (streaming via SSE), `POST /embeddings`.
-   Create the API key in AI Hub. Keep it in an environment variable such as `HITECHCLOUD_AI_API_KEY`.
+   skills, chat, models, API keys, usage, balance and invoices. Sign-in is HiTechCloud ID. Payments go
+   through invoices on my.hitechcloud.vn.
+2. **Model API** for code: `https://ai-hub.hitechcloud.vn/gateway/v1`, OpenAI-compatible:
+   `GET /models`, `POST /chat/completions` (streaming via SSE), `POST /embeddings`, plus responses,
+   images, audio, moderations and rerank. The same key also works with the Anthropic Messages API at
+   `https://ai-hub.hitechcloud.vn/gateway/v1/messages` and the Gemini API at
+   `https://ai-hub.hitechcloud.vn/gateway/v1beta`.
+   Create the API key (`sk-...`) in AI Hub → AI Gateway → API keys. Keep it in an environment variable
+   such as `HITECHCLOUD_AI_API_KEY`. A 401 "Invalid token" means the key is wrong or revoked.
+3. **Model MCP server**: `https://ai-hub.hitechcloud.vn/gateway/mcp` (Streamable HTTP,
+   `Authorization: Bearer sk-...`) with tools such as `list_models`, `chat`, `embed`, `get_balance`.
 
 ## Examples
 
 ```bash
-curl -s https://ai-mcpgw.hitechcloud.vn/v1/models \
+curl -s https://ai-hub.hitechcloud.vn/gateway/v1/models \
   -H "Authorization: Bearer $HITECHCLOUD_AI_API_KEY"
 
-curl -sN https://ai-mcpgw.hitechcloud.vn/v1/chat/completions \
+curl -sN https://ai-hub.hitechcloud.vn/gateway/v1/chat/completions \
   -H "Authorization: Bearer $HITECHCLOUD_AI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"model": "<model id from /models>", "stream": true,
@@ -43,7 +47,7 @@ curl -sN https://ai-mcpgw.hitechcloud.vn/v1/chat/completions \
 from openai import OpenAI
 import os
 
-client = OpenAI(base_url="https://ai-mcpgw.hitechcloud.vn/v1",
+client = OpenAI(base_url="https://ai-hub.hitechcloud.vn/gateway/v1",
                 api_key=os.environ["HITECHCLOUD_AI_API_KEY"])
 models = client.models.list()
 reply = client.chat.completions.create(
@@ -63,8 +67,9 @@ print(reply.choices[0].message.content)
 
 ## Tóm tắt tiếng Việt
 
-**Đang triển khai**: endpoint có thể chưa phản hồi; nếu lỗi 5xx hãy báo người dùng dịch vụ đang được dựng,
-không thử lại liên tục. AI Hub `https://ai-hub.hitechcloud.vn` là giao diện khách duy nhất (marketplace MCP,
-skill, chat, mô hình, khoá API, usage). API mô hình kiểu OpenAI `https://ai-mcpgw.hitechcloud.vn/v1`
-(`/models`, `/chat/completions` stream SSE, `/embeddings`), khoá tạo trong AI Hub, cất trong biến môi trường.
-Chọn model từ `/models`; hỏi người dùng trước khi chạy khối lượng lớn vì có tính phí.
+AI Hub `https://ai-hub.hitechcloud.vn` là giao diện khách duy nhất (marketplace MCP, skill, chat, mô hình,
+khoá API, usage, số dư, hoá đơn). API mô hình kiểu OpenAI `https://ai-hub.hitechcloud.vn/gateway/v1`
+(`/models`, `/chat/completions` stream SSE, `/embeddings`...; Claude `/gateway/v1/messages`, Gemini
+`/gateway/v1beta`), MCP mô hình `https://ai-hub.hitechcloud.vn/gateway/mcp`. Khoá `sk-...` tạo trong AI Hub,
+cất trong biến môi trường. Chọn model từ `/models`; hỏi người dùng trước khi chạy khối lượng lớn vì có tính
+phí. Nếu lỗi 5xx hãy báo người dùng dịch vụ có thể đang bảo trì, không thử lại liên tục.
