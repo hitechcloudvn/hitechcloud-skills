@@ -6,6 +6,27 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-27
+
+### Added
+
+1. `hitechcloud-panel`: HiTechCloud Panel plans (Community free with 3 accounts and 50 domains; Enterprise
+   290.000đ/month or 2.900.000đ/year with a 30-day trial; Enterprise NOC 190.000đ/IP/month), ordering
+   links on my.hitechcloud.vn, licence activation with `hitechcloudcli license <key>`, and verification of
+   the builds in hitechcloudvn/hitechcloud-panel-releases (SHA256SUMS + GPG signature
+   `9A8B5A338EF9F1E58AD25368B005666BC054D302`); website and demo links.
+
+### Changed
+
+1. `hitechcloud-terraform`: provider v1.3.1 with GPG-signed releases (`SHA256SUMS.sig`), verification steps.
+2. `hitechcloud-user-api`: OTE sandbox section listing the simulated calls (`/details`, `/balance`,
+   `/category`, `/order`, `/domain/order`, `/certificate/*`, VM power and suspend).
+3. `hitechcloud-mail`: Gmail/Outlook sign-in through HiTechCloud ID, a feature of the HiTechCloud Mail
+   app being rolled out gradually.
+4. `hitechcloud-ecosystem` and `hitechcloud-cli`: HiTechCloud Panel entries, `hitechcloud` vs `hitechcloudcli`.
+5. `catalogue.json` (0.3.0), `llms.txt` and the ecosystem catalogue: Terraform v1.3.1,
+   hitechcloud-panel-releases, current plugin and CLI releases (0.3.0).
+
 ## [0.2.2] - 2026-12-27
 
 ### Changed
@@ -81,7 +102,9 @@ All notable changes to this project are documented here. The format follows
 4. CI: JSON and skill frontmatter checks, internal link check, Python lint, secret scanning, and
    `claude plugin validate`. Release workflow that attaches one zip per skill.
 
-[Unreleased]: https://github.com/hitechcloudvn/hitechcloud-skills/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/hitechcloudvn/hitechcloud-skills/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/hitechcloudvn/hitechcloud-skills/compare/v0.2.2...v0.3.0
+[0.2.2]: https://github.com/hitechcloudvn/hitechcloud-skills/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/hitechcloudvn/hitechcloud-skills/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/hitechcloudvn/hitechcloud-skills/compare/v0.1.2...v0.2.0
 [0.1.2]: https://github.com/hitechcloudvn/hitechcloud-skills/compare/v0.1.1...v0.1.2

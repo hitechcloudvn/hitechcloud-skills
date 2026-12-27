@@ -5,15 +5,17 @@ license: MIT
 compatibility: Needs the hitechcloud CLI installed (see the repository README) and network access to the HiTechCloud User API.
 metadata:
   author: HiTechCloud
-  version: "0.2.0"
-  cli-version: "0.2.1"
+  version: "0.3.0"
+  cli-version: "0.3.0"
   docs: https://developers.hitechcloud.vn/cli
 ---
 
 # HiTechCloud CLI
 
 The CLI is published at https://github.com/hitechcloudvn/hitechcloud-cli (docs:
-https://developers.hitechcloud.vn/cli). The command is `hitechcloud`.
+https://developers.hitechcloud.vn/cli). The command is `hitechcloud`. It is not the server-side
+`hitechcloudcli` command of HiTechCloud Panel (licence activation and server tasks): for that, use the
+hitechcloud-panel skill.
 
 ## First steps
 

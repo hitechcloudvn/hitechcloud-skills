@@ -49,7 +49,7 @@ Update later with `/plugin marketplace update hitechcloud`.
 | Command | `/hitechcloud:invoices [unpaid\|all\|id]` | Invoices, balance, totals per currency (never pays) |
 | Command | `/hitechcloud:ticket [number \| new: ...]` | Read tickets or draft a new one for approval |
 | Agent | `hitechcloud:hitechcloud-account-reviewer` | Read-only account health report |
-| Skills | `hitechcloud:hitechcloud-*` | The 51 skills listed below |
+| Skills | `hitechcloud:hitechcloud-*` | The 52 skills listed below |
 
 ### Using a personal access token instead of OAuth
 
@@ -92,7 +92,7 @@ OAuth server from the plugin and the token server under different names.
 | AI | [`hitechcloud-ai-hub`](plugins/hitechcloud/skills/hitechcloud-ai-hub/SKILL.md) | AI Hub and the OpenAI-compatible AI Gateway |
 | Frameworks | [`hitechcloud-laravel`](plugins/hitechcloud/skills/hitechcloud-laravel/SKILL.md), [`hitechcloud-rust-core`](plugins/hitechcloud/skills/hitechcloud-rust-core/SKILL.md), [`hitechcloud-go-core`](plugins/hitechcloud/skills/hitechcloud-go-core/SKILL.md), [`hitechcloud-webhooks`](plugins/hitechcloud/skills/hitechcloud-webhooks/SKILL.md) | 24 Laravel packages, Rust (axum/actix), Go (net/http, Gin, Echo, Fiber), webhook verification |
 | Resellers | [`hitechcloud-reseller`](plugins/hitechcloud/skills/hitechcloud-reseller/SKILL.md) | Modules for WHMCS, HostBill, FOSSBilling, Paymenter, Blesta, ClientExec, BILLmanager and the hitechcloud/reseller engine |
-| Tools | [`hitechcloud-cli`](plugins/hitechcloud/skills/hitechcloud-cli/SKILL.md), [`hitechcloud-terraform`](plugins/hitechcloud/skills/hitechcloud-terraform/SKILL.md), [`hitechcloud-mail`](plugins/hitechcloud/skills/hitechcloud-mail/SKILL.md) | CLI (Homebrew tap), Terraform/OpenTofu provider, HiTechCloud Mail apps and their local MCP |
+| Tools | [`hitechcloud-cli`](plugins/hitechcloud/skills/hitechcloud-cli/SKILL.md), [`hitechcloud-terraform`](plugins/hitechcloud/skills/hitechcloud-terraform/SKILL.md), [`hitechcloud-mail`](plugins/hitechcloud/skills/hitechcloud-mail/SKILL.md), [`hitechcloud-panel`](plugins/hitechcloud/skills/hitechcloud-panel/SKILL.md) | CLI (Homebrew tap), Terraform/OpenTofu provider (signed releases), HiTechCloud Mail apps and their local MCP, HiTechCloud Panel plans, licences and signed downloads |
 
 Machine-readable index for agents: [`catalogue.json`](catalogue.json) (every repository, package, registry and base URL) and [`llms.txt`](llms.txt).
 
