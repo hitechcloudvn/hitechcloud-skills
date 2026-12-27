@@ -6,6 +6,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-27
+
+### Changed
+
+1. `hitechcloud-panel`: official install command `bash <(curl -fsSL https://get.panel.hitechcloud.vn)`
+   (the `install.sh` of hitechcloud-panel-releases, which verifies the GPG signature and checksums before
+   running `hitechcloudcli server-install`); also in `catalogue.json` (0.3.1), `llms.txt` and the README.
+
 ## [0.3.0] - 2026-12-27
 
 ### Added
@@ -102,7 +110,8 @@ All notable changes to this project are documented here. The format follows
 4. CI: JSON and skill frontmatter checks, internal link check, Python lint, secret scanning, and
    `claude plugin validate`. Release workflow that attaches one zip per skill.
 
-[Unreleased]: https://github.com/hitechcloudvn/hitechcloud-skills/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/hitechcloudvn/hitechcloud-skills/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/hitechcloudvn/hitechcloud-skills/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/hitechcloudvn/hitechcloud-skills/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/hitechcloudvn/hitechcloud-skills/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/hitechcloudvn/hitechcloud-skills/compare/v0.2.0...v0.2.1

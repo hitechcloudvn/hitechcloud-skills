@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "name": "HiTechCloud developer catalogue",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "checked": "2026-12-27",
   "endpoints": {
     "user_api": {
@@ -56,7 +56,9 @@
       "order": "https://my.hitechcloud.vn/cart/hitechcloud-panel/",
       "releases": "https://github.com/hitechcloudvn/hitechcloud-panel-releases",
       "release_signing_gpg_fingerprint": "9A8B5A338EF9F1E58AD25368B005666BC054D302",
-      "activate": "hitechcloudcli license <key>"
+      "activate": "hitechcloudcli license <key>",
+      "install": "bash <(curl -fsSL https://get.panel.hitechcloud.vn)",
+      "install_script": "https://raw.githubusercontent.com/hitechcloudvn/hitechcloud-panel-releases/main/install.sh"
     }
   },
   "registries": {
@@ -81,7 +83,8 @@
     "claude_code": "/plugin marketplace add hitechcloudvn/hitechcloud-skills && /plugin install hitechcloud@hitechcloud",
     "cli": "brew install hitechcloudvn/tap/hitechcloud-cli",
     "mail_macos": "brew install --cask hitechcloudvn/tap/hitechcloud-mail",
-    "hitechcloud_panel_licence": "hitechcloudcli license <key>"
+    "hitechcloud_panel_licence": "hitechcloudcli license <key>",
+    "hitechcloud_panel": "bash <(curl -fsSL https://get.panel.hitechcloud.vn)"
   },
   "skills": [
     {
@@ -4648,28 +4651,28 @@
       "name": "hitechcloud-skills",
       "url": "https://github.com/hitechcloudvn/hitechcloud-skills",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.0",
+      "latest_release": "v0.3.1",
       "packages": []
     },
     {
       "name": "hitechcloud-codex",
       "url": "https://github.com/hitechcloudvn/hitechcloud-codex",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.0",
+      "latest_release": "v0.3.1",
       "packages": []
     },
     {
       "name": "hitechcloud-chatgpt",
       "url": "https://github.com/hitechcloudvn/hitechcloud-chatgpt",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.0",
+      "latest_release": "v0.3.1",
       "packages": []
     },
     {
       "name": "hitechcloud-gemini",
       "url": "https://github.com/hitechcloudvn/hitechcloud-gemini",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.0",
+      "latest_release": "v0.3.1",
       "packages": []
     },
     {
@@ -4683,7 +4686,7 @@
       "name": "hitechcloud-copilot",
       "url": "https://github.com/hitechcloudvn/hitechcloud-copilot",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.0",
+      "latest_release": "v0.3.1",
       "packages": []
     },
     {
@@ -4697,42 +4700,42 @@
       "name": "hitechcloud-kiro",
       "url": "https://github.com/hitechcloudvn/hitechcloud-kiro",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.0",
+      "latest_release": "v0.3.1",
       "packages": []
     },
     {
       "name": "hitechcloud-cursor",
       "url": "https://github.com/hitechcloudvn/hitechcloud-cursor",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.0",
+      "latest_release": "v0.3.1",
       "packages": []
     },
     {
       "name": "hitechcloud-windsurf",
       "url": "https://github.com/hitechcloudvn/hitechcloud-windsurf",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.0",
+      "latest_release": "v0.3.1",
       "packages": []
     },
     {
       "name": "hitechcloud-cline",
       "url": "https://github.com/hitechcloudvn/hitechcloud-cline",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.0",
+      "latest_release": "v0.3.1",
       "packages": []
     },
     {
       "name": "hitechcloud-roo",
       "url": "https://github.com/hitechcloudvn/hitechcloud-roo",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.0",
+      "latest_release": "v0.3.1",
       "packages": []
     },
     {
       "name": "hitechcloud-continue",
       "url": "https://github.com/hitechcloudvn/hitechcloud-continue",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.0",
+      "latest_release": "v0.3.1",
       "packages": []
     },
     {
