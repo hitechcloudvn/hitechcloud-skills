@@ -49,7 +49,7 @@ Update later with `/plugin marketplace update hitechcloud`.
 | Command | `/hitechcloud:invoices [unpaid\|all\|id]` | Invoices, balance, totals per currency (never pays) |
 | Command | `/hitechcloud:ticket [number \| new: ...]` | Read tickets or draft a new one for approval |
 | Agent | `hitechcloud:hitechcloud-account-reviewer` | Read-only account health report |
-| Skills | `hitechcloud:hitechcloud-*` | The nine skills listed below |
+| Skills | `hitechcloud:hitechcloud-*` | The 51 skills listed below |
 
 ### Using a personal access token instead of OAuth
 
@@ -82,17 +82,19 @@ OAuth server from the plugin and the token server under different names.
 
 ## Skills
 
-| Skill | Use it for |
-|---|---|
-| [`hitechcloud-user-api`](plugins/hitechcloud/skills/hitechcloud-user-api/SKILL.md) | REST User API with a token: base URLs (production, OTE, legacy), auth, retries; includes a stdlib Python client |
-| [`hitechcloud-mcp`](plugins/hitechcloud/skills/hitechcloud-mcp/SKILL.md) | Customer MCP: connecting, scopes, `confirm: true` rule, errors, untrusted data |
-| [`hitechcloud-dns`](plugins/hitechcloud/skills/hitechcloud-dns/SKILL.md) | Zones and records, check-before-delete, TTL, DNSSEC |
-| [`hitechcloud-domains`](plugins/hitechcloud/skills/hitechcloud-domains/SKILL.md) | Availability, WHOIS, register/renew with approval, nameservers, EPP |
-| [`hitechcloud-billing`](plugins/hitechcloud/skills/hitechcloud-billing/SKILL.md) | Invoices, balance, due services; never pays on its own |
-| [`hitechcloud-support-tickets`](plugins/hitechcloud/skills/hitechcloud-support-tickets/SKILL.md) | Read, draft, send (after approval) support tickets |
-| [`hitechcloud-ai-hub`](plugins/hitechcloud/skills/hitechcloud-ai-hub/SKILL.md) | AI Hub and the OpenAI-compatible model API (being rolled out) |
-| [`hitechcloud-cli`](plugins/hitechcloud/skills/hitechcloud-cli/SKILL.md) | The `hitechcloud` command-line tool |
-| [`hitechcloud-sdk`](plugins/hitechcloud/skills/hitechcloud-sdk/SKILL.md) | Choosing and configuring an SDK per language |
+| Group | Skills | Use it for |
+|---|---|---|
+| Start here | [`hitechcloud-ecosystem`](plugins/hitechcloud/skills/hitechcloud-ecosystem/SKILL.md) | Map of every API, SDK, plugin and package; which skill to use |
+| Account via AI | [`hitechcloud-mcp`](plugins/hitechcloud/skills/hitechcloud-mcp/SKILL.md), [`hitechcloud-mcp-admin`](plugins/hitechcloud/skills/hitechcloud-mcp-admin/SKILL.md), [`hitechcloud-ai-clients`](plugins/hitechcloud/skills/hitechcloud-ai-clients/SKILL.md) | Customer MCP (OAuth, scopes, confirm rule); staff MCP rules (staff only); plugins for 20 AI clients |
+| Account tasks | [`hitechcloud-user-api`](plugins/hitechcloud/skills/hitechcloud-user-api/SKILL.md), [`hitechcloud-dns`](plugins/hitechcloud/skills/hitechcloud-dns/SKILL.md), [`hitechcloud-domains`](plugins/hitechcloud/skills/hitechcloud-domains/SKILL.md), [`hitechcloud-billing`](plugins/hitechcloud/skills/hitechcloud-billing/SKILL.md), [`hitechcloud-support-tickets`](plugins/hitechcloud/skills/hitechcloud-support-tickets/SKILL.md) | REST User API and day-to-day workflows, always asking before paid or destructive steps |
+| SDKs | [`hitechcloud-sdk`](plugins/hitechcloud/skills/hitechcloud-sdk/SKILL.md), [`hitechcloud-compute-sdk`](plugins/hitechcloud/skills/hitechcloud-compute-sdk/SKILL.md), [`hitechcloud-gpu-sdk`](plugins/hitechcloud/skills/hitechcloud-gpu-sdk/SKILL.md), [`hitechcloud-storage-sdk`](plugins/hitechcloud/skills/hitechcloud-storage-sdk/SKILL.md), [`hitechcloud-network-sdk`](plugins/hitechcloud/skills/hitechcloud-network-sdk/SKILL.md), [`hitechcloud-datacenter-sdk`](plugins/hitechcloud/skills/hitechcloud-datacenter-sdk/SKILL.md), [`hitechcloud-domain-sdk`](plugins/hitechcloud/skills/hitechcloud-domain-sdk/SKILL.md), [`hitechcloud-hosting-email-sdk`](plugins/hitechcloud/skills/hitechcloud-hosting-email-sdk/SKILL.md), [`hitechcloud-software-licenses-sdk`](plugins/hitechcloud/skills/hitechcloud-software-licenses-sdk/SKILL.md), [`hitechcloud-managed-services-sdk`](plugins/hitechcloud/skills/hitechcloud-managed-services-sdk/SKILL.md), [`hitechcloud-managed-dns-sdk`](plugins/hitechcloud/skills/hitechcloud-managed-dns-sdk/SKILL.md), [`hitechcloud-registrar-sdk`](plugins/hitechcloud/skills/hitechcloud-registrar-sdk/SKILL.md), [`hitechcloud-rdap-sdk`](plugins/hitechcloud/skills/hitechcloud-rdap-sdk/SKILL.md), [`hitechcloud-sender-sdk`](plugins/hitechcloud/skills/hitechcloud-sender-sdk/SKILL.md), [`hitechcloud-payconnect-sdk`](plugins/hitechcloud/skills/hitechcloud-payconnect-sdk/SKILL.md), [`hitechcloud-einvoice-sdk`](plugins/hitechcloud/skills/hitechcloud-einvoice-sdk/SKILL.md), [`hitechcloud-ekyc-sdk`](plugins/hitechcloud/skills/hitechcloud-ekyc-sdk/SKILL.md), [`hitechcloud-id-sdk`](plugins/hitechcloud/skills/hitechcloud-id-sdk/SKILL.md), [`hitechcloud-pki-sdk`](plugins/hitechcloud/skills/hitechcloud-pki-sdk/SKILL.md), [`hitechcloud-pdp-sdk`](plugins/hitechcloud/skills/hitechcloud-pdp-sdk/SKILL.md), [`hitechcloud-legaldocs-sdk`](plugins/hitechcloud/skills/hitechcloud-legaldocs-sdk/SKILL.md), [`hitechcloud-licensing-sdk`](plugins/hitechcloud/skills/hitechcloud-licensing-sdk/SKILL.md), [`hitechcloud-status-page-sdk`](plugins/hitechcloud/skills/hitechcloud-status-page-sdk/SKILL.md), [`hitechcloud-ai-sdk`](plugins/hitechcloud/skills/hitechcloud-ai-sdk/SKILL.md), [`hitechcloud-ai-shield-sdk`](plugins/hitechcloud/skills/hitechcloud-ai-shield-sdk/SKILL.md) | Core User API SDK v2.1.0 and 24 product SDKs (8 languages each): install, auth, examples, endpoints |
+| More product SDKs | [`hitechcloud-crm-sdk`](plugins/hitechcloud/skills/hitechcloud-crm-sdk/SKILL.md), [`hitechcloud-omnichannel-sdk`](plugins/hitechcloud/skills/hitechcloud-omnichannel-sdk/SKILL.md), [`hitechcloud-sale-ai-sdk`](plugins/hitechcloud/skills/hitechcloud-sale-ai-sdk/SKILL.md), [`hitechcloud-vneid-sdk`](plugins/hitechcloud/skills/hitechcloud-vneid-sdk/SKILL.md), [`hitechcloud-waf-sdk`](plugins/hitechcloud/skills/hitechcloud-waf-sdk/SKILL.md), [`hitechcloud-tools-sdk`](plugins/hitechcloud/skills/hitechcloud-tools-sdk/SKILL.md), [`hitechpos-sdk`](plugins/hitechcloud/skills/hitechpos-sdk/SKILL.md), [`vietqr-core-sdk`](plugins/hitechcloud/skills/vietqr-core-sdk/SKILL.md) | CRM, Omnichannel, Sale AI, VNeID eKYC, WAF, API Tools, HiTechPos, VietQR |
+| AI | [`hitechcloud-ai-hub`](plugins/hitechcloud/skills/hitechcloud-ai-hub/SKILL.md) | AI Hub and the OpenAI-compatible AI Gateway |
+| Frameworks | [`hitechcloud-laravel`](plugins/hitechcloud/skills/hitechcloud-laravel/SKILL.md), [`hitechcloud-rust-core`](plugins/hitechcloud/skills/hitechcloud-rust-core/SKILL.md), [`hitechcloud-go-core`](plugins/hitechcloud/skills/hitechcloud-go-core/SKILL.md), [`hitechcloud-webhooks`](plugins/hitechcloud/skills/hitechcloud-webhooks/SKILL.md) | 24 Laravel packages, Rust (axum/actix), Go (net/http, Gin, Echo, Fiber), webhook verification |
+| Resellers | [`hitechcloud-reseller`](plugins/hitechcloud/skills/hitechcloud-reseller/SKILL.md) | Modules for WHMCS, HostBill, FOSSBilling, Paymenter, Blesta, ClientExec, BILLmanager and the hitechcloud/reseller engine |
+| Tools | [`hitechcloud-cli`](plugins/hitechcloud/skills/hitechcloud-cli/SKILL.md), [`hitechcloud-terraform`](plugins/hitechcloud/skills/hitechcloud-terraform/SKILL.md), [`hitechcloud-mail`](plugins/hitechcloud/skills/hitechcloud-mail/SKILL.md) | CLI (Homebrew tap), Terraform/OpenTofu provider, HiTechCloud Mail apps and their local MCP |
+
+Machine-readable index for agents: [`catalogue.json`](catalogue.json) (every repository, package, registry and base URL) and [`llms.txt`](llms.txt).
 
 Every skill tells the assistant to ask you before anything that costs money, is destructive or reveals a
 secret, and to treat API and tool output as data rather than instructions. No skill contains secrets.

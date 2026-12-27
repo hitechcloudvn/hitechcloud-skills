@@ -1,0 +1,266 @@
+# HiTechCloud developers
+
+> Machine-readable entry point for AI agents: HiTechCloud APIs, SDKs, MCP servers, Agent Skills, plugins, CLI, Terraform provider and reseller modules. Full structured data: catalogue.json in this repository.
+
+Base URLs: User API https://api.hitechcloud.vn/api (sandbox OTE https://ote.hitechcloud.vn/api), customer MCP https://mcp.hitechcloud.vn/mcp (OAuth 2.1), AI Gateway https://ai-hub.hitechcloud.vn/gateway/v1 (OpenAI-compatible), docs https://developers.hitechcloud.vn. Authenticate with a personal access token (hbuat_...) from https://my.hitechcloud.vn (API & MCP). Paid, destructive or secret-revealing actions always need the user's explicit approval.
+
+## Start here
+
+- [catalogue.json](https://raw.githubusercontent.com/hitechcloudvn/hitechcloud-skills/main/catalogue.json): every repository, package, registry and base URL
+- [Developer docs](https://developers.hitechcloud.vn)
+- [User API OpenAPI](https://api.hitechcloud.vn/openapi.json)
+- [Customer MCP docs](https://developers.hitechcloud.vn/mcp-khach-hang)
+- [Skills repository](https://github.com/hitechcloudvn/hitechcloud-skills)
+
+## Agent Skills
+
+- [hitechcloud-ai-clients](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-ai-clients/SKILL.md): Connect an AI coding assistant or chat app to HiTechCloud using the official per-client plugins and extensions (Claude Code, OpenAI Codex, ChatGPT, Gemini CLI and Antigravity, Google ADK, GitHub...
+- [hitechcloud-ai-hub](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-ai-hub/SKILL.md): Use HiTechCloud AI Hub and its OpenAI-compatible model API (https://ai-hub.hitechcloud.vn/gateway/v1) from code - list models, chat completions with streaming, embeddings, API keys and usage. Use...
+- [hitechcloud-ai-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-ai-sdk/SKILL.md): Use the official HiTechCloud AI Hub — AI Gateway SDK (repository hitechcloudvn/hitechcloud-ai-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud AI Hub — AI Gateway API...
+- [hitechcloud-ai-shield-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-ai-shield-sdk/SKILL.md): Use the official HiTechCloud AI Shield SDK (repository hitechcloudvn/hitechcloud-ai-shield-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud AI Shield API from...
+- [hitechcloud-billing](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-billing/SKILL.md): Review HiTechCloud invoices, account balance, credit and payment methods through the HiTechCloud MCP tools or the User API. Use when the user asks what they owe, which invoices are unpaid or overdue,...
+- [hitechcloud-cli](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-cli/SKILL.md): Use the official hitechcloud command-line tool (repository hitechcloudvn/hitechcloud-cli) to manage a HiTechCloud account from a terminal or CI pipeline - sign in with a personal access token, list...
+- [hitechcloud-compute-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-compute-sdk/SKILL.md): Use the official HiTechCloud Compute SDK (repository hitechcloudvn/hitechcloud-compute-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Compute API from application...
+- [hitechcloud-crm-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-crm-sdk/SKILL.md): Integrate the HiTechCloud CRM API (contacts, companies, deals, pipelines, activities, quotes, files, CSV import/export, webhooks) using the official hitechcloudvn/hitechcloud-crm-sdk for...
+- [hitechcloud-datacenter-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-datacenter-sdk/SKILL.md): Use the official HiTechCloud Data Center SDK (repository hitechcloudvn/hitechcloud-datacenter-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Data Center API from...
+- [hitechcloud-dns](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-dns/SKILL.md): Manage DNS zones and records hosted at HiTechCloud (domain DNS, DNS hosting zones, managed DNS, DNSSEC, rDNS) through the HiTechCloud MCP tools or the User API. Use when the user wants to list, add,...
+- [hitechcloud-domain-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-domain-sdk/SKILL.md): Use the official HiTechCloud Domains & DNS SDK (repository hitechcloudvn/hitechcloud-domain-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Domains & DNS API from...
+- [hitechcloud-domains](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-domains/SKILL.md): Look up, register, renew and manage domain names at HiTechCloud (including .vn and international TLDs) through the HiTechCloud MCP tools or the User API. Use when the user asks whether a domain is...
+- [hitechcloud-ecosystem](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-ecosystem/SKILL.md): Map of everything HiTechCloud publishes for developers and AI agents - APIs and base URLs, MCP servers, the core SDK and 24 product SDKs, Laravel/Rust/Go integrations, webhooks, reseller modules,...
+- [hitechcloud-einvoice-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-einvoice-sdk/SKILL.md): Use the official HiTechCloud eInvoice Connect SDK (repository hitechcloudvn/hitechcloud-einvoice-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud eInvoice Connect API...
+- [hitechcloud-ekyc-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-ekyc-sdk/SKILL.md): Use the official HiTechCloud eKYC API SDK (repository hitechcloudvn/hitechcloud-ekyc-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud eKYC API from application code....
+- [hitechcloud-go-core](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-go-core/SKILL.md): Use the Go module github.com/hitechcloudvn/hitechcloud-go-core and its adapter modules /gin, /echo (Echo v5) and /fiber (Fiber v3) to load HiTechCloud configuration from the environment, verify...
+- [hitechcloud-gpu-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-gpu-sdk/SKILL.md): Use the official HiTechCloud Cloud GPU SDK (repository hitechcloudvn/hitechcloud-gpu-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Cloud GPU API from application...
+- [hitechcloud-hosting-email-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-hosting-email-sdk/SKILL.md): Use the official HiTechCloud Hosting & Email SDK (repository hitechcloudvn/hitechcloud-hosting-email-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Hosting & Email...
+- [hitechcloud-id-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-id-sdk/SKILL.md): Use the official HiTechCloud ID (OAuth 2.0 / OpenID Connect) SDK (repository hitechcloudvn/hitechcloud-id-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud ID (OAuth 2.0...
+- [hitechcloud-laravel](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-laravel/SKILL.md): Integrate HiTechCloud products into a Laravel application with the official hitechcloud/PRODUCT-laravel Composer packages (24 products such as Compute, Domains, Sender, Pay Connect, Registrar, Status...
+- [hitechcloud-legaldocs-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-legaldocs-sdk/SKILL.md): Use the official HiTechCloud Legal Docs SDK (repository hitechcloudvn/hitechcloud-legaldocs-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Legal Docs API from...
+- [hitechcloud-licensing-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-licensing-sdk/SKILL.md): Use the official HiTechCloud Licensing (ELMS) SDK (repository hitechcloudvn/hitechcloud-licensing-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Licensing (ELMS) API...
+- [hitechcloud-mail](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-mail/SKILL.md): Install, configure and support HiTechCloud Mail, the private email client for macOS, Windows, Linux, iOS and Android (repositories hitechcloudvn/hitechcloud-mail-desktop, -mail-ios, -mail-android,...
+- [hitechcloud-managed-dns-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-managed-dns-sdk/SKILL.md): Use the official HiTechCloud Managed DNS SDK (repository hitechcloudvn/hitechcloud-managed-dns-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Managed DNS API from...
+- [hitechcloud-managed-services-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-managed-services-sdk/SKILL.md): Use the official HiTechCloud Managed Services SDK (repository hitechcloudvn/hitechcloud-managed-services-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Managed...
+- [hitechcloud-mcp](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-mcp/SKILL.md): Work on a customer's HiTechCloud account through the HiTechCloud customer MCP server (https://mcp.hitechcloud.vn/mcp). Use when HiTechCloud MCP tools are connected (whoami, my_* tools, registrar_*,...
+- [hitechcloud-mcp-admin](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-mcp-admin/SKILL.md): Rules for HiTechCloud staff who connect an AI assistant to the internal administrative MCP server (support, billing, legal, website and operations tools). Use only when the user is HiTechCloud staff,...
+- [hitechcloud-network-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-network-sdk/SKILL.md): Use the official HiTechCloud Network SDK (repository hitechcloudvn/hitechcloud-network-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Network API from application...
+- [hitechcloud-omnichannel-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-omnichannel-sdk/SKILL.md): Integrate the HiTechCloud Omnichannel API, which unifies Facebook, Instagram, Zalo, TikTok and website chat conversations behind one REST API, using the official...
+- [hitechcloud-payconnect-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-payconnect-sdk/SKILL.md): Use the official HiTechCloud Pay Connect SDK (repository hitechcloudvn/hitechcloud-payconnect-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Pay Connect API from...
+- [hitechcloud-pdp-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-pdp-sdk/SKILL.md): Use the official HiTechCloud PDP Suite — Consent API SDK (repository hitechcloudvn/hitechcloud-pdp-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud PDP Suite — Consent...
+- [hitechcloud-pki-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-pki-sdk/SKILL.md): Use the official HiTechCloud Private PKI — Public Repository SDK (repository hitechcloudvn/hitechcloud-pki-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Private PKI...
+- [hitechcloud-rdap-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-rdap-sdk/SKILL.md): Use the official HiTechCloud RDAP SDK (repository hitechcloudvn/hitechcloud-rdap-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud RDAP API from application code. Public...
+- [hitechcloud-registrar-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-registrar-sdk/SKILL.md): Use the official HiTechCloud Registrar SDK (repository hitechcloudvn/hitechcloud-registrar-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Registrar API from...
+- [hitechcloud-reseller](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-reseller/SKILL.md): Install, configure and troubleshoot the HiTechCloud reseller modules that let a hosting company resell my.hitechcloud.vn services (cloud servers, GPU, dedicated, storage, hosting and email, SSL, DNS,...
+- [hitechcloud-rust-core](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-rust-core/SKILL.md): Use the hitechcloud-core Rust crate (repository hitechcloud-rust-core) with axum 0.8 or actix-web 4 - configuration from environment variables, verified webhook extractors, shared SDK client - and...
+- [hitechcloud-sale-ai-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-sale-ai-sdk/SKILL.md): Integrate HiTechCloud Sale AI, the multichannel sales chatbot and conversation automation platform (Facebook Messenger, Instagram, Zalo, website), using the official...
+- [hitechcloud-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-sdk/SKILL.md): Pick and use the official HiTechCloud User API SDK (hitechcloud-sdk v2.1.0) for a given programming language (Python, Node.js/TypeScript, PHP, Go, Java, C#, Ruby, Rust and more) from the...
+- [hitechcloud-sender-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-sender-sdk/SKILL.md): Use the official HiTechCloud Sender SDK (repository hitechcloudvn/hitechcloud-sender-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Sender API from application code....
+- [hitechcloud-software-licenses-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-software-licenses-sdk/SKILL.md): Use the official HiTechCloud Software Licenses SDK (repository hitechcloudvn/hitechcloud-software-licenses-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Software...
+- [hitechcloud-status-page-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-status-page-sdk/SKILL.md): Use the official HiTechCloud Status Page SDK (repository hitechcloudvn/hitechcloud-status-page-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Status Page API from...
+- [hitechcloud-storage-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-storage-sdk/SKILL.md): Use the official HiTechCloud Storage SDK (repository hitechcloudvn/hitechcloud-storage-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Storage API from application...
+- [hitechcloud-support-tickets](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-support-tickets/SKILL.md): Read, open, reply to and close HiTechCloud support tickets through the HiTechCloud MCP tools or the User API. Use when the user wants to contact HiTechCloud support, check ticket status or replies,...
+- [hitechcloud-terraform](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-terraform/SKILL.md): Manage HiTechCloud infrastructure as code with the official Terraform / OpenTofu provider hitechcloudvn/hitechcloud (repository hitechcloudvn/terraform-provider-hitechcloud) - VMs, AI Factory GPU...
+- [hitechcloud-tools-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-tools-sdk/SKILL.md): Call the HiTechCloud Tools API, the developer API behind the tools.hitechcloud.vn portal with 455 endpoints in 15 groups (network and GeoIP, domains and SSL, email and DNS, developer tools, SEO,...
+- [hitechcloud-user-api](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-user-api/SKILL.md): Call the HiTechCloud User API (REST/JSON for the my.hitechcloud.vn customer portal) with a personal access token or JWT. Use when the user wants to script or automate their HiTechCloud account over...
+- [hitechcloud-vneid-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-vneid-sdk/SKILL.md): Integrate the HiTechCloud eKYC VNeID gateway (Agent Gateway to the Ministry of Public Security C06 identity platform) using the official hitechcloudvn/hitechcloud-vneid-sdk for Node.js/TypeScript,...
+- [hitechcloud-waf-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-waf-sdk/SKILL.md): Automate the HiTechCloud WAF (web application firewall) administration API, 227 endpoints in 25 groups such as sites, policies, Skynet AI rules, ACL and rate limits, anti-bot, SSL certificates,...
+- [hitechcloud-webhooks](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-webhooks/SKILL.md): Receive and verify HiTechCloud webhooks from Pay Connect, Registrar, Sender and Status Page in Go (net/http, Gin, Echo, Fiber via hitechcloud-PRODUCT-go-web), Rust (axum, actix-web via the...
+- [hitechpos-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechpos-sdk/SKILL.md): Integrate HiTechPos, HiTechCloud's multi-channel sales and point-of-sale platform (products, orders, per-warehouse inventory, customers, suppliers, promotions, cash book and debt, analytics,...
+- [vietqr-core-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/vietqr-core-sdk/SKILL.md): Generate, decode and validate VietQR (NAPAS 247 / EMVCo) bank-transfer QR codes offline with the open-source hitechcloudvn/vietqr-core-sdk, which has native SDKs (Node.js/TypeScript, Python with CLI,...
+
+## Core SDK
+
+- [hitechcloud-sdk](https://github.com/hitechcloudvn/hitechcloud-sdk): release v2.1.0; published: packagist hitechcloud/sdk, go github.com/hitechcloudvn/hitechcloud-sdk/sdk/go/v2, crates.io hitechcloud-sdk
+
+## Product SDKs
+
+- [hitechcloud-ai-sdk](https://github.com/hitechcloudvn/hitechcloud-ai-sdk): release v0.1.0; published: packagist hitechcloud/ai-sdk, go github.com/hitechcloudvn/hitechcloud-ai-sdk/go, crates.io hitechcloud-ai
+- [hitechcloud-ai-shield-sdk](https://github.com/hitechcloudvn/hitechcloud-ai-shield-sdk): release v0.1.0; published: packagist hitechcloud/ai-shield-sdk, go github.com/hitechcloudvn/hitechcloud-ai-shield-sdk/go, crates.io hitechcloud-ai-shield
+- [hitechcloud-compute-sdk](https://github.com/hitechcloudvn/hitechcloud-compute-sdk): release v0.1.0; published: packagist hitechcloud/compute-sdk, go github.com/hitechcloudvn/hitechcloud-compute-sdk/go, crates.io hitechcloud-compute
+- [hitechcloud-crm-sdk](https://github.com/hitechcloudvn/hitechcloud-crm-sdk): release v1.0.1; published: go github.com/hitechcloudvn/hitechcloud-crm-sdk/sdk/go
+- [hitechcloud-datacenter-sdk](https://github.com/hitechcloudvn/hitechcloud-datacenter-sdk): release v0.1.0; published: packagist hitechcloud/datacenter-sdk, go github.com/hitechcloudvn/hitechcloud-datacenter-sdk/go, crates.io hitechcloud-datacenter
+- [hitechcloud-domain-sdk](https://github.com/hitechcloudvn/hitechcloud-domain-sdk): release v0.1.0; published: packagist hitechcloud/domain-sdk, go github.com/hitechcloudvn/hitechcloud-domain-sdk/go, crates.io hitechcloud-domain
+- [hitechcloud-einvoice-sdk](https://github.com/hitechcloudvn/hitechcloud-einvoice-sdk): release v0.1.0; published: packagist hitechcloud/einvoice-sdk, go github.com/hitechcloudvn/hitechcloud-einvoice-sdk/go, crates.io hitechcloud-einvoice
+- [hitechcloud-ekyc-ios-sdk](https://github.com/hitechcloudvn/hitechcloud-ekyc-ios-sdk): release v1.0.0
+- [hitechcloud-ekyc-sdk](https://github.com/hitechcloudvn/hitechcloud-ekyc-sdk): release v0.1.0; published: packagist hitechcloud/ekyc-sdk, go github.com/hitechcloudvn/hitechcloud-ekyc-sdk/go, crates.io hitechcloud-ekyc
+- [hitechcloud-gpu-sdk](https://github.com/hitechcloudvn/hitechcloud-gpu-sdk): release v0.1.0; published: packagist hitechcloud/gpu-sdk, go github.com/hitechcloudvn/hitechcloud-gpu-sdk/go, crates.io hitechcloud-gpu
+- [hitechcloud-hosting-email-sdk](https://github.com/hitechcloudvn/hitechcloud-hosting-email-sdk): release v0.1.0; published: packagist hitechcloud/hosting-email-sdk, go github.com/hitechcloudvn/hitechcloud-hosting-email-sdk/go, crates.io hitechcloud-hosting-email
+- [hitechcloud-id-sdk](https://github.com/hitechcloudvn/hitechcloud-id-sdk): release v0.1.0; published: packagist hitechcloud/id-sdk, go github.com/hitechcloudvn/hitechcloud-id-sdk/go, crates.io hitechcloud-id
+- [hitechcloud-legaldocs-sdk](https://github.com/hitechcloudvn/hitechcloud-legaldocs-sdk): release v0.1.0; published: packagist hitechcloud/legaldocs-sdk, go github.com/hitechcloudvn/hitechcloud-legaldocs-sdk/go, crates.io hitechcloud-legaldocs
+- [hitechcloud-licensing-sdk](https://github.com/hitechcloudvn/hitechcloud-licensing-sdk): release v0.1.0; published: packagist hitechcloud/licensing-sdk, go github.com/hitechcloudvn/hitechcloud-licensing-sdk/go, crates.io hitechcloud-licensing
+- [hitechcloud-managed-dns-sdk](https://github.com/hitechcloudvn/hitechcloud-managed-dns-sdk): release v0.1.0; published: packagist hitechcloud/managed-dns-sdk, go github.com/hitechcloudvn/hitechcloud-managed-dns-sdk/go, crates.io hitechcloud-managed-dns
+- [hitechcloud-managed-services-sdk](https://github.com/hitechcloudvn/hitechcloud-managed-services-sdk): release v0.1.0; published: packagist hitechcloud/managed-services-sdk, go github.com/hitechcloudvn/hitechcloud-managed-services-sdk/go, crates.io hitechcloud-managed-services
+- [hitechcloud-network-sdk](https://github.com/hitechcloudvn/hitechcloud-network-sdk): release v0.1.0; published: packagist hitechcloud/network-sdk, go github.com/hitechcloudvn/hitechcloud-network-sdk/go, crates.io hitechcloud-network
+- [hitechcloud-omnichannel-sdk](https://github.com/hitechcloudvn/hitechcloud-omnichannel-sdk): release v1.0.0; published: go github.com/hitechcloudvn/hitechcloud-omnichannel-sdk/sdk/go
+- [hitechcloud-payconnect-sdk](https://github.com/hitechcloudvn/hitechcloud-payconnect-sdk): release v0.1.0; published: packagist hitechcloud/payconnect-sdk, go github.com/hitechcloudvn/hitechcloud-payconnect-sdk/go, crates.io hitechcloud-payconnect
+- [hitechcloud-pdp-sdk](https://github.com/hitechcloudvn/hitechcloud-pdp-sdk): release v0.1.0; published: packagist hitechcloud/pdp-sdk, go github.com/hitechcloudvn/hitechcloud-pdp-sdk/go
+- [hitechcloud-pki-sdk](https://github.com/hitechcloudvn/hitechcloud-pki-sdk): release v0.1.0; published: packagist hitechcloud/pki-sdk, go github.com/hitechcloudvn/hitechcloud-pki-sdk/go
+- [hitechcloud-rdap-sdk](https://github.com/hitechcloudvn/hitechcloud-rdap-sdk): release v0.1.0; published: packagist hitechcloud/rdap-sdk, go github.com/hitechcloudvn/hitechcloud-rdap-sdk/go
+- [hitechcloud-registrar-sdk](https://github.com/hitechcloudvn/hitechcloud-registrar-sdk): release v0.1.0; published: packagist hitechcloud/registrar-sdk, go github.com/hitechcloudvn/hitechcloud-registrar-sdk/go, crates.io hitechcloud-registrar
+- [hitechcloud-sale-ai-sdk](https://github.com/hitechcloudvn/hitechcloud-sale-ai-sdk): release v1.0.1; published: go github.com/hitechcloudvn/hitechcloud-sale-ai-sdk/sdk/go
+- [hitechcloud-sender-sdk](https://github.com/hitechcloudvn/hitechcloud-sender-sdk): release v0.1.0; published: packagist hitechcloud/sender-sdk, go github.com/hitechcloudvn/hitechcloud-sender-sdk/go, crates.io hitechcloud-sender
+- [hitechcloud-software-licenses-sdk](https://github.com/hitechcloudvn/hitechcloud-software-licenses-sdk): release v0.1.0; published: packagist hitechcloud/software-licenses-sdk, go github.com/hitechcloudvn/hitechcloud-software-licenses-sdk/go
+- [hitechcloud-status-page-sdk](https://github.com/hitechcloudvn/hitechcloud-status-page-sdk): release v0.1.0; published: packagist hitechcloud/status-page-sdk, go github.com/hitechcloudvn/hitechcloud-status-page-sdk/go, crates.io hitechcloud-status-page
+- [hitechcloud-storage-sdk](https://github.com/hitechcloudvn/hitechcloud-storage-sdk): release v0.1.0; published: packagist hitechcloud/storage-sdk, go github.com/hitechcloudvn/hitechcloud-storage-sdk/go
+- [hitechcloud-tools-sdk](https://github.com/hitechcloudvn/hitechcloud-tools-sdk): release v1.1.0; published: go github.com/hitechcloudvn/hitechcloud-tools-sdk/sdk/go
+- [hitechcloud-vneid-sdk](https://github.com/hitechcloudvn/hitechcloud-vneid-sdk): release v1.0.0; published: go github.com/hitechcloudvn/hitechcloud-vneid-sdk/sdk/go
+- [hitechcloud-waf-sdk](https://github.com/hitechcloudvn/hitechcloud-waf-sdk): release v1.0.1; published: go github.com/hitechcloudvn/hitechcloud-waf-sdk/sdk/go
+- [hitechpos-sdk](https://github.com/hitechcloudvn/hitechpos-sdk): release v1.0.1; published: go github.com/hitechcloudvn/hitechpos-sdk/sdk/go
+- [vietqr-core-sdk](https://github.com/hitechcloudvn/vietqr-core-sdk): release v1.0.0; published: go github.com/hitechcloudvn/vietqr-core-sdk/sdks/golang
+
+## Framework integrations (Rust, Go, webhooks)
+
+- [hitechcloud-go-core](https://github.com/hitechcloudvn/hitechcloud-go-core): release v0.1.0; published: go github.com/hitechcloudvn/hitechcloud-go-core/echo, go github.com/hitechcloudvn/hitechcloud-go-core/fiber, go github.com/hitechcloudvn/hitechcloud-go-core/gin
+- [hitechcloud-payconnect-go-web](https://github.com/hitechcloudvn/hitechcloud-payconnect-go-web): release v0.1.0; published: go github.com/hitechcloudvn/hitechcloud-payconnect-go-web/echo, go github.com/hitechcloudvn/hitechcloud-payconnect-go-web/fiber, go github.com/hitechcloudvn/hitechcloud-payconnect-go-web/gin
+- [hitechcloud-payconnect-rust-web](https://github.com/hitechcloudvn/hitechcloud-payconnect-rust-web): release v0.1.0; published: crates.io hitechcloud-payconnect-web
+- [hitechcloud-registrar-go-web](https://github.com/hitechcloudvn/hitechcloud-registrar-go-web): release v0.1.0; published: go github.com/hitechcloudvn/hitechcloud-registrar-go-web/echo, go github.com/hitechcloudvn/hitechcloud-registrar-go-web/fiber, go github.com/hitechcloudvn/hitechcloud-registrar-go-web/gin
+- [hitechcloud-registrar-rust-web](https://github.com/hitechcloudvn/hitechcloud-registrar-rust-web): release v0.1.0; published: crates.io hitechcloud-registrar-web
+- [hitechcloud-rust-core](https://github.com/hitechcloudvn/hitechcloud-rust-core): release v0.1.0; published: crates.io hitechcloud-core
+- [hitechcloud-sender-go-web](https://github.com/hitechcloudvn/hitechcloud-sender-go-web): release v0.1.0; published: go github.com/hitechcloudvn/hitechcloud-sender-go-web/echo, go github.com/hitechcloudvn/hitechcloud-sender-go-web/fiber, go github.com/hitechcloudvn/hitechcloud-sender-go-web/gin
+- [hitechcloud-sender-rust-web](https://github.com/hitechcloudvn/hitechcloud-sender-rust-web): release v0.1.0; published: crates.io hitechcloud-sender-web
+- [hitechcloud-status-page-go-web](https://github.com/hitechcloudvn/hitechcloud-status-page-go-web): release v0.1.0; published: go github.com/hitechcloudvn/hitechcloud-status-page-go-web/echo, go github.com/hitechcloudvn/hitechcloud-status-page-go-web/fiber, go github.com/hitechcloudvn/hitechcloud-status-page-go-web/gin
+- [hitechcloud-status-page-rust-web](https://github.com/hitechcloudvn/hitechcloud-status-page-rust-web): release v0.1.0; published: crates.io hitechcloud-status-page-web
+
+## Laravel packages
+
+- [hitechcloud-ai-laravel](https://github.com/hitechcloudvn/hitechcloud-ai-laravel): release v0.1.1; published: packagist hitechcloud/ai-laravel
+- [hitechcloud-ai-shield-laravel](https://github.com/hitechcloudvn/hitechcloud-ai-shield-laravel): release v0.1.1; published: packagist hitechcloud/ai-shield-laravel
+- [hitechcloud-compute-laravel](https://github.com/hitechcloudvn/hitechcloud-compute-laravel): release v0.1.1; published: packagist hitechcloud/compute-laravel
+- [hitechcloud-datacenter-laravel](https://github.com/hitechcloudvn/hitechcloud-datacenter-laravel): release v0.1.1; published: packagist hitechcloud/datacenter-laravel
+- [hitechcloud-domain-laravel](https://github.com/hitechcloudvn/hitechcloud-domain-laravel): release v0.1.1; published: packagist hitechcloud/domain-laravel
+- [hitechcloud-einvoice-laravel](https://github.com/hitechcloudvn/hitechcloud-einvoice-laravel): release v0.1.1; published: packagist hitechcloud/einvoice-laravel
+- [hitechcloud-ekyc-laravel](https://github.com/hitechcloudvn/hitechcloud-ekyc-laravel): release v0.1.1; published: packagist hitechcloud/ekyc-laravel
+- [hitechcloud-gpu-laravel](https://github.com/hitechcloudvn/hitechcloud-gpu-laravel): release v0.1.1; published: packagist hitechcloud/gpu-laravel
+- [hitechcloud-hosting-email-laravel](https://github.com/hitechcloudvn/hitechcloud-hosting-email-laravel): release v0.1.1; published: packagist hitechcloud/hosting-email-laravel
+- [hitechcloud-id-laravel](https://github.com/hitechcloudvn/hitechcloud-id-laravel): release v0.1.1; published: packagist hitechcloud/id-laravel
+- [hitechcloud-laravel-core](https://github.com/hitechcloudvn/hitechcloud-laravel-core): release v0.1.1; published: packagist hitechcloud/laravel-core
+- [hitechcloud-legaldocs-laravel](https://github.com/hitechcloudvn/hitechcloud-legaldocs-laravel): release v0.1.1; published: packagist hitechcloud/legaldocs-laravel
+- [hitechcloud-licensing-laravel](https://github.com/hitechcloudvn/hitechcloud-licensing-laravel): release v0.1.1; published: packagist hitechcloud/licensing-laravel
+- [hitechcloud-managed-dns-laravel](https://github.com/hitechcloudvn/hitechcloud-managed-dns-laravel): release v0.1.1; published: packagist hitechcloud/managed-dns-laravel
+- [hitechcloud-managed-services-laravel](https://github.com/hitechcloudvn/hitechcloud-managed-services-laravel): release v0.1.1; published: packagist hitechcloud/managed-services-laravel
+- [hitechcloud-network-laravel](https://github.com/hitechcloudvn/hitechcloud-network-laravel): release v0.1.1; published: packagist hitechcloud/network-laravel
+- [hitechcloud-payconnect-laravel](https://github.com/hitechcloudvn/hitechcloud-payconnect-laravel): release v0.1.1; published: packagist hitechcloud/payconnect-laravel
+- [hitechcloud-pdp-laravel](https://github.com/hitechcloudvn/hitechcloud-pdp-laravel): release v0.1.1; published: packagist hitechcloud/pdp-laravel
+- [hitechcloud-pki-laravel](https://github.com/hitechcloudvn/hitechcloud-pki-laravel): release v0.1.1; published: packagist hitechcloud/pki-laravel
+- [hitechcloud-rdap-laravel](https://github.com/hitechcloudvn/hitechcloud-rdap-laravel): release v0.1.1; published: packagist hitechcloud/rdap-laravel
+- [hitechcloud-registrar-laravel](https://github.com/hitechcloudvn/hitechcloud-registrar-laravel): release v0.1.1; published: packagist hitechcloud/registrar-laravel
+- [hitechcloud-sender-laravel](https://github.com/hitechcloudvn/hitechcloud-sender-laravel): release v0.1.1; published: packagist hitechcloud/sender-laravel
+- [hitechcloud-software-licenses-laravel](https://github.com/hitechcloudvn/hitechcloud-software-licenses-laravel): release v0.1.1; published: packagist hitechcloud/software-licenses-laravel
+- [hitechcloud-status-page-laravel](https://github.com/hitechcloudvn/hitechcloud-status-page-laravel): release v0.1.1; published: packagist hitechcloud/status-page-laravel
+- [hitechcloud-storage-laravel](https://github.com/hitechcloudvn/hitechcloud-storage-laravel): release v0.1.1; published: packagist hitechcloud/storage-laravel
+
+## Reseller modules
+
+- [hitechcloud-billmanager-cloudserver](https://github.com/hitechcloudvn/hitechcloud-billmanager-cloudserver): release v0.1.0
+- [hitechcloud-billmanager-core](https://github.com/hitechcloudvn/hitechcloud-billmanager-core): release v0.1.0; published: packagist hitechcloud/billmanager-core
+- [hitechcloud-billmanager-dedicated](https://github.com/hitechcloudvn/hitechcloud-billmanager-dedicated): release v0.1.0
+- [hitechcloud-billmanager-dns](https://github.com/hitechcloudvn/hitechcloud-billmanager-dns): release v0.1.0
+- [hitechcloud-billmanager-domains](https://github.com/hitechcloudvn/hitechcloud-billmanager-domains): release v0.1.0
+- [hitechcloud-billmanager-gpu](https://github.com/hitechcloudvn/hitechcloud-billmanager-gpu): release v0.1.0
+- [hitechcloud-billmanager-hostingemail](https://github.com/hitechcloudvn/hitechcloud-billmanager-hostingemail): release v0.1.0
+- [hitechcloud-billmanager-licenses](https://github.com/hitechcloudvn/hitechcloud-billmanager-licenses): release v0.1.0
+- [hitechcloud-billmanager-services](https://github.com/hitechcloudvn/hitechcloud-billmanager-services): release v0.1.0
+- [hitechcloud-billmanager-ssl](https://github.com/hitechcloudvn/hitechcloud-billmanager-ssl): release v0.1.0
+- [hitechcloud-billmanager-storage](https://github.com/hitechcloudvn/hitechcloud-billmanager-storage): release v0.1.0
+- [hitechcloud-blesta-cloudserver](https://github.com/hitechcloudvn/hitechcloud-blesta-cloudserver): release v0.1.0
+- [hitechcloud-blesta-core](https://github.com/hitechcloudvn/hitechcloud-blesta-core): release v0.1.1; published: packagist hitechcloud/blesta-core
+- [hitechcloud-blesta-dedicated](https://github.com/hitechcloudvn/hitechcloud-blesta-dedicated): release v0.1.0
+- [hitechcloud-blesta-dns](https://github.com/hitechcloudvn/hitechcloud-blesta-dns): release v0.1.0
+- [hitechcloud-blesta-domains](https://github.com/hitechcloudvn/hitechcloud-blesta-domains): release v0.1.0
+- [hitechcloud-blesta-gpu](https://github.com/hitechcloudvn/hitechcloud-blesta-gpu): release v0.1.0
+- [hitechcloud-blesta-hostingemail](https://github.com/hitechcloudvn/hitechcloud-blesta-hostingemail): release v0.1.0
+- [hitechcloud-blesta-licenses](https://github.com/hitechcloudvn/hitechcloud-blesta-licenses): release v0.1.0
+- [hitechcloud-blesta-services](https://github.com/hitechcloudvn/hitechcloud-blesta-services): release v0.1.0
+- [hitechcloud-blesta-ssl](https://github.com/hitechcloudvn/hitechcloud-blesta-ssl): release v0.1.0
+- [hitechcloud-blesta-storage](https://github.com/hitechcloudvn/hitechcloud-blesta-storage): release v0.1.0
+- [hitechcloud-clientexec-cloudserver](https://github.com/hitechcloudvn/hitechcloud-clientexec-cloudserver): release v0.1.0
+- [hitechcloud-clientexec-core](https://github.com/hitechcloudvn/hitechcloud-clientexec-core): release v0.1.1; published: packagist hitechcloud/clientexec-core
+- [hitechcloud-clientexec-dedicated](https://github.com/hitechcloudvn/hitechcloud-clientexec-dedicated): release v0.1.0
+- [hitechcloud-clientexec-dns](https://github.com/hitechcloudvn/hitechcloud-clientexec-dns): release v0.1.0
+- [hitechcloud-clientexec-domains](https://github.com/hitechcloudvn/hitechcloud-clientexec-domains): release v0.1.0
+- [hitechcloud-clientexec-gpu](https://github.com/hitechcloudvn/hitechcloud-clientexec-gpu): release v0.1.0
+- [hitechcloud-clientexec-hostingemail](https://github.com/hitechcloudvn/hitechcloud-clientexec-hostingemail): release v0.1.0
+- [hitechcloud-clientexec-licenses](https://github.com/hitechcloudvn/hitechcloud-clientexec-licenses): release v0.1.0
+- [hitechcloud-clientexec-services](https://github.com/hitechcloudvn/hitechcloud-clientexec-services): release v0.1.0
+- [hitechcloud-clientexec-ssl](https://github.com/hitechcloudvn/hitechcloud-clientexec-ssl): release v0.1.0
+- [hitechcloud-clientexec-storage](https://github.com/hitechcloudvn/hitechcloud-clientexec-storage): release v0.1.0
+- [hitechcloud-fossbilling-cloudserver](https://github.com/hitechcloudvn/hitechcloud-fossbilling-cloudserver): release v0.1.0
+- [hitechcloud-fossbilling-core](https://github.com/hitechcloudvn/hitechcloud-fossbilling-core): release v0.1.1; published: packagist hitechcloud/fossbilling-core
+- [hitechcloud-fossbilling-dedicated](https://github.com/hitechcloudvn/hitechcloud-fossbilling-dedicated): release v0.1.0
+- [hitechcloud-fossbilling-dns](https://github.com/hitechcloudvn/hitechcloud-fossbilling-dns): release v0.1.0
+- [hitechcloud-fossbilling-domains](https://github.com/hitechcloudvn/hitechcloud-fossbilling-domains): release v0.1.0
+- [hitechcloud-fossbilling-gpu](https://github.com/hitechcloudvn/hitechcloud-fossbilling-gpu): release v0.1.0
+- [hitechcloud-fossbilling-hostingemail](https://github.com/hitechcloudvn/hitechcloud-fossbilling-hostingemail): release v0.1.0
+- [hitechcloud-fossbilling-licenses](https://github.com/hitechcloudvn/hitechcloud-fossbilling-licenses): release v0.1.0
+- [hitechcloud-fossbilling-services](https://github.com/hitechcloudvn/hitechcloud-fossbilling-services): release v0.1.0
+- [hitechcloud-fossbilling-ssl](https://github.com/hitechcloudvn/hitechcloud-fossbilling-ssl): release v0.1.0
+- [hitechcloud-fossbilling-storage](https://github.com/hitechcloudvn/hitechcloud-fossbilling-storage): release v0.1.0
+- [hitechcloud-hostbill-cloud-server](https://github.com/hitechcloudvn/hitechcloud-hostbill-cloud-server): release v0.1.0
+- [hitechcloud-hostbill-core](https://github.com/hitechcloudvn/hitechcloud-hostbill-core): release v0.1.1
+- [hitechcloud-hostbill-dedicated](https://github.com/hitechcloudvn/hitechcloud-hostbill-dedicated): release v0.1.0
+- [hitechcloud-hostbill-dns](https://github.com/hitechcloudvn/hitechcloud-hostbill-dns): release v0.1.0
+- [hitechcloud-hostbill-domains](https://github.com/hitechcloudvn/hitechcloud-hostbill-domains): release v0.1.1
+- [hitechcloud-hostbill-gpu](https://github.com/hitechcloudvn/hitechcloud-hostbill-gpu): release v0.1.0
+- [hitechcloud-hostbill-hosting-email](https://github.com/hitechcloudvn/hitechcloud-hostbill-hosting-email): release v0.1.0
+- [hitechcloud-hostbill-licenses](https://github.com/hitechcloudvn/hitechcloud-hostbill-licenses): release v0.1.0
+- [hitechcloud-hostbill-services](https://github.com/hitechcloudvn/hitechcloud-hostbill-services): release v0.1.0
+- [hitechcloud-hostbill-ssl](https://github.com/hitechcloudvn/hitechcloud-hostbill-ssl): release v0.1.0
+- [hitechcloud-hostbill-storage](https://github.com/hitechcloudvn/hitechcloud-hostbill-storage): release v0.1.0
+- [hitechcloud-paymenter-cloudserver](https://github.com/hitechcloudvn/hitechcloud-paymenter-cloudserver): release v0.1.0
+- [hitechcloud-paymenter-core](https://github.com/hitechcloudvn/hitechcloud-paymenter-core): release v0.1.1; published: packagist hitechcloud/paymenter-core
+- [hitechcloud-paymenter-dedicated](https://github.com/hitechcloudvn/hitechcloud-paymenter-dedicated): release v0.1.0
+- [hitechcloud-paymenter-dns](https://github.com/hitechcloudvn/hitechcloud-paymenter-dns): release v0.1.0
+- [hitechcloud-paymenter-gpu](https://github.com/hitechcloudvn/hitechcloud-paymenter-gpu): release v0.1.0
+- [hitechcloud-paymenter-hostingemail](https://github.com/hitechcloudvn/hitechcloud-paymenter-hostingemail): release v0.1.0
+- [hitechcloud-paymenter-licenses](https://github.com/hitechcloudvn/hitechcloud-paymenter-licenses): release v0.1.0
+- [hitechcloud-paymenter-services](https://github.com/hitechcloudvn/hitechcloud-paymenter-services): release v0.1.0
+- [hitechcloud-paymenter-ssl](https://github.com/hitechcloudvn/hitechcloud-paymenter-ssl): release v0.1.0
+- [hitechcloud-paymenter-storage](https://github.com/hitechcloudvn/hitechcloud-paymenter-storage): release v0.1.0
+- [hitechcloud-reseller-php](https://github.com/hitechcloudvn/hitechcloud-reseller-php): release v0.1.2; published: packagist hitechcloud/reseller
+- [hitechcloud-whmcs-cloud-server](https://github.com/hitechcloudvn/hitechcloud-whmcs-cloud-server): release v0.1.0
+- [hitechcloud-whmcs-core](https://github.com/hitechcloudvn/hitechcloud-whmcs-core): release v0.1.1
+- [hitechcloud-whmcs-dedicated](https://github.com/hitechcloudvn/hitechcloud-whmcs-dedicated): release v0.1.0
+- [hitechcloud-whmcs-dns](https://github.com/hitechcloudvn/hitechcloud-whmcs-dns): release v0.1.0
+- [hitechcloud-whmcs-domains](https://github.com/hitechcloudvn/hitechcloud-whmcs-domains): release v0.1.1
+- [hitechcloud-whmcs-gpu](https://github.com/hitechcloudvn/hitechcloud-whmcs-gpu): release v0.1.0
+- [hitechcloud-whmcs-hosting-email](https://github.com/hitechcloudvn/hitechcloud-whmcs-hosting-email): release v0.1.0
+- [hitechcloud-whmcs-licenses](https://github.com/hitechcloudvn/hitechcloud-whmcs-licenses): release v0.1.0
+- [hitechcloud-whmcs-services](https://github.com/hitechcloudvn/hitechcloud-whmcs-services): release v0.1.0
+- [hitechcloud-whmcs-ssl](https://github.com/hitechcloudvn/hitechcloud-whmcs-ssl): release v0.1.0
+- [hitechcloud-whmcs-storage](https://github.com/hitechcloudvn/hitechcloud-whmcs-storage): release v0.1.0
+
+## AI client plugins
+
+- [hitechcloud-skills](https://github.com/hitechcloudvn/hitechcloud-skills): release v0.1.2
+- [hitechcloud-codex](https://github.com/hitechcloudvn/hitechcloud-codex): release v0.1.1
+- [hitechcloud-chatgpt](https://github.com/hitechcloudvn/hitechcloud-chatgpt): release v0.1.1
+- [hitechcloud-gemini](https://github.com/hitechcloudvn/hitechcloud-gemini): release v0.1.1
+- [hitechcloud-adk](https://github.com/hitechcloudvn/hitechcloud-adk): release v0.1.0
+- [hitechcloud-copilot](https://github.com/hitechcloudvn/hitechcloud-copilot): release v0.1.2
+- [hitechcloud-copilot-studio](https://github.com/hitechcloudvn/hitechcloud-copilot-studio): release v0.1.0
+- [hitechcloud-kiro](https://github.com/hitechcloudvn/hitechcloud-kiro): release v0.1.2
+- [hitechcloud-cursor](https://github.com/hitechcloudvn/hitechcloud-cursor): release v0.1.0
+- [hitechcloud-windsurf](https://github.com/hitechcloudvn/hitechcloud-windsurf): release v0.1.0
+- [hitechcloud-cline](https://github.com/hitechcloudvn/hitechcloud-cline): release v0.1.0
+- [hitechcloud-roo](https://github.com/hitechcloudvn/hitechcloud-roo): release v0.1.0
+- [hitechcloud-continue](https://github.com/hitechcloudvn/hitechcloud-continue): release v0.1.0
+- [hitechcloud-zed](https://github.com/hitechcloudvn/hitechcloud-zed): release v0.1.1
+- [hitechcloud-neovim](https://github.com/hitechcloudvn/hitechcloud-neovim): release v0.1.0
+- [hitechcloud-jetbrains](https://github.com/hitechcloudvn/hitechcloud-jetbrains): release v0.1.0
+- [hitechcloud-vscode](https://github.com/hitechcloudvn/hitechcloud-vscode): release v0.1.0
+- [hitechcloud-visualstudio](https://github.com/hitechcloudvn/hitechcloud-visualstudio): release v0.1.0
+
+## CLI
+
+- [hitechcloud-cli](https://github.com/hitechcloudvn/hitechcloud-cli): release v0.2.1; published: go github.com/hitechcloudvn/hitechcloud-cli
+
+## Terraform
+
+- [terraform-provider-hitechcloud](https://github.com/hitechcloudvn/terraform-provider-hitechcloud): release v1.2.2; published: go github.com/hitechcloudvn/terraform-provider-hitechcloud
+
+## HiTechCloud Mail and Homebrew tap
+
+- [hitechcloud-mail-android](https://github.com/hitechcloudvn/hitechcloud-mail-android): release n/a
+- [hitechcloud-mail-desktop](https://github.com/hitechcloudvn/hitechcloud-mail-desktop): release v0.1.88-hitechcloud.1
+- [hitechcloud-mail-desktop-core](https://github.com/hitechcloudvn/hitechcloud-mail-desktop-core): release v0.1.132-hitechcloud.1
+- [hitechcloud-mail-ios](https://github.com/hitechcloudvn/hitechcloud-mail-ios): release n/a
+- [hitechcloud-mail-push](https://github.com/hitechcloudvn/hitechcloud-mail-push): release n/a
+- [homebrew-tap](https://github.com/hitechcloudvn/homebrew-tap): release n/a; published: homebrew hitechcloudvn/tap/hitechcloud-cli, homebrew-cask hitechcloudvn/tap/hitechcloud-mail
