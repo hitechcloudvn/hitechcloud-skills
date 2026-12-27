@@ -6,6 +6,22 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-28
+
+### Changed
+
+1. `hitechcloud-panel`: hitechcloud.org is retired (product site and docs are https://panel.hitechcloud.vn,
+   only `mirrors.hitechcloud.org` stays as the download host for servers); the old
+   `curl -sSL https://hitechcloud.org` command is replaced by `bash <(curl -fsSL https://get.panel.hitechcloud.vn)`,
+   which verifies the GPG (`9A8B5A338EF9F1E58AD25368B005666BC054D302`) and Ed25519 signatures.
+2. `hitechcloud-panel`: new Ed25519 release signing key `a75d0fef44427f5c` from Panel 4.3.2 (the old key
+   `e36116ab8dcff9ab` was lost); servers running CLI 4.0.1 to 4.3.1 must re-run the install command once
+   to reach 4.3.2.
+3. `hitechcloud-panel`: package repository https://packages.hitechcloud.org (el8/el9/el10, Debian bookworm,
+   Ubuntu jammy/noble, `index.json`, sample `.repo`/`.list` files, `RPM-GPG-KEY-hitechcloud`).
+4. `hitechcloud-ecosystem`, `catalogue.json` (0.3.2) and `llms.txt`: the same Panel facts; AI client plugin
+   releases 0.3.2.
+
 ## [0.3.1] - 2026-12-27
 
 ### Changed
