@@ -6,6 +6,18 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-27
+
+### Changed
+
+1. `hitechcloud-sdk`: User API SDK v2.2.0 adds Kotlin (`vn.hitechcloud:hitechcloud-sdk-kotlin`, GitHub Packages),
+   Swift (`HiTechCloudSDK`, SwiftPM from the tag, `Package.swift` at the repository root) and Dart/Flutter
+   (`hitechcloud_sdk`, install from git until pub.dev); install table, quick starts and `references/languages.md` updated.
+2. The 24 product SDK skills: Kotlin, Swift and Dart rows in the install tables; every product SDK is now 11 languages,
+   release v0.2.0 (ai, ai-shield, compute, datacenter, domain, einvoice, registrar, sender) or v0.2.1 (the others).
+3. `catalogue.json` (0.2.2), `llms.txt` and the ecosystem catalogue list the new packages (`github-packages-maven`,
+   `swiftpm`, `pub`) and the new releases.
+
 ## [0.2.1] - 2026-12-27
 
 ### Changed

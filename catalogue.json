@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "name": "HiTechCloud developer catalogue",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "checked": "2026-12-27",
   "endpoints": {
     "user_api": {
@@ -53,8 +53,11 @@
       "NuGet",
       "RubyGems",
       "Maven Central",
-      "Terraform Registry"
-    ]
+      "Terraform Registry",
+      "pub.dev"
+    ],
+    "github_packages_maven": "Kotlin artifacts of hitechcloud-sdk and the 24 product SDKs (Gradle/Maven repository https://maven.pkg.github.com/hitechcloudvn/<repo>; needs a GitHub token with read:packages)",
+    "swiftpm": "Swift packages resolve straight from the git tag (Package.swift at the repository root)"
   },
   "install": {
     "claude_code": "/plugin marketplace add hitechcloudvn/hitechcloud-skills && /plugin install hitechcloud@hitechcloud",
@@ -75,12 +78,12 @@
     {
       "name": "hitechcloud-ai-sdk",
       "path": "plugins/hitechcloud/skills/hitechcloud-ai-sdk/SKILL.md",
-      "description": "Use the official HiTechCloud AI Hub — AI Gateway SDK (repository hitechcloudvn/hitechcloud-ai-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud AI Hub — AI Gateway API from application code. OpenAI-compatible model API of HiTechCloud AI Hub (chat, responses, embeddings, images, audio, moderation, rerank, video, Claude Messages and Gemini formats), billed from the customer's prepaid AI Hub balance via invoices on my.hitechcloud.vn. Use when the user writes code, scripts or integrations for HiTechCloud AI Hub — AI Gateway, asks which package to install, how to authenticate, or needs an example call in a given language."
+      "description": "Use the official HiTechCloud AI Hub — AI Gateway SDK (repository hitechcloudvn/hitechcloud-ai-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) to call the HiTechCloud AI Hub — AI Gateway API from application code. OpenAI-compatible model API of HiTechCloud AI Hub (chat, responses, embeddings, images, audio, moderation, rerank, video, Claude Messages and Gemini formats), billed from the customer's prepaid AI Hub balance via invoices on my.hitechcloud.vn. Use when the user writes code, scripts or integrations for HiTechCloud AI Hub — AI Gateway, asks which package to install, how to authenticate, or needs an example call in a given language."
     },
     {
       "name": "hitechcloud-ai-shield-sdk",
       "path": "plugins/hitechcloud/skills/hitechcloud-ai-shield-sdk/SKILL.md",
-      "description": "Use the official HiTechCloud AI Shield SDK (repository hitechcloudvn/hitechcloud-ai-shield-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud AI Shield API from application code. OpenAI-compatible proxy that masks personal data (names, phone numbers, IDs, emails…) in prompts before they reach your chosen model provider and unmasks the answer; content is not stored, only counts. Use when the user writes code, scripts or integrations for HiTechCloud AI Shield, asks which package to install, how to authenticate, or needs an example call in a given language."
+      "description": "Use the official HiTechCloud AI Shield SDK (repository hitechcloudvn/hitechcloud-ai-shield-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) to call the HiTechCloud AI Shield API from application code. OpenAI-compatible proxy that masks personal data (names, phone numbers, IDs, emails…) in prompts before they reach your chosen model provider and unmasks the answer; content is not stored, only counts. Use when the user writes code, scripts or integrations for HiTechCloud AI Shield, asks which package to install, how to authenticate, or needs an example call in a given language."
     },
     {
       "name": "hitechcloud-billing",
@@ -95,7 +98,7 @@
     {
       "name": "hitechcloud-compute-sdk",
       "path": "plugins/hitechcloud/skills/hitechcloud-compute-sdk/SKILL.md",
-      "description": "Use the official HiTechCloud Compute SDK (repository hitechcloudvn/hitechcloud-compute-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Compute API from application code. Manage HiTechCloud cloud servers, VDS, private cloud, OpenClaw and Hermes Agent servers through the User API: list services per product, power actions, VMs, templates, backups and reinstall. Use when the user writes code, scripts or integrations for HiTechCloud Compute, asks which package to install, how to authenticate, or needs an example call in a given language."
+      "description": "Use the official HiTechCloud Compute SDK (repository hitechcloudvn/hitechcloud-compute-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) to call the HiTechCloud Compute API from application code. Manage HiTechCloud cloud servers, VDS, private cloud, OpenClaw and Hermes Agent servers through the User API: list services per product, power actions, VMs, templates, backups and reinstall. Use when the user writes code, scripts or integrations for HiTechCloud Compute, asks which package to install, how to authenticate, or needs an example call in a given language."
     },
     {
       "name": "hitechcloud-crm-sdk",
@@ -105,7 +108,7 @@
     {
       "name": "hitechcloud-datacenter-sdk",
       "path": "plugins/hitechcloud/skills/hitechcloud-datacenter-sdk/SKILL.md",
-      "description": "Use the official HiTechCloud Data Center SDK (repository hitechcloudvn/hitechcloud-datacenter-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Data Center API from application code. Manage dedicated servers, bare metal and colocation through the User API: services per product, server info, power, IPMI/console, bandwidth and builds. Use when the user writes code, scripts or integrations for HiTechCloud Data Center, asks which package to install, how to authenticate, or needs an example call in a given language."
+      "description": "Use the official HiTechCloud Data Center SDK (repository hitechcloudvn/hitechcloud-datacenter-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) to call the HiTechCloud Data Center API from application code. Manage dedicated servers, bare metal and colocation through the User API: services per product, server info, power, IPMI/console, bandwidth and builds. Use when the user writes code, scripts or integrations for HiTechCloud Data Center, asks which package to install, how to authenticate, or needs an example call in a given language."
     },
     {
       "name": "hitechcloud-dns",
@@ -115,7 +118,7 @@
     {
       "name": "hitechcloud-domain-sdk",
       "path": "plugins/hitechcloud/skills/hitechcloud-domain-sdk/SKILL.md",
-      "description": "Use the official HiTechCloud Domains & DNS SDK (repository hitechcloudvn/hitechcloud-domain-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Domains & DNS API from application code. Register, renew and transfer domains, manage nameservers, contacts and DNS zones through the User API. Use when the user writes code, scripts or integrations for HiTechCloud Domains & DNS, asks which package to install, how to authenticate, or needs an example call in a given language."
+      "description": "Use the official HiTechCloud Domains & DNS SDK (repository hitechcloudvn/hitechcloud-domain-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) to call the HiTechCloud Domains & DNS API from application code. Register, renew and transfer domains, manage nameservers, contacts and DNS zones through the User API. Use when the user writes code, scripts or integrations for HiTechCloud Domains & DNS, asks which package to install, how to authenticate, or needs an example call in a given language."
     },
     {
       "name": "hitechcloud-domains",
@@ -130,12 +133,12 @@
     {
       "name": "hitechcloud-einvoice-sdk",
       "path": "plugins/hitechcloud/skills/hitechcloud-einvoice-sdk/SKILL.md",
-      "description": "Use the official HiTechCloud eInvoice Connect SDK (repository hitechcloudvn/hitechcloud-einvoice-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud eInvoice Connect API from application code. Create and publish e-invoices from your own software under YOUR OWN e-invoice provider (MISA meInvoice) account. Use when the user writes code, scripts or integrations for HiTechCloud eInvoice Connect, asks which package to install, how to authenticate, or needs an example call in a given language."
+      "description": "Use the official HiTechCloud eInvoice Connect SDK (repository hitechcloudvn/hitechcloud-einvoice-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) to call the HiTechCloud eInvoice Connect API from application code. Create and publish e-invoices from your own software under YOUR OWN e-invoice provider (MISA meInvoice) account. Use when the user writes code, scripts or integrations for HiTechCloud eInvoice Connect, asks which package to install, how to authenticate, or needs an example call in a given language."
     },
     {
       "name": "hitechcloud-ekyc-sdk",
       "path": "plugins/hitechcloud/skills/hitechcloud-ekyc-sdk/SKILL.md",
-      "description": "Use the official HiTechCloud eKYC API SDK (repository hitechcloudvn/hitechcloud-ekyc-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud eKYC API from application code. Document reading (ID card / passport) and face matching for your own onboarding flows. Use when the user writes code, scripts or integrations for HiTechCloud eKYC API, asks which package to install, how to authenticate, or needs an example call in a given language."
+      "description": "Use the official HiTechCloud eKYC API SDK (repository hitechcloudvn/hitechcloud-ekyc-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) to call the HiTechCloud eKYC API from application code. Document reading (ID card / passport) and face matching for your own onboarding flows. Use when the user writes code, scripts or integrations for HiTechCloud eKYC API, asks which package to install, how to authenticate, or needs an example call in a given language."
     },
     {
       "name": "hitechcloud-go-core",
@@ -145,17 +148,17 @@
     {
       "name": "hitechcloud-gpu-sdk",
       "path": "plugins/hitechcloud/skills/hitechcloud-gpu-sdk/SKILL.md",
-      "description": "Use the official HiTechCloud Cloud GPU SDK (repository hitechcloudvn/hitechcloud-gpu-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Cloud GPU API from application code. Manage NVIDIA Cloud GPU instances, DGX systems, GPU clusters and the HiTechCloud AI Factory through the User API. Use when the user writes code, scripts or integrations for HiTechCloud Cloud GPU, asks which package to install, how to authenticate, or needs an example call in a given language."
+      "description": "Use the official HiTechCloud Cloud GPU SDK (repository hitechcloudvn/hitechcloud-gpu-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) to call the HiTechCloud Cloud GPU API from application code. Manage NVIDIA Cloud GPU instances, DGX systems, GPU clusters and the HiTechCloud AI Factory through the User API. Use when the user writes code, scripts or integrations for HiTechCloud Cloud GPU, asks which package to install, how to authenticate, or needs an example call in a given language."
     },
     {
       "name": "hitechcloud-hosting-email-sdk",
       "path": "plugins/hitechcloud/skills/hitechcloud-hosting-email-sdk/SKILL.md",
-      "description": "Use the official HiTechCloud Hosting & Email SDK (repository hitechcloudvn/hitechcloud-hosting-email-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Hosting & Email API from application code. Manage V-Hosting, HiTechMail/vMail/Email Server and SSL certificates through the User API: hosting power and reinstall, mail gateway, certificate orders and reissue. Use when the user writes code, scripts or integrations for HiTechCloud Hosting & Email, asks which package to install, how to authenticate, or needs an example call in a given language."
+      "description": "Use the official HiTechCloud Hosting & Email SDK (repository hitechcloudvn/hitechcloud-hosting-email-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) to call the HiTechCloud Hosting & Email API from application code. Manage V-Hosting, HiTechMail/vMail/Email Server and SSL certificates through the User API: hosting power and reinstall, mail gateway, certificate orders and reissue. Use when the user writes code, scripts or integrations for HiTechCloud Hosting & Email, asks which package to install, how to authenticate, or needs an example call in a given language."
     },
     {
       "name": "hitechcloud-id-sdk",
       "path": "plugins/hitechcloud/skills/hitechcloud-id-sdk/SKILL.md",
-      "description": "Use the official HiTechCloud ID (OAuth 2.0 / OpenID Connect) SDK (repository hitechcloudvn/hitechcloud-id-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud ID (OAuth 2.0 / OpenID Connect) API from application code. HiTechCloud ID is the OAuth 2.0 / OpenID Connect provider of the HiTechCloud ecosystem: Authorization Code + PKCE (S256 mandatory), refresh tokens, client credentials (service accounts), device flow, dynamic client registration, userinfo, introspection and revocation. Use when the user writes code, scripts or integrations for HiTechCloud ID (OAuth 2.0 / OpenID Connect), asks which package to install, how to authenticate, or needs an example call in a given language."
+      "description": "Use the official HiTechCloud ID (OAuth 2.0 / OpenID Connect) SDK (repository hitechcloudvn/hitechcloud-id-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) to call the HiTechCloud ID (OAuth 2.0 / OpenID Connect) API from application code. HiTechCloud ID is the OAuth 2.0 / OpenID Connect provider of the HiTechCloud ecosystem: Authorization Code + PKCE (S256 mandatory), refresh tokens, client credentials (service accounts), device flow, dynamic client registration, userinfo, introspection and revocation. Use when the user writes code, scripts or integrations for HiTechCloud ID (OAuth 2.0 / OpenID Connect), asks which package to install, how to authenticate, or needs an example call in a given language."
     },
     {
       "name": "hitechcloud-laravel",
@@ -165,12 +168,12 @@
     {
       "name": "hitechcloud-legaldocs-sdk",
       "path": "plugins/hitechcloud/skills/hitechcloud-legaldocs-sdk/SKILL.md",
-      "description": "Use the official HiTechCloud Legal Docs SDK (repository hitechcloudvn/hitechcloud-legaldocs-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Legal Docs API from application code. Publish versioned legal documents (terms, privacy policy…) and record per-user acceptances with verifiable receipts from your own servers. Use when the user writes code, scripts or integrations for HiTechCloud Legal Docs, asks which package to install, how to authenticate, or needs an example call in a given language."
+      "description": "Use the official HiTechCloud Legal Docs SDK (repository hitechcloudvn/hitechcloud-legaldocs-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) to call the HiTechCloud Legal Docs API from application code. Publish versioned legal documents (terms, privacy policy…) and record per-user acceptances with verifiable receipts from your own servers. Use when the user writes code, scripts or integrations for HiTechCloud Legal Docs, asks which package to install, how to authenticate, or needs an example call in a given language."
     },
     {
       "name": "hitechcloud-licensing-sdk",
       "path": "plugins/hitechcloud/skills/hitechcloud-licensing-sdk/SKILL.md",
-      "description": "Use the official HiTechCloud Licensing (ELMS) SDK (repository hitechcloudvn/hitechcloud-licensing-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Licensing (ELMS) API from application code. Software licence verification/activation and update checks for HostBill/WHMCS modules and other software, plus signed partner endpoints to create and manage licences. Use when the user writes code, scripts or integrations for HiTechCloud Licensing (ELMS), asks which package to install, how to authenticate, or needs an example call in a given language."
+      "description": "Use the official HiTechCloud Licensing (ELMS) SDK (repository hitechcloudvn/hitechcloud-licensing-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) to call the HiTechCloud Licensing (ELMS) API from application code. Software licence verification/activation and update checks for HostBill/WHMCS modules and other software, plus signed partner endpoints to create and manage licences. Use when the user writes code, scripts or integrations for HiTechCloud Licensing (ELMS), asks which package to install, how to authenticate, or needs an example call in a given language."
     },
     {
       "name": "hitechcloud-mail",
@@ -180,12 +183,12 @@
     {
       "name": "hitechcloud-managed-dns-sdk",
       "path": "plugins/hitechcloud/skills/hitechcloud-managed-dns-sdk/SKILL.md",
-      "description": "Use the official HiTechCloud Managed DNS SDK (repository hitechcloudvn/hitechcloud-managed-dns-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Managed DNS API from application code. Authoritative managed DNS: read zones and manage RRsets programmatically with a per-customer API token. Use when the user writes code, scripts or integrations for HiTechCloud Managed DNS, asks which package to install, how to authenticate, or needs an example call in a given language."
+      "description": "Use the official HiTechCloud Managed DNS SDK (repository hitechcloudvn/hitechcloud-managed-dns-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) to call the HiTechCloud Managed DNS API from application code. Authoritative managed DNS: read zones and manage RRsets programmatically with a per-customer API token. Use when the user writes code, scripts or integrations for HiTechCloud Managed DNS, asks which package to install, how to authenticate, or needs an example call in a given language."
     },
     {
       "name": "hitechcloud-managed-services-sdk",
       "path": "plugins/hitechcloud/skills/hitechcloud-managed-services-sdk/SKILL.md",
-      "description": "Use the official HiTechCloud Managed Services SDK (repository hitechcloudvn/hitechcloud-managed-services-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Managed Services API from application code. Lifecycle management through the User API for HiTechCloud services without a dedicated operations API yet: Kubernetes, container registry, managed databases, security (vWAF, vCWAF, Anti-DDoS, SOC), monitoring and AI services. Use when the user writes code, scripts or integrations for HiTechCloud Managed Services, asks which package to install, how to authenticate, or needs an example call in a given language."
+      "description": "Use the official HiTechCloud Managed Services SDK (repository hitechcloudvn/hitechcloud-managed-services-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) to call the HiTechCloud Managed Services API from application code. Lifecycle management through the User API for HiTechCloud services without a dedicated operations API yet: Kubernetes, container registry, managed databases, security (vWAF, vCWAF, Anti-DDoS, SOC), monitoring and AI services. Use when the user writes code, scripts or integrations for HiTechCloud Managed Services, asks which package to install, how to authenticate, or needs an example call in a given language."
     },
     {
       "name": "hitechcloud-mcp",
@@ -200,7 +203,7 @@
     {
       "name": "hitechcloud-network-sdk",
       "path": "plugins/hitechcloud/skills/hitechcloud-network-sdk/SKILL.md",
-      "description": "Use the official HiTechCloud Network SDK (repository hitechcloudvn/hitechcloud-network-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Network API from application code. Manage IP addresses, reverse DNS, IPAM and networking services (load balancer, VPN, CDN, InterConnect) through the User API. Use when the user writes code, scripts or integrations for HiTechCloud Network, asks which package to install, how to authenticate, or needs an example call in a given language."
+      "description": "Use the official HiTechCloud Network SDK (repository hitechcloudvn/hitechcloud-network-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) to call the HiTechCloud Network API from application code. Manage IP addresses, reverse DNS, IPAM and networking services (load balancer, VPN, CDN, InterConnect) through the User API. Use when the user writes code, scripts or integrations for HiTechCloud Network, asks which package to install, how to authenticate, or needs an example call in a given language."
     },
     {
       "name": "hitechcloud-omnichannel-sdk",
@@ -210,27 +213,27 @@
     {
       "name": "hitechcloud-payconnect-sdk",
       "path": "plugins/hitechcloud/skills/hitechcloud-payconnect-sdk/SKILL.md",
-      "description": "Use the official HiTechCloud Pay Connect SDK (repository hitechcloudvn/hitechcloud-payconnect-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Pay Connect API from application code. Create VietQR payment orders and reconcile bank transfers into your own bank account. Use when the user writes code, scripts or integrations for HiTechCloud Pay Connect, asks which package to install, how to authenticate, or needs an example call in a given language."
+      "description": "Use the official HiTechCloud Pay Connect SDK (repository hitechcloudvn/hitechcloud-payconnect-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) to call the HiTechCloud Pay Connect API from application code. Create VietQR payment orders and reconcile bank transfers into your own bank account. Use when the user writes code, scripts or integrations for HiTechCloud Pay Connect, asks which package to install, how to authenticate, or needs an example call in a given language."
     },
     {
       "name": "hitechcloud-pdp-sdk",
       "path": "plugins/hitechcloud/skills/hitechcloud-pdp-sdk/SKILL.md",
-      "description": "Use the official HiTechCloud PDP Suite — Consent API SDK (repository hitechcloudvn/hitechcloud-pdp-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud PDP Suite — Consent API from application code. Website cookie/data-processing consent banner with tamper-evident receipts. Use when the user writes code, scripts or integrations for HiTechCloud PDP Suite — Consent API, asks which package to install, how to authenticate, or needs an example call in a given language."
+      "description": "Use the official HiTechCloud PDP Suite — Consent API SDK (repository hitechcloudvn/hitechcloud-pdp-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) to call the HiTechCloud PDP Suite — Consent API from application code. Website cookie/data-processing consent banner with tamper-evident receipts. Use when the user writes code, scripts or integrations for HiTechCloud PDP Suite — Consent API, asks which package to install, how to authenticate, or needs an example call in a given language."
     },
     {
       "name": "hitechcloud-pki-sdk",
       "path": "plugins/hitechcloud/skills/hitechcloud-pki-sdk/SKILL.md",
-      "description": "Use the official HiTechCloud Private PKI — Public Repository SDK (repository hitechcloudvn/hitechcloud-pki-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Private PKI — Public Repository API from application code. Public, unauthenticated repository of each customer CA: root/issuing certificates, chain, CRLs and OCSP responder. Use when the user writes code, scripts or integrations for HiTechCloud Private PKI — Public Repository, asks which package to install, how to authenticate, or needs an example call in a given language."
+      "description": "Use the official HiTechCloud Private PKI — Public Repository SDK (repository hitechcloudvn/hitechcloud-pki-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) to call the HiTechCloud Private PKI — Public Repository API from application code. Public, unauthenticated repository of each customer CA: root/issuing certificates, chain, CRLs and OCSP responder. Use when the user writes code, scripts or integrations for HiTechCloud Private PKI — Public Repository, asks which package to install, how to authenticate, or needs an example call in a given language."
     },
     {
       "name": "hitechcloud-rdap-sdk",
       "path": "plugins/hitechcloud/skills/hitechcloud-rdap-sdk/SKILL.md",
-      "description": "Use the official HiTechCloud RDAP SDK (repository hitechcloudvn/hitechcloud-rdap-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud RDAP API from application code. Public RDAP (RFC 7480-9083) service of the HiTechCloud registrar, plus legacy plain-text check/WHOIS endpoints. Use when the user writes code, scripts or integrations for HiTechCloud RDAP, asks which package to install, how to authenticate, or needs an example call in a given language."
+      "description": "Use the official HiTechCloud RDAP SDK (repository hitechcloudvn/hitechcloud-rdap-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) to call the HiTechCloud RDAP API from application code. Public RDAP (RFC 7480-9083) service of the HiTechCloud registrar, plus legacy plain-text check/WHOIS endpoints. Use when the user writes code, scripts or integrations for HiTechCloud RDAP, asks which package to install, how to authenticate, or needs an example call in a given language."
     },
     {
       "name": "hitechcloud-registrar-sdk",
       "path": "plugins/hitechcloud/skills/hitechcloud-registrar-sdk/SKILL.md",
-      "description": "Use the official HiTechCloud Registrar SDK (repository hitechcloudvn/hitechcloud-registrar-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Registrar API from application code. Domain registrar API for resellers and partners: availability, pricing, registration, transfer, renewal, DNS/DNSSEC, contacts and an event poll queue. Use when the user writes code, scripts or integrations for HiTechCloud Registrar, asks which package to install, how to authenticate, or needs an example call in a given language."
+      "description": "Use the official HiTechCloud Registrar SDK (repository hitechcloudvn/hitechcloud-registrar-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) to call the HiTechCloud Registrar API from application code. Domain registrar API for resellers and partners: availability, pricing, registration, transfer, renewal, DNS/DNSSEC, contacts and an event poll queue. Use when the user writes code, scripts or integrations for HiTechCloud Registrar, asks which package to install, how to authenticate, or needs an example call in a given language."
     },
     {
       "name": "hitechcloud-reseller",
@@ -250,27 +253,27 @@
     {
       "name": "hitechcloud-sdk",
       "path": "plugins/hitechcloud/skills/hitechcloud-sdk/SKILL.md",
-      "description": "Pick and use the official HiTechCloud User API SDK (hitechcloud-sdk v2.1.0) for a given programming language (Python, Node.js/TypeScript, PHP, Go, Java, C#, Ruby, Rust and more) from the hitechcloudvn/hitechcloud-sdk repository. Use when the user is writing an application, integration or script against the HiTechCloud User API and wants typed client code instead of raw HTTP, or asks which package to install."
+      "description": "Pick and use the official HiTechCloud User API SDK (hitechcloud-sdk v2.2.0) for a given programming language (Python, Node.js/TypeScript, PHP, Go, Java, C#, Ruby, Rust, Kotlin, Swift, Dart/Flutter and more) from the hitechcloudvn/hitechcloud-sdk repository. Use when the user is writing an application, integration or script against the HiTechCloud User API and wants typed client code instead of raw HTTP, or asks which package to install."
     },
     {
       "name": "hitechcloud-sender-sdk",
       "path": "plugins/hitechcloud/skills/hitechcloud-sender-sdk/SKILL.md",
-      "description": "Use the official HiTechCloud Sender SDK (repository hitechcloudvn/hitechcloud-sender-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Sender API from application code. Transactional and marketing email API (send, analytics, domains, suppressions, webhooks, templates, lists/contacts/campaigns, inbound routing). Use when the user writes code, scripts or integrations for HiTechCloud Sender, asks which package to install, how to authenticate, or needs an example call in a given language."
+      "description": "Use the official HiTechCloud Sender SDK (repository hitechcloudvn/hitechcloud-sender-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) to call the HiTechCloud Sender API from application code. Transactional and marketing email API (send, analytics, domains, suppressions, webhooks, templates, lists/contacts/campaigns, inbound routing). Use when the user writes code, scripts or integrations for HiTechCloud Sender, asks which package to install, how to authenticate, or needs an example call in a given language."
     },
     {
       "name": "hitechcloud-software-licenses-sdk",
       "path": "plugins/hitechcloud/skills/hitechcloud-software-licenses-sdk/SKILL.md",
-      "description": "Use the official HiTechCloud Software Licenses SDK (repository hitechcloudvn/hitechcloud-software-licenses-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Software Licenses API from application code. Manage software licences bought from HiTechCloud (cPanel, DirectAdmin, Plesk, CloudLinux, Imunify360, LiteSpeed, JetBackup, Softaculous, Microsoft) through the User API: licence status, details and keys. Use when the user writes code, scripts or integrations for HiTechCloud Software Licenses, asks which package to install, how to authenticate, or needs an example call in a given language."
+      "description": "Use the official HiTechCloud Software Licenses SDK (repository hitechcloudvn/hitechcloud-software-licenses-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) to call the HiTechCloud Software Licenses API from application code. Manage software licences bought from HiTechCloud (cPanel, DirectAdmin, Plesk, CloudLinux, Imunify360, LiteSpeed, JetBackup, Softaculous, Microsoft) through the User API: licence status, details and keys. Use when the user writes code, scripts or integrations for HiTechCloud Software Licenses, asks which package to install, how to authenticate, or needs an example call in a given language."
     },
     {
       "name": "hitechcloud-status-page-sdk",
       "path": "plugins/hitechcloud/skills/hitechcloud-status-page-sdk/SKILL.md",
-      "description": "Use the official HiTechCloud Status Page SDK (repository hitechcloudvn/hitechcloud-status-page-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Status Page API from application code. Hosted status pages: public read endpoints (JSON status, SVG badge, Atom/RSS feeds) and signed webhooks for incident and maintenance events. Use when the user writes code, scripts or integrations for HiTechCloud Status Page, asks which package to install, how to authenticate, or needs an example call in a given language."
+      "description": "Use the official HiTechCloud Status Page SDK (repository hitechcloudvn/hitechcloud-status-page-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) to call the HiTechCloud Status Page API from application code. Hosted status pages: public read endpoints (JSON status, SVG badge, Atom/RSS feeds) and signed webhooks for incident and maintenance events. Use when the user writes code, scripts or integrations for HiTechCloud Status Page, asks which package to install, how to authenticate, or needs an example call in a given language."
     },
     {
       "name": "hitechcloud-storage-sdk",
       "path": "plugins/hitechcloud/skills/hitechcloud-storage-sdk/SKILL.md",
-      "description": "Use the official HiTechCloud Storage SDK (repository hitechcloudvn/hitechcloud-storage-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Storage API from application code. Manage vStorage, Cloud Object Storage (S3), file storage, HA-NAS and backup services through the User API: S3 buckets and keys, usage and service lifecycle per product. Use when the user writes code, scripts or integrations for HiTechCloud Storage, asks which package to install, how to authenticate, or needs an example call in a given language."
+      "description": "Use the official HiTechCloud Storage SDK (repository hitechcloudvn/hitechcloud-storage-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) to call the HiTechCloud Storage API from application code. Manage vStorage, Cloud Object Storage (S3), file storage, HA-NAS and backup services through the User API: S3 buckets and keys, usage and service lifecycle per product. Use when the user writes code, scripts or integrations for HiTechCloud Storage, asks which package to install, how to authenticate, or needs an example call in a given language."
     },
     {
       "name": "hitechcloud-support-tickets",
@@ -338,14 +341,14 @@
       "name": "hitechcloud-ai-sdk",
       "url": "https://github.com/hitechcloudvn/hitechcloud-ai-sdk",
       "category": "sdk-product",
-      "latest_release": "v0.1.0",
+      "latest_release": "v0.2.0",
       "packages": [
         {
           "registry": "packagist",
           "name": "hitechcloud/ai-sdk",
           "path": "composer.json",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.0"
         },
         {
           "registry": "nuget",
@@ -359,7 +362,7 @@
           "name": "github.com/hitechcloudvn/hitechcloud-ai-sdk/go",
           "path": "go/go.mod",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.0"
         },
         {
           "registry": "maven",
@@ -387,12 +390,33 @@
           "name": "hitechcloud-ai",
           "path": "rust/Cargo.toml",
           "published": true,
-          "registry_version": "0.1.0"
+          "registry_version": "0.2.0"
         },
         {
           "registry": "npm",
           "name": "hitechcloud-ai",
           "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "github-packages-maven",
+          "name": "vn.hitechcloud:hitechcloud-ai-kotlin",
+          "path": "kotlin/build.gradle.kts",
+          "published": true,
+          "registry_version": "0.2.0"
+        },
+        {
+          "registry": "swiftpm",
+          "name": "HiTechCloudAi",
+          "path": "Package.swift",
+          "published": null,
+          "registry_version": null
+        },
+        {
+          "registry": "pub",
+          "name": "hitechcloud_ai",
+          "path": "dart/pubspec.yaml",
           "published": false,
           "registry_version": null
         }
@@ -417,14 +441,14 @@
       "name": "hitechcloud-ai-shield-sdk",
       "url": "https://github.com/hitechcloudvn/hitechcloud-ai-shield-sdk",
       "category": "sdk-product",
-      "latest_release": "v0.1.0",
+      "latest_release": "v0.2.0",
       "packages": [
         {
           "registry": "packagist",
           "name": "hitechcloud/ai-shield-sdk",
           "path": "composer.json",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.0"
         },
         {
           "registry": "nuget",
@@ -438,7 +462,7 @@
           "name": "github.com/hitechcloudvn/hitechcloud-ai-shield-sdk/go",
           "path": "go/go.mod",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.0"
         },
         {
           "registry": "maven",
@@ -466,12 +490,33 @@
           "name": "hitechcloud-ai-shield",
           "path": "rust/Cargo.toml",
           "published": true,
-          "registry_version": "0.1.0"
+          "registry_version": "0.2.0"
         },
         {
           "registry": "npm",
           "name": "hitechcloud-ai-shield",
           "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "github-packages-maven",
+          "name": "vn.hitechcloud:hitechcloud-ai-shield-kotlin",
+          "path": "kotlin/build.gradle.kts",
+          "published": true,
+          "registry_version": "0.2.0"
+        },
+        {
+          "registry": "swiftpm",
+          "name": "HiTechCloudAiShield",
+          "path": "Package.swift",
+          "published": null,
+          "registry_version": null
+        },
+        {
+          "registry": "pub",
+          "name": "hitechcloud_ai_shield",
+          "path": "dart/pubspec.yaml",
           "published": false,
           "registry_version": null
         }
@@ -1006,14 +1051,14 @@
       "name": "hitechcloud-compute-sdk",
       "url": "https://github.com/hitechcloudvn/hitechcloud-compute-sdk",
       "category": "sdk-product",
-      "latest_release": "v0.1.0",
+      "latest_release": "v0.2.0",
       "packages": [
         {
           "registry": "packagist",
           "name": "hitechcloud/compute-sdk",
           "path": "composer.json",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.0"
         },
         {
           "registry": "nuget",
@@ -1027,7 +1072,7 @@
           "name": "github.com/hitechcloudvn/hitechcloud-compute-sdk/go",
           "path": "go/go.mod",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.0"
         },
         {
           "registry": "maven",
@@ -1055,12 +1100,33 @@
           "name": "hitechcloud-compute",
           "path": "rust/Cargo.toml",
           "published": true,
-          "registry_version": "0.1.0"
+          "registry_version": "0.2.0"
         },
         {
           "registry": "npm",
           "name": "hitechcloud-compute",
           "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "github-packages-maven",
+          "name": "vn.hitechcloud:hitechcloud-compute-kotlin",
+          "path": "kotlin/build.gradle.kts",
+          "published": true,
+          "registry_version": "0.2.0"
+        },
+        {
+          "registry": "swiftpm",
+          "name": "HiTechCloudCompute",
+          "path": "Package.swift",
+          "published": null,
+          "registry_version": null
+        },
+        {
+          "registry": "pub",
+          "name": "hitechcloud_compute",
+          "path": "dart/pubspec.yaml",
           "published": false,
           "registry_version": null
         }
@@ -1128,14 +1194,14 @@
       "name": "hitechcloud-datacenter-sdk",
       "url": "https://github.com/hitechcloudvn/hitechcloud-datacenter-sdk",
       "category": "sdk-product",
-      "latest_release": "v0.1.0",
+      "latest_release": "v0.2.0",
       "packages": [
         {
           "registry": "packagist",
           "name": "hitechcloud/datacenter-sdk",
           "path": "composer.json",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.0"
         },
         {
           "registry": "nuget",
@@ -1149,7 +1215,7 @@
           "name": "github.com/hitechcloudvn/hitechcloud-datacenter-sdk/go",
           "path": "go/go.mod",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.0"
         },
         {
           "registry": "maven",
@@ -1177,12 +1243,33 @@
           "name": "hitechcloud-datacenter",
           "path": "rust/Cargo.toml",
           "published": true,
-          "registry_version": "0.1.0"
+          "registry_version": "0.2.0"
         },
         {
           "registry": "npm",
           "name": "hitechcloud-datacenter",
           "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "github-packages-maven",
+          "name": "vn.hitechcloud:hitechcloud-datacenter-kotlin",
+          "path": "kotlin/build.gradle.kts",
+          "published": true,
+          "registry_version": "0.2.0"
+        },
+        {
+          "registry": "swiftpm",
+          "name": "HiTechCloudDatacenter",
+          "path": "Package.swift",
+          "published": null,
+          "registry_version": null
+        },
+        {
+          "registry": "pub",
+          "name": "hitechcloud_datacenter",
+          "path": "dart/pubspec.yaml",
           "published": false,
           "registry_version": null
         }
@@ -1207,14 +1294,14 @@
       "name": "hitechcloud-domain-sdk",
       "url": "https://github.com/hitechcloudvn/hitechcloud-domain-sdk",
       "category": "sdk-product",
-      "latest_release": "v0.1.0",
+      "latest_release": "v0.2.0",
       "packages": [
         {
           "registry": "packagist",
           "name": "hitechcloud/domain-sdk",
           "path": "composer.json",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.0"
         },
         {
           "registry": "nuget",
@@ -1228,7 +1315,7 @@
           "name": "github.com/hitechcloudvn/hitechcloud-domain-sdk/go",
           "path": "go/go.mod",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.0"
         },
         {
           "registry": "maven",
@@ -1256,12 +1343,33 @@
           "name": "hitechcloud-domain",
           "path": "rust/Cargo.toml",
           "published": true,
-          "registry_version": "0.1.0"
+          "registry_version": "0.2.0"
         },
         {
           "registry": "npm",
           "name": "hitechcloud-domain",
           "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "github-packages-maven",
+          "name": "vn.hitechcloud:hitechcloud-domain-kotlin",
+          "path": "kotlin/build.gradle.kts",
+          "published": true,
+          "registry_version": "0.2.0"
+        },
+        {
+          "registry": "swiftpm",
+          "name": "HiTechCloudDomain",
+          "path": "Package.swift",
+          "published": null,
+          "registry_version": null
+        },
+        {
+          "registry": "pub",
+          "name": "hitechcloud_domain",
+          "path": "dart/pubspec.yaml",
           "published": false,
           "registry_version": null
         }
@@ -1286,14 +1394,14 @@
       "name": "hitechcloud-einvoice-sdk",
       "url": "https://github.com/hitechcloudvn/hitechcloud-einvoice-sdk",
       "category": "sdk-product",
-      "latest_release": "v0.1.0",
+      "latest_release": "v0.2.0",
       "packages": [
         {
           "registry": "packagist",
           "name": "hitechcloud/einvoice-sdk",
           "path": "composer.json",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.0"
         },
         {
           "registry": "nuget",
@@ -1307,7 +1415,7 @@
           "name": "github.com/hitechcloudvn/hitechcloud-einvoice-sdk/go",
           "path": "go/go.mod",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.0"
         },
         {
           "registry": "maven",
@@ -1335,12 +1443,33 @@
           "name": "hitechcloud-einvoice",
           "path": "rust/Cargo.toml",
           "published": true,
-          "registry_version": "0.1.0"
+          "registry_version": "0.2.0"
         },
         {
           "registry": "npm",
           "name": "hitechcloud-einvoice",
           "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "github-packages-maven",
+          "name": "vn.hitechcloud:hitechcloud-einvoice-kotlin",
+          "path": "kotlin/build.gradle.kts",
+          "published": true,
+          "registry_version": "0.2.0"
+        },
+        {
+          "registry": "swiftpm",
+          "name": "HiTechCloudEinvoice",
+          "path": "Package.swift",
+          "published": null,
+          "registry_version": null
+        },
+        {
+          "registry": "pub",
+          "name": "hitechcloud_einvoice",
+          "path": "dart/pubspec.yaml",
           "published": false,
           "registry_version": null
         }
@@ -1372,14 +1501,14 @@
       "name": "hitechcloud-ekyc-sdk",
       "url": "https://github.com/hitechcloudvn/hitechcloud-ekyc-sdk",
       "category": "sdk-product",
-      "latest_release": "v0.1.0",
+      "latest_release": "v0.2.1",
       "packages": [
         {
           "registry": "packagist",
           "name": "hitechcloud/ekyc-sdk",
           "path": "composer.json",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.1"
         },
         {
           "registry": "nuget",
@@ -1393,7 +1522,7 @@
           "name": "github.com/hitechcloudvn/hitechcloud-ekyc-sdk/go",
           "path": "go/go.mod",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.1"
         },
         {
           "registry": "maven",
@@ -1421,12 +1550,33 @@
           "name": "hitechcloud-ekyc",
           "path": "rust/Cargo.toml",
           "published": true,
-          "registry_version": "0.1.0"
+          "registry_version": "0.2.1"
         },
         {
           "registry": "npm",
           "name": "hitechcloud-ekyc",
           "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "github-packages-maven",
+          "name": "vn.hitechcloud:hitechcloud-ekyc-kotlin",
+          "path": "kotlin/build.gradle.kts",
+          "published": true,
+          "registry_version": "0.2.1"
+        },
+        {
+          "registry": "swiftpm",
+          "name": "HiTechCloudEkyc",
+          "path": "Package.swift",
+          "published": null,
+          "registry_version": null
+        },
+        {
+          "registry": "pub",
+          "name": "hitechcloud_ekyc",
+          "path": "dart/pubspec.yaml",
           "published": false,
           "registry_version": null
         }
@@ -1652,14 +1802,14 @@
       "name": "hitechcloud-gpu-sdk",
       "url": "https://github.com/hitechcloudvn/hitechcloud-gpu-sdk",
       "category": "sdk-product",
-      "latest_release": "v0.1.0",
+      "latest_release": "v0.2.1",
       "packages": [
         {
           "registry": "packagist",
           "name": "hitechcloud/gpu-sdk",
           "path": "composer.json",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.1"
         },
         {
           "registry": "nuget",
@@ -1673,7 +1823,7 @@
           "name": "github.com/hitechcloudvn/hitechcloud-gpu-sdk/go",
           "path": "go/go.mod",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.1"
         },
         {
           "registry": "maven",
@@ -1701,12 +1851,33 @@
           "name": "hitechcloud-gpu",
           "path": "rust/Cargo.toml",
           "published": true,
-          "registry_version": "0.1.0"
+          "registry_version": "0.2.1"
         },
         {
           "registry": "npm",
           "name": "hitechcloud-gpu",
           "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "github-packages-maven",
+          "name": "vn.hitechcloud:hitechcloud-gpu-kotlin",
+          "path": "kotlin/build.gradle.kts",
+          "published": true,
+          "registry_version": "0.2.1"
+        },
+        {
+          "registry": "swiftpm",
+          "name": "HiTechCloudGpu",
+          "path": "Package.swift",
+          "published": null,
+          "registry_version": null
+        },
+        {
+          "registry": "pub",
+          "name": "hitechcloud_gpu",
+          "path": "dart/pubspec.yaml",
           "published": false,
           "registry_version": null
         }
@@ -1816,14 +1987,14 @@
       "name": "hitechcloud-hosting-email-sdk",
       "url": "https://github.com/hitechcloudvn/hitechcloud-hosting-email-sdk",
       "category": "sdk-product",
-      "latest_release": "v0.1.0",
+      "latest_release": "v0.2.1",
       "packages": [
         {
           "registry": "packagist",
           "name": "hitechcloud/hosting-email-sdk",
           "path": "composer.json",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.1"
         },
         {
           "registry": "nuget",
@@ -1837,7 +2008,7 @@
           "name": "github.com/hitechcloudvn/hitechcloud-hosting-email-sdk/go",
           "path": "go/go.mod",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.1"
         },
         {
           "registry": "maven",
@@ -1865,12 +2036,33 @@
           "name": "hitechcloud-hosting-email",
           "path": "rust/Cargo.toml",
           "published": true,
-          "registry_version": "0.1.0"
+          "registry_version": "0.2.1"
         },
         {
           "registry": "npm",
           "name": "hitechcloud-hosting-email",
           "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "github-packages-maven",
+          "name": "vn.hitechcloud:hitechcloud-hosting-email-kotlin",
+          "path": "kotlin/build.gradle.kts",
+          "published": true,
+          "registry_version": "0.2.1"
+        },
+        {
+          "registry": "swiftpm",
+          "name": "HiTechCloudHostingEmail",
+          "path": "Package.swift",
+          "published": null,
+          "registry_version": null
+        },
+        {
+          "registry": "pub",
+          "name": "hitechcloud_hosting_email",
+          "path": "dart/pubspec.yaml",
           "published": false,
           "registry_version": null
         }
@@ -1895,14 +2087,14 @@
       "name": "hitechcloud-id-sdk",
       "url": "https://github.com/hitechcloudvn/hitechcloud-id-sdk",
       "category": "sdk-product",
-      "latest_release": "v0.1.0",
+      "latest_release": "v0.2.1",
       "packages": [
         {
           "registry": "packagist",
           "name": "hitechcloud/id-sdk",
           "path": "composer.json",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.1"
         },
         {
           "registry": "nuget",
@@ -1916,7 +2108,7 @@
           "name": "github.com/hitechcloudvn/hitechcloud-id-sdk/go",
           "path": "go/go.mod",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.1"
         },
         {
           "registry": "maven",
@@ -1944,12 +2136,33 @@
           "name": "hitechcloud-id",
           "path": "rust/Cargo.toml",
           "published": true,
-          "registry_version": "0.1.0"
+          "registry_version": "0.2.1"
         },
         {
           "registry": "npm",
           "name": "hitechcloud-id",
           "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "github-packages-maven",
+          "name": "vn.hitechcloud:hitechcloud-id-kotlin",
+          "path": "kotlin/build.gradle.kts",
+          "published": true,
+          "registry_version": "0.2.1"
+        },
+        {
+          "registry": "swiftpm",
+          "name": "HiTechCloudId",
+          "path": "Package.swift",
+          "published": null,
+          "registry_version": null
+        },
+        {
+          "registry": "pub",
+          "name": "hitechcloud_id",
+          "path": "dart/pubspec.yaml",
           "published": false,
           "registry_version": null
         }
@@ -1989,14 +2202,14 @@
       "name": "hitechcloud-legaldocs-sdk",
       "url": "https://github.com/hitechcloudvn/hitechcloud-legaldocs-sdk",
       "category": "sdk-product",
-      "latest_release": "v0.1.0",
+      "latest_release": "v0.2.1",
       "packages": [
         {
           "registry": "packagist",
           "name": "hitechcloud/legaldocs-sdk",
           "path": "composer.json",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.1"
         },
         {
           "registry": "nuget",
@@ -2010,7 +2223,7 @@
           "name": "github.com/hitechcloudvn/hitechcloud-legaldocs-sdk/go",
           "path": "go/go.mod",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.1"
         },
         {
           "registry": "maven",
@@ -2038,12 +2251,33 @@
           "name": "hitechcloud-legaldocs",
           "path": "rust/Cargo.toml",
           "published": true,
-          "registry_version": "0.1.0"
+          "registry_version": "0.2.1"
         },
         {
           "registry": "npm",
           "name": "hitechcloud-legaldocs",
           "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "github-packages-maven",
+          "name": "vn.hitechcloud:hitechcloud-legaldocs-kotlin",
+          "path": "kotlin/build.gradle.kts",
+          "published": true,
+          "registry_version": "0.2.1"
+        },
+        {
+          "registry": "swiftpm",
+          "name": "HiTechCloudLegaldocs",
+          "path": "Package.swift",
+          "published": null,
+          "registry_version": null
+        },
+        {
+          "registry": "pub",
+          "name": "hitechcloud_legaldocs",
+          "path": "dart/pubspec.yaml",
           "published": false,
           "registry_version": null
         }
@@ -2068,14 +2302,14 @@
       "name": "hitechcloud-licensing-sdk",
       "url": "https://github.com/hitechcloudvn/hitechcloud-licensing-sdk",
       "category": "sdk-product",
-      "latest_release": "v0.1.0",
+      "latest_release": "v0.2.1",
       "packages": [
         {
           "registry": "packagist",
           "name": "hitechcloud/licensing-sdk",
           "path": "composer.json",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.1"
         },
         {
           "registry": "nuget",
@@ -2089,7 +2323,7 @@
           "name": "github.com/hitechcloudvn/hitechcloud-licensing-sdk/go",
           "path": "go/go.mod",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.1"
         },
         {
           "registry": "maven",
@@ -2117,12 +2351,33 @@
           "name": "hitechcloud-licensing",
           "path": "rust/Cargo.toml",
           "published": true,
-          "registry_version": "0.1.0"
+          "registry_version": "0.2.1"
         },
         {
           "registry": "npm",
           "name": "hitechcloud-licensing",
           "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "github-packages-maven",
+          "name": "vn.hitechcloud:hitechcloud-licensing-kotlin",
+          "path": "kotlin/build.gradle.kts",
+          "published": true,
+          "registry_version": "0.2.1"
+        },
+        {
+          "registry": "swiftpm",
+          "name": "HiTechCloudLicensing",
+          "path": "Package.swift",
+          "published": null,
+          "registry_version": null
+        },
+        {
+          "registry": "pub",
+          "name": "hitechcloud_licensing",
+          "path": "dart/pubspec.yaml",
           "published": false,
           "registry_version": null
         }
@@ -2220,14 +2475,14 @@
       "name": "hitechcloud-managed-dns-sdk",
       "url": "https://github.com/hitechcloudvn/hitechcloud-managed-dns-sdk",
       "category": "sdk-product",
-      "latest_release": "v0.1.0",
+      "latest_release": "v0.2.1",
       "packages": [
         {
           "registry": "packagist",
           "name": "hitechcloud/managed-dns-sdk",
           "path": "composer.json",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.1"
         },
         {
           "registry": "nuget",
@@ -2241,7 +2496,7 @@
           "name": "github.com/hitechcloudvn/hitechcloud-managed-dns-sdk/go",
           "path": "go/go.mod",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.1"
         },
         {
           "registry": "maven",
@@ -2269,12 +2524,33 @@
           "name": "hitechcloud-managed-dns",
           "path": "rust/Cargo.toml",
           "published": true,
-          "registry_version": "0.1.0"
+          "registry_version": "0.2.1"
         },
         {
           "registry": "npm",
           "name": "hitechcloud-managed-dns",
           "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "github-packages-maven",
+          "name": "vn.hitechcloud:hitechcloud-managed-dns-kotlin",
+          "path": "kotlin/build.gradle.kts",
+          "published": true,
+          "registry_version": "0.2.1"
+        },
+        {
+          "registry": "swiftpm",
+          "name": "HiTechCloudManagedDns",
+          "path": "Package.swift",
+          "published": null,
+          "registry_version": null
+        },
+        {
+          "registry": "pub",
+          "name": "hitechcloud_managed_dns",
+          "path": "dart/pubspec.yaml",
           "published": false,
           "registry_version": null
         }
@@ -2299,14 +2575,14 @@
       "name": "hitechcloud-managed-services-sdk",
       "url": "https://github.com/hitechcloudvn/hitechcloud-managed-services-sdk",
       "category": "sdk-product",
-      "latest_release": "v0.1.0",
+      "latest_release": "v0.2.1",
       "packages": [
         {
           "registry": "packagist",
           "name": "hitechcloud/managed-services-sdk",
           "path": "composer.json",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.1"
         },
         {
           "registry": "nuget",
@@ -2320,7 +2596,7 @@
           "name": "github.com/hitechcloudvn/hitechcloud-managed-services-sdk/go",
           "path": "go/go.mod",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.1"
         },
         {
           "registry": "maven",
@@ -2348,12 +2624,33 @@
           "name": "hitechcloud-managed-services",
           "path": "rust/Cargo.toml",
           "published": true,
-          "registry_version": "0.1.0"
+          "registry_version": "0.2.1"
         },
         {
           "registry": "npm",
           "name": "hitechcloud-managed-services",
           "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "github-packages-maven",
+          "name": "vn.hitechcloud:hitechcloud-managed-services-kotlin",
+          "path": "kotlin/build.gradle.kts",
+          "published": true,
+          "registry_version": "0.2.1"
+        },
+        {
+          "registry": "swiftpm",
+          "name": "HiTechCloudManagedServices",
+          "path": "Package.swift",
+          "published": null,
+          "registry_version": null
+        },
+        {
+          "registry": "pub",
+          "name": "hitechcloud_managed_services",
+          "path": "dart/pubspec.yaml",
           "published": false,
           "registry_version": null
         }
@@ -2378,14 +2675,14 @@
       "name": "hitechcloud-network-sdk",
       "url": "https://github.com/hitechcloudvn/hitechcloud-network-sdk",
       "category": "sdk-product",
-      "latest_release": "v0.1.0",
+      "latest_release": "v0.2.1",
       "packages": [
         {
           "registry": "packagist",
           "name": "hitechcloud/network-sdk",
           "path": "composer.json",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.1"
         },
         {
           "registry": "nuget",
@@ -2399,7 +2696,7 @@
           "name": "github.com/hitechcloudvn/hitechcloud-network-sdk/go",
           "path": "go/go.mod",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.1"
         },
         {
           "registry": "maven",
@@ -2427,12 +2724,33 @@
           "name": "hitechcloud-network",
           "path": "rust/Cargo.toml",
           "published": true,
-          "registry_version": "0.1.0"
+          "registry_version": "0.2.1"
         },
         {
           "registry": "npm",
           "name": "hitechcloud-network",
           "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "github-packages-maven",
+          "name": "vn.hitechcloud:hitechcloud-network-kotlin",
+          "path": "kotlin/build.gradle.kts",
+          "published": true,
+          "registry_version": "0.2.1"
+        },
+        {
+          "registry": "swiftpm",
+          "name": "HiTechCloudNetwork",
+          "path": "Package.swift",
+          "published": null,
+          "registry_version": null
+        },
+        {
+          "registry": "pub",
+          "name": "hitechcloud_network",
+          "path": "dart/pubspec.yaml",
           "published": false,
           "registry_version": null
         }
@@ -2551,14 +2869,14 @@
       "name": "hitechcloud-payconnect-sdk",
       "url": "https://github.com/hitechcloudvn/hitechcloud-payconnect-sdk",
       "category": "sdk-product",
-      "latest_release": "v0.1.0",
+      "latest_release": "v0.2.1",
       "packages": [
         {
           "registry": "packagist",
           "name": "hitechcloud/payconnect-sdk",
           "path": "composer.json",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.1"
         },
         {
           "registry": "nuget",
@@ -2572,7 +2890,7 @@
           "name": "github.com/hitechcloudvn/hitechcloud-payconnect-sdk/go",
           "path": "go/go.mod",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.1"
         },
         {
           "registry": "maven",
@@ -2600,12 +2918,33 @@
           "name": "hitechcloud-payconnect",
           "path": "rust/Cargo.toml",
           "published": true,
-          "registry_version": "0.1.0"
+          "registry_version": "0.2.1"
         },
         {
           "registry": "npm",
           "name": "hitechcloud-payconnect",
           "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "github-packages-maven",
+          "name": "vn.hitechcloud:hitechcloud-payconnect-kotlin",
+          "path": "kotlin/build.gradle.kts",
+          "published": true,
+          "registry_version": "0.2.1"
+        },
+        {
+          "registry": "swiftpm",
+          "name": "HiTechCloudPayconnect",
+          "path": "Package.swift",
+          "published": null,
+          "registry_version": null
+        },
+        {
+          "registry": "pub",
+          "name": "hitechcloud_payconnect",
+          "path": "dart/pubspec.yaml",
           "published": false,
           "registry_version": null
         }
@@ -2780,14 +3119,14 @@
       "name": "hitechcloud-pdp-sdk",
       "url": "https://github.com/hitechcloudvn/hitechcloud-pdp-sdk",
       "category": "sdk-product",
-      "latest_release": "v0.1.0",
+      "latest_release": "v0.2.1",
       "packages": [
         {
           "registry": "packagist",
           "name": "hitechcloud/pdp-sdk",
           "path": "composer.json",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.1"
         },
         {
           "registry": "nuget",
@@ -2801,7 +3140,7 @@
           "name": "github.com/hitechcloudvn/hitechcloud-pdp-sdk/go",
           "path": "go/go.mod",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.1"
         },
         {
           "registry": "maven",
@@ -2837,6 +3176,27 @@
           "path": "typescript/package.json",
           "published": false,
           "registry_version": null
+        },
+        {
+          "registry": "github-packages-maven",
+          "name": "vn.hitechcloud:hitechcloud-pdp-kotlin",
+          "path": "kotlin/build.gradle.kts",
+          "published": true,
+          "registry_version": "0.2.1"
+        },
+        {
+          "registry": "swiftpm",
+          "name": "HiTechCloudPdp",
+          "path": "Package.swift",
+          "published": null,
+          "registry_version": null
+        },
+        {
+          "registry": "pub",
+          "name": "hitechcloud_pdp",
+          "path": "dart/pubspec.yaml",
+          "published": false,
+          "registry_version": null
         }
       ]
     },
@@ -2859,14 +3219,14 @@
       "name": "hitechcloud-pki-sdk",
       "url": "https://github.com/hitechcloudvn/hitechcloud-pki-sdk",
       "category": "sdk-product",
-      "latest_release": "v0.1.0",
+      "latest_release": "v0.2.1",
       "packages": [
         {
           "registry": "packagist",
           "name": "hitechcloud/pki-sdk",
           "path": "composer.json",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.1"
         },
         {
           "registry": "nuget",
@@ -2880,7 +3240,7 @@
           "name": "github.com/hitechcloudvn/hitechcloud-pki-sdk/go",
           "path": "go/go.mod",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.1"
         },
         {
           "registry": "maven",
@@ -2916,6 +3276,27 @@
           "path": "typescript/package.json",
           "published": false,
           "registry_version": null
+        },
+        {
+          "registry": "github-packages-maven",
+          "name": "vn.hitechcloud:hitechcloud-pki-kotlin",
+          "path": "kotlin/build.gradle.kts",
+          "published": true,
+          "registry_version": "0.2.1"
+        },
+        {
+          "registry": "swiftpm",
+          "name": "HiTechCloudPki",
+          "path": "Package.swift",
+          "published": null,
+          "registry_version": null
+        },
+        {
+          "registry": "pub",
+          "name": "hitechcloud_pki",
+          "path": "dart/pubspec.yaml",
+          "published": false,
+          "registry_version": null
         }
       ]
     },
@@ -2938,14 +3319,14 @@
       "name": "hitechcloud-rdap-sdk",
       "url": "https://github.com/hitechcloudvn/hitechcloud-rdap-sdk",
       "category": "sdk-product",
-      "latest_release": "v0.1.0",
+      "latest_release": "v0.2.1",
       "packages": [
         {
           "registry": "packagist",
           "name": "hitechcloud/rdap-sdk",
           "path": "composer.json",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.1"
         },
         {
           "registry": "nuget",
@@ -2959,7 +3340,7 @@
           "name": "github.com/hitechcloudvn/hitechcloud-rdap-sdk/go",
           "path": "go/go.mod",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.1"
         },
         {
           "registry": "maven",
@@ -2993,6 +3374,27 @@
           "registry": "npm",
           "name": "hitechcloud-rdap",
           "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "github-packages-maven",
+          "name": "vn.hitechcloud:hitechcloud-rdap-kotlin",
+          "path": "kotlin/build.gradle.kts",
+          "published": true,
+          "registry_version": "0.2.1"
+        },
+        {
+          "registry": "swiftpm",
+          "name": "HiTechCloudRdap",
+          "path": "Package.swift",
+          "published": null,
+          "registry_version": null
+        },
+        {
+          "registry": "pub",
+          "name": "hitechcloud_rdap",
+          "path": "dart/pubspec.yaml",
           "published": false,
           "registry_version": null
         }
@@ -3068,14 +3470,14 @@
       "name": "hitechcloud-registrar-sdk",
       "url": "https://github.com/hitechcloudvn/hitechcloud-registrar-sdk",
       "category": "sdk-product",
-      "latest_release": "v0.1.0",
+      "latest_release": "v0.2.0",
       "packages": [
         {
           "registry": "packagist",
           "name": "hitechcloud/registrar-sdk",
           "path": "composer.json",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.0"
         },
         {
           "registry": "nuget",
@@ -3089,7 +3491,7 @@
           "name": "github.com/hitechcloudvn/hitechcloud-registrar-sdk/go",
           "path": "go/go.mod",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.0"
         },
         {
           "registry": "maven",
@@ -3117,12 +3519,33 @@
           "name": "hitechcloud-registrar",
           "path": "rust/Cargo.toml",
           "published": true,
-          "registry_version": "0.1.0"
+          "registry_version": "0.2.0"
         },
         {
           "registry": "npm",
           "name": "hitechcloud-registrar",
           "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "github-packages-maven",
+          "name": "vn.hitechcloud:hitechcloud-registrar-kotlin",
+          "path": "kotlin/build.gradle.kts",
+          "published": true,
+          "registry_version": "0.2.0"
+        },
+        {
+          "registry": "swiftpm",
+          "name": "HiTechCloudRegistrar",
+          "path": "Package.swift",
+          "published": null,
+          "registry_version": null
+        },
+        {
+          "registry": "pub",
+          "name": "hitechcloud_registrar",
+          "path": "dart/pubspec.yaml",
           "published": false,
           "registry_version": null
         }
@@ -3205,14 +3628,14 @@
       "name": "hitechcloud-sdk",
       "url": "https://github.com/hitechcloudvn/hitechcloud-sdk",
       "category": "sdk-core",
-      "latest_release": "v2.1.0",
+      "latest_release": "v2.2.0",
       "packages": [
         {
           "registry": "packagist",
           "name": "hitechcloud/sdk",
           "path": "composer.json",
           "published": true,
-          "registry_version": "v2.1.0"
+          "registry_version": "v2.2.0"
         },
         {
           "registry": "nuget",
@@ -3226,7 +3649,7 @@
           "name": "github.com/hitechcloudvn/hitechcloud-sdk/sdk/go/v2",
           "path": "sdk/go/go.mod",
           "published": true,
-          "registry_version": "v2.1.0"
+          "registry_version": "v2.2.0"
         },
         {
           "registry": "maven",
@@ -3266,8 +3689,22 @@
         {
           "registry": "swiftpm",
           "name": "HiTechCloudSDK",
-          "path": "sdk/swift/Package.swift",
+          "path": "Package.swift",
           "published": null,
+          "registry_version": null
+        },
+        {
+          "registry": "github-packages-maven",
+          "name": "vn.hitechcloud:hitechcloud-sdk-kotlin",
+          "path": "sdk/kotlin/build.gradle.kts",
+          "published": true,
+          "registry_version": "2.2.0"
+        },
+        {
+          "registry": "pub",
+          "name": "hitechcloud_sdk",
+          "path": "sdk/dart/pubspec.yaml",
+          "published": false,
           "registry_version": null
         }
       ]
@@ -3342,14 +3779,14 @@
       "name": "hitechcloud-sender-sdk",
       "url": "https://github.com/hitechcloudvn/hitechcloud-sender-sdk",
       "category": "sdk-product",
-      "latest_release": "v0.1.0",
+      "latest_release": "v0.2.0",
       "packages": [
         {
           "registry": "packagist",
           "name": "hitechcloud/sender-sdk",
           "path": "composer.json",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.0"
         },
         {
           "registry": "nuget",
@@ -3363,7 +3800,7 @@
           "name": "github.com/hitechcloudvn/hitechcloud-sender-sdk/go",
           "path": "go/go.mod",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.0"
         },
         {
           "registry": "maven",
@@ -3391,12 +3828,33 @@
           "name": "hitechcloud-sender",
           "path": "rust/Cargo.toml",
           "published": true,
-          "registry_version": "0.1.0"
+          "registry_version": "0.2.0"
         },
         {
           "registry": "npm",
           "name": "hitechcloud-sender",
           "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "github-packages-maven",
+          "name": "vn.hitechcloud:hitechcloud-sender-kotlin",
+          "path": "kotlin/build.gradle.kts",
+          "published": true,
+          "registry_version": "0.2.0"
+        },
+        {
+          "registry": "swiftpm",
+          "name": "HiTechCloudSender",
+          "path": "Package.swift",
+          "published": null,
+          "registry_version": null
+        },
+        {
+          "registry": "pub",
+          "name": "hitechcloud_sender",
+          "path": "dart/pubspec.yaml",
           "published": false,
           "registry_version": null
         }
@@ -3421,14 +3879,14 @@
       "name": "hitechcloud-software-licenses-sdk",
       "url": "https://github.com/hitechcloudvn/hitechcloud-software-licenses-sdk",
       "category": "sdk-product",
-      "latest_release": "v0.1.0",
+      "latest_release": "v0.2.1",
       "packages": [
         {
           "registry": "packagist",
           "name": "hitechcloud/software-licenses-sdk",
           "path": "composer.json",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.1"
         },
         {
           "registry": "nuget",
@@ -3442,7 +3900,7 @@
           "name": "github.com/hitechcloudvn/hitechcloud-software-licenses-sdk/go",
           "path": "go/go.mod",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.1"
         },
         {
           "registry": "maven",
@@ -3476,6 +3934,27 @@
           "registry": "npm",
           "name": "hitechcloud-software-licenses",
           "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "github-packages-maven",
+          "name": "vn.hitechcloud:hitechcloud-software-licenses-kotlin",
+          "path": "kotlin/build.gradle.kts",
+          "published": true,
+          "registry_version": "0.2.1"
+        },
+        {
+          "registry": "swiftpm",
+          "name": "HiTechCloudSoftwareLicenses",
+          "path": "Package.swift",
+          "published": null,
+          "registry_version": null
+        },
+        {
+          "registry": "pub",
+          "name": "hitechcloud_software_licenses",
+          "path": "dart/pubspec.yaml",
           "published": false,
           "registry_version": null
         }
@@ -3551,14 +4030,14 @@
       "name": "hitechcloud-status-page-sdk",
       "url": "https://github.com/hitechcloudvn/hitechcloud-status-page-sdk",
       "category": "sdk-product",
-      "latest_release": "v0.1.0",
+      "latest_release": "v0.2.1",
       "packages": [
         {
           "registry": "packagist",
           "name": "hitechcloud/status-page-sdk",
           "path": "composer.json",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.1"
         },
         {
           "registry": "nuget",
@@ -3572,7 +4051,7 @@
           "name": "github.com/hitechcloudvn/hitechcloud-status-page-sdk/go",
           "path": "go/go.mod",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.1"
         },
         {
           "registry": "maven",
@@ -3600,12 +4079,33 @@
           "name": "hitechcloud-status-page",
           "path": "rust/Cargo.toml",
           "published": true,
-          "registry_version": "0.1.0"
+          "registry_version": "0.2.1"
         },
         {
           "registry": "npm",
           "name": "hitechcloud-status-page",
           "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "github-packages-maven",
+          "name": "vn.hitechcloud:hitechcloud-status-page-kotlin",
+          "path": "kotlin/build.gradle.kts",
+          "published": true,
+          "registry_version": "0.2.1"
+        },
+        {
+          "registry": "swiftpm",
+          "name": "HiTechCloudStatusPage",
+          "path": "Package.swift",
+          "published": null,
+          "registry_version": null
+        },
+        {
+          "registry": "pub",
+          "name": "hitechcloud_status_page",
+          "path": "dart/pubspec.yaml",
           "published": false,
           "registry_version": null
         }
@@ -3630,14 +4130,14 @@
       "name": "hitechcloud-storage-sdk",
       "url": "https://github.com/hitechcloudvn/hitechcloud-storage-sdk",
       "category": "sdk-product",
-      "latest_release": "v0.1.0",
+      "latest_release": "v0.2.1",
       "packages": [
         {
           "registry": "packagist",
           "name": "hitechcloud/storage-sdk",
           "path": "composer.json",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.1"
         },
         {
           "registry": "nuget",
@@ -3651,7 +4151,7 @@
           "name": "github.com/hitechcloudvn/hitechcloud-storage-sdk/go",
           "path": "go/go.mod",
           "published": true,
-          "registry_version": "v0.1.0"
+          "registry_version": "v0.2.1"
         },
         {
           "registry": "maven",
@@ -3685,6 +4185,27 @@
           "registry": "npm",
           "name": "hitechcloud-storage",
           "path": "typescript/package.json",
+          "published": false,
+          "registry_version": null
+        },
+        {
+          "registry": "github-packages-maven",
+          "name": "vn.hitechcloud:hitechcloud-storage-kotlin",
+          "path": "kotlin/build.gradle.kts",
+          "published": true,
+          "registry_version": "0.2.1"
+        },
+        {
+          "registry": "swiftpm",
+          "name": "HiTechCloudStorage",
+          "path": "Package.swift",
+          "published": null,
+          "registry_version": null
+        },
+        {
+          "registry": "pub",
+          "name": "hitechcloud_storage",
+          "path": "dart/pubspec.yaml",
           "published": false,
           "registry_version": null
         }
