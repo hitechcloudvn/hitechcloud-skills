@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-27
+
+### Changed
+
+1. `hitechcloud-terraform`: provider v1.3.0 (official Go SDK, 47 resources, 61 data sources, ordering
+   resources with money warnings, `ote = true` sandbox, `base_url`, `max_retries`); catalogue and llms.txt updated.
+
 ## [0.2.0] - 2026-12-27
 
 ### Added
@@ -62,7 +69,8 @@ All notable changes to this project are documented here. The format follows
 4. CI: JSON and skill frontmatter checks, internal link check, Python lint, secret scanning, and
    `claude plugin validate`. Release workflow that attaches one zip per skill.
 
-[Unreleased]: https://github.com/hitechcloudvn/hitechcloud-skills/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/hitechcloudvn/hitechcloud-skills/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/hitechcloudvn/hitechcloud-skills/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/hitechcloudvn/hitechcloud-skills/compare/v0.1.2...v0.2.0
 [0.1.2]: https://github.com/hitechcloudvn/hitechcloud-skills/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/hitechcloudvn/hitechcloud-skills/compare/v0.1.0...v0.1.1

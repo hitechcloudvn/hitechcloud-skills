@@ -57,7 +57,7 @@ Base URLs: User API https://api.hitechcloud.vn/api (sandbox OTE https://ote.hite
 - [hitechcloud-status-page-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-status-page-sdk/SKILL.md): Use the official HiTechCloud Status Page SDK (repository hitechcloudvn/hitechcloud-status-page-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Status Page API from...
 - [hitechcloud-storage-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-storage-sdk/SKILL.md): Use the official HiTechCloud Storage SDK (repository hitechcloudvn/hitechcloud-storage-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust) to call the HiTechCloud Storage API from application...
 - [hitechcloud-support-tickets](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-support-tickets/SKILL.md): Read, open, reply to and close HiTechCloud support tickets through the HiTechCloud MCP tools or the User API. Use when the user wants to contact HiTechCloud support, check ticket status or replies,...
-- [hitechcloud-terraform](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-terraform/SKILL.md): Manage HiTechCloud infrastructure as code with the official Terraform / OpenTofu provider hitechcloudvn/hitechcloud (repository hitechcloudvn/terraform-provider-hitechcloud) - VMs, AI Factory GPU...
+- [hitechcloud-terraform](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-terraform/SKILL.md): Manage HiTechCloud infrastructure as code with the official Terraform / OpenTofu provider hitechcloudvn/hitechcloud v1.3 (repository hitechcloudvn/terraform-provider-hitechcloud, built on the...
 - [hitechcloud-tools-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-tools-sdk/SKILL.md): Call the HiTechCloud Tools API, the developer API behind the tools.hitechcloud.vn portal with 455 endpoints in 15 groups (network and GeoIP, domains and SSL, email and DNS, developer tools, SEO,...
 - [hitechcloud-user-api](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-user-api/SKILL.md): Call the HiTechCloud User API (REST/JSON for the my.hitechcloud.vn customer portal) with a personal access token or JWT. Use when the user wants to script or automate their HiTechCloud account over...
 - [hitechcloud-vneid-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-vneid-sdk/SKILL.md): Integrate the HiTechCloud eKYC VNeID gateway (Agent Gateway to the Ministry of Public Security C06 identity platform) using the official hitechcloudvn/hitechcloud-vneid-sdk for Node.js/TypeScript,...
@@ -229,7 +229,7 @@ Base URLs: User API https://api.hitechcloud.vn/api (sandbox OTE https://ote.hite
 
 ## AI client plugins
 
-- [hitechcloud-skills](https://github.com/hitechcloudvn/hitechcloud-skills): release v0.1.2
+- [hitechcloud-skills](https://github.com/hitechcloudvn/hitechcloud-skills): release v0.2.0
 - [hitechcloud-codex](https://github.com/hitechcloudvn/hitechcloud-codex): release v0.1.1
 - [hitechcloud-chatgpt](https://github.com/hitechcloudvn/hitechcloud-chatgpt): release v0.1.1
 - [hitechcloud-gemini](https://github.com/hitechcloudvn/hitechcloud-gemini): release v0.1.1
@@ -254,7 +254,7 @@ Base URLs: User API https://api.hitechcloud.vn/api (sandbox OTE https://ote.hite
 
 ## Terraform
 
-- [terraform-provider-hitechcloud](https://github.com/hitechcloudvn/terraform-provider-hitechcloud): release v1.2.2; published: go github.com/hitechcloudvn/terraform-provider-hitechcloud
+- [terraform-provider-hitechcloud](https://github.com/hitechcloudvn/terraform-provider-hitechcloud): release v1.3.0; published: go github.com/hitechcloudvn/terraform-provider-hitechcloud
 
 ## HiTechCloud Mail and Homebrew tap
 

@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "name": "HiTechCloud developer catalogue",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "checked": "2026-12-27",
   "endpoints": {
     "user_api": {
@@ -280,7 +280,7 @@
     {
       "name": "hitechcloud-terraform",
       "path": "plugins/hitechcloud/skills/hitechcloud-terraform/SKILL.md",
-      "description": "Manage HiTechCloud infrastructure as code with the official Terraform / OpenTofu provider hitechcloudvn/hitechcloud (repository hitechcloudvn/terraform-provider-hitechcloud) - VMs, AI Factory GPU instances, DNS zones and records, domains, S3 buckets, rDNS, tickets and account data sources. Use when the user writes or reviews Terraform/OpenTofu code for HiTechCloud, imports existing resources, or asks how to install and authenticate the provider."
+      "description": "Manage HiTechCloud infrastructure as code with the official Terraform / OpenTofu provider hitechcloudvn/hitechcloud v1.3 (repository hitechcloudvn/terraform-provider-hitechcloud, built on the official Go SDK) - order cloud, dedicated, GPU, storage, hosting, licenses, domains and SSL, manage VMs, DNS, S3, rDNS, tickets, and read account data. Use when the user writes or reviews Terraform/OpenTofu code for HiTechCloud, tests in the OTE sandbox, imports existing resources, or asks how to install and authenticate the provider."
     },
     {
       "name": "hitechcloud-tools-sdk",
@@ -3979,7 +3979,7 @@
       "name": "terraform-provider-hitechcloud",
       "url": "https://github.com/hitechcloudvn/terraform-provider-hitechcloud",
       "category": "infrastructure-as-code",
-      "latest_release": "v1.2.2",
+      "latest_release": "v1.3.0",
       "packages": [
         {
           "registry": "go",
@@ -4094,7 +4094,7 @@
       "name": "hitechcloud-skills",
       "url": "https://github.com/hitechcloudvn/hitechcloud-skills",
       "category": "ai-client-plugin",
-      "latest_release": "v0.1.2",
+      "latest_release": "v0.2.0",
       "packages": []
     },
     {
