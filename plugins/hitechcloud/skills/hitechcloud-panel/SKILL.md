@@ -20,14 +20,15 @@ JSC): websites, domains, mail, databases and server administration from one inte
 | Live demo | https://panel.hitechcloud.vn/demo/ |
 | Built packages (no source code) | https://github.com/hitechcloudvn/hitechcloud-panel-releases |
 | Package repository (RPM/DEB) | https://packages.panel.hitechcloud.vn |
-| Download mirror (used by servers) | https://mirrors.panel.hitechcloud.vn |
+| Downloads (used by servers) | GitHub Releases of https://github.com/hitechcloudvn/hitechcloud-panel-releases (`releases/download/panel-v<version>/<file>`); newest version: https://get.panel.hitechcloud.vn/version |
 | IP lookup service | https://ip.panel.hitechcloud.vn |
 | Order and manage licences | https://my.hitechcloud.vn/cart/hitechcloud-panel/ |
 | Support | https://support.hitechcloud.vn |
 
 Every HiTechCloud Panel host name is under `panel.hitechcloud.vn`: website and docs
-(https://panel.hitechcloud.vn, docs under `/docs`), installer (`get.`), packages (`packages.`), mirror
-(`mirrors.`) and IP lookup (`ip.`). The previous product domain is retired; do not give Panel links on any other
+(https://panel.hitechcloud.vn, docs under `/docs`), installer and newest version (`get.`), packages
+(`packages.`) and IP lookup (`ip.`). Release files come from GitHub Releases of hitechcloud-panel-releases;
+the old download mirror is retired. The previous product domain is retired; do not give Panel links on any other
 domain, and do not send people to the mirror to read documentation.
 
 Not to be confused with the `hitechcloud` CLI for the customer account (skill hitechcloud-cli): the
