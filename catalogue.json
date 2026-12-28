@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "name": "HiTechCloud developer catalogue",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "checked": "2026-12-29",
   "endpoints": {
     "user_api": {
@@ -112,7 +112,8 @@
       },
       "order_form": "GET /order/{product_id} (MCP my_get_order_by_product_id) or Terraform data source hitechcloud_product_config",
       "mariadb_ai_plugins": "https://ai-plugins.mariadb.org/ (https://github.com/mariadb/ai-plugins)",
-      "ecosystem_hub": "listing in progress"
+      "ecosystem_hub": "listing in progress",
+      "repositories": "https://github.com/hitechcloudvn?q=vdb-mariadb"
     }
   },
   "registries": {
@@ -4705,28 +4706,28 @@
       "name": "hitechcloud-skills",
       "url": "https://github.com/hitechcloudvn/hitechcloud-skills",
       "category": "ai-client-plugin",
-      "latest_release": "v0.4.0",
+      "latest_release": "v0.4.1",
       "packages": []
     },
     {
       "name": "hitechcloud-codex",
       "url": "https://github.com/hitechcloudvn/hitechcloud-codex",
       "category": "ai-client-plugin",
-      "latest_release": "v0.4.0",
+      "latest_release": "v0.4.1",
       "packages": []
     },
     {
       "name": "hitechcloud-chatgpt",
       "url": "https://github.com/hitechcloudvn/hitechcloud-chatgpt",
       "category": "ai-client-plugin",
-      "latest_release": "v0.4.0",
+      "latest_release": "v0.4.1",
       "packages": []
     },
     {
       "name": "hitechcloud-gemini",
       "url": "https://github.com/hitechcloudvn/hitechcloud-gemini",
       "category": "ai-client-plugin",
-      "latest_release": "v0.4.0",
+      "latest_release": "v0.4.1",
       "packages": []
     },
     {
@@ -4740,7 +4741,7 @@
       "name": "hitechcloud-copilot",
       "url": "https://github.com/hitechcloudvn/hitechcloud-copilot",
       "category": "ai-client-plugin",
-      "latest_release": "v0.4.0",
+      "latest_release": "v0.4.1",
       "packages": []
     },
     {
@@ -4754,42 +4755,42 @@
       "name": "hitechcloud-kiro",
       "url": "https://github.com/hitechcloudvn/hitechcloud-kiro",
       "category": "ai-client-plugin",
-      "latest_release": "v0.4.0",
+      "latest_release": "v0.4.1",
       "packages": []
     },
     {
       "name": "hitechcloud-cursor",
       "url": "https://github.com/hitechcloudvn/hitechcloud-cursor",
       "category": "ai-client-plugin",
-      "latest_release": "v0.4.0",
+      "latest_release": "v0.4.1",
       "packages": []
     },
     {
       "name": "hitechcloud-windsurf",
       "url": "https://github.com/hitechcloudvn/hitechcloud-windsurf",
       "category": "ai-client-plugin",
-      "latest_release": "v0.4.0",
+      "latest_release": "v0.4.1",
       "packages": []
     },
     {
       "name": "hitechcloud-cline",
       "url": "https://github.com/hitechcloudvn/hitechcloud-cline",
       "category": "ai-client-plugin",
-      "latest_release": "v0.4.0",
+      "latest_release": "v0.4.1",
       "packages": []
     },
     {
       "name": "hitechcloud-roo",
       "url": "https://github.com/hitechcloudvn/hitechcloud-roo",
       "category": "ai-client-plugin",
-      "latest_release": "v0.4.0",
+      "latest_release": "v0.4.1",
       "packages": []
     },
     {
       "name": "hitechcloud-continue",
       "url": "https://github.com/hitechcloudvn/hitechcloud-continue",
       "category": "ai-client-plugin",
-      "latest_release": "v0.4.0",
+      "latest_release": "v0.4.1",
       "packages": []
     },
     {
@@ -4842,6 +4843,22 @@
       "latest_release": null,
       "packages": [],
       "description": "Vietnamese RAG starter kit on MariaDB Vector (MariaDB 11.8) with the HiTechCloud AI Gateway"
+    },
+    {
+      "name": "vdb-mariadb-migrate",
+      "url": "https://github.com/hitechcloudvn/vdb-mariadb-migrate",
+      "category": "database",
+      "latest_release": null,
+      "packages": [],
+      "description": "Migrate to MariaDB / vDB MariaDB: MySQL compatibility checker, PostgreSQL DDL translator and migration runbook CLI"
+    },
+    {
+      "name": "vdb-mariadb-slow-query-advisor",
+      "url": "https://github.com/hitechcloudvn/vdb-mariadb-slow-query-advisor",
+      "category": "database",
+      "latest_release": null,
+      "packages": [],
+      "description": "Read-only slow query and index advisor for MariaDB: performance_schema/slow log, EXPLAIN FORMAT=JSON, index suggestions, optional AI explanation"
     }
   ]
 }

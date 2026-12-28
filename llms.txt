@@ -230,19 +230,19 @@ Base URLs: User API https://api.hitechcloud.vn/api (sandbox OTE https://ote.hite
 
 ## AI client plugins
 
-- [hitechcloud-skills](https://github.com/hitechcloudvn/hitechcloud-skills): release v0.4.0
-- [hitechcloud-codex](https://github.com/hitechcloudvn/hitechcloud-codex): release v0.4.0
-- [hitechcloud-chatgpt](https://github.com/hitechcloudvn/hitechcloud-chatgpt): release v0.4.0
-- [hitechcloud-gemini](https://github.com/hitechcloudvn/hitechcloud-gemini): release v0.4.0
+- [hitechcloud-skills](https://github.com/hitechcloudvn/hitechcloud-skills): release v0.4.1
+- [hitechcloud-codex](https://github.com/hitechcloudvn/hitechcloud-codex): release v0.4.1
+- [hitechcloud-chatgpt](https://github.com/hitechcloudvn/hitechcloud-chatgpt): release v0.4.1
+- [hitechcloud-gemini](https://github.com/hitechcloudvn/hitechcloud-gemini): release v0.4.1
 - [hitechcloud-adk](https://github.com/hitechcloudvn/hitechcloud-adk): release v0.1.0
-- [hitechcloud-copilot](https://github.com/hitechcloudvn/hitechcloud-copilot): release v0.4.0
+- [hitechcloud-copilot](https://github.com/hitechcloudvn/hitechcloud-copilot): release v0.4.1
 - [hitechcloud-copilot-studio](https://github.com/hitechcloudvn/hitechcloud-copilot-studio): release v0.1.0
-- [hitechcloud-kiro](https://github.com/hitechcloudvn/hitechcloud-kiro): release v0.4.0
-- [hitechcloud-cursor](https://github.com/hitechcloudvn/hitechcloud-cursor): release v0.4.0
-- [hitechcloud-windsurf](https://github.com/hitechcloudvn/hitechcloud-windsurf): release v0.4.0
-- [hitechcloud-cline](https://github.com/hitechcloudvn/hitechcloud-cline): release v0.4.0
-- [hitechcloud-roo](https://github.com/hitechcloudvn/hitechcloud-roo): release v0.4.0
-- [hitechcloud-continue](https://github.com/hitechcloudvn/hitechcloud-continue): release v0.4.0
+- [hitechcloud-kiro](https://github.com/hitechcloudvn/hitechcloud-kiro): release v0.4.1
+- [hitechcloud-cursor](https://github.com/hitechcloudvn/hitechcloud-cursor): release v0.4.1
+- [hitechcloud-windsurf](https://github.com/hitechcloudvn/hitechcloud-windsurf): release v0.4.1
+- [hitechcloud-cline](https://github.com/hitechcloudvn/hitechcloud-cline): release v0.4.1
+- [hitechcloud-roo](https://github.com/hitechcloudvn/hitechcloud-roo): release v0.4.1
+- [hitechcloud-continue](https://github.com/hitechcloudvn/hitechcloud-continue): release v0.4.1
 - [hitechcloud-zed](https://github.com/hitechcloudvn/hitechcloud-zed): release v0.1.1
 - [hitechcloud-neovim](https://github.com/hitechcloudvn/hitechcloud-neovim): release v0.1.0
 - [hitechcloud-jetbrains](https://github.com/hitechcloudvn/hitechcloud-jetbrains): release v0.1.0
@@ -255,6 +255,8 @@ Base URLs: User API https://api.hitechcloud.vn/api (sandbox OTE https://ote.hite
 - AI agents: official MariaDB AI Plugins https://ai-plugins.mariadb.org/ (https://github.com/mariadb/ai-plugins)
 - [vdb-mariadb-agent-kit](https://github.com/hitechcloudvn/vdb-mariadb-agent-kit): Connect AI coding agents to vDB MariaDB with the official MariaDB AI Plugins: least-privilege MCP accounts, SQL templates and agent skills
 - [vdb-mariadb-vector-rag-vi](https://github.com/hitechcloudvn/vdb-mariadb-vector-rag-vi): Vietnamese RAG starter kit on MariaDB Vector (MariaDB 11.8) with the HiTechCloud AI Gateway
+- [vdb-mariadb-migrate](https://github.com/hitechcloudvn/vdb-mariadb-migrate): Migrate to MariaDB / vDB MariaDB: MySQL compatibility checker, PostgreSQL DDL translator and migration runbook CLI
+- [vdb-mariadb-slow-query-advisor](https://github.com/hitechcloudvn/vdb-mariadb-slow-query-advisor): Read-only slow query and index advisor for MariaDB: performance_schema/slow log, EXPLAIN FORMAT=JSON, index suggestions, optional AI explanation
 - MariaDB Ecosystem Hub: listing in progress
 
 ## CLI
