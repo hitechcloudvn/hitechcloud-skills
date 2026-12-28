@@ -230,19 +230,19 @@ Base URLs: User API https://api.hitechcloud.vn/api (sandbox OTE https://ote.hite
 
 ## AI client plugins
 
-- [hitechcloud-skills](https://github.com/hitechcloudvn/hitechcloud-skills): release v0.3.3
-- [hitechcloud-codex](https://github.com/hitechcloudvn/hitechcloud-codex): release v0.3.3
-- [hitechcloud-chatgpt](https://github.com/hitechcloudvn/hitechcloud-chatgpt): release v0.3.3
-- [hitechcloud-gemini](https://github.com/hitechcloudvn/hitechcloud-gemini): release v0.3.3
+- [hitechcloud-skills](https://github.com/hitechcloudvn/hitechcloud-skills): release v0.3.4
+- [hitechcloud-codex](https://github.com/hitechcloudvn/hitechcloud-codex): release v0.3.4
+- [hitechcloud-chatgpt](https://github.com/hitechcloudvn/hitechcloud-chatgpt): release v0.3.4
+- [hitechcloud-gemini](https://github.com/hitechcloudvn/hitechcloud-gemini): release v0.3.4
 - [hitechcloud-adk](https://github.com/hitechcloudvn/hitechcloud-adk): release v0.1.0
-- [hitechcloud-copilot](https://github.com/hitechcloudvn/hitechcloud-copilot): release v0.3.3
+- [hitechcloud-copilot](https://github.com/hitechcloudvn/hitechcloud-copilot): release v0.3.4
 - [hitechcloud-copilot-studio](https://github.com/hitechcloudvn/hitechcloud-copilot-studio): release v0.1.0
-- [hitechcloud-kiro](https://github.com/hitechcloudvn/hitechcloud-kiro): release v0.3.3
-- [hitechcloud-cursor](https://github.com/hitechcloudvn/hitechcloud-cursor): release v0.3.3
-- [hitechcloud-windsurf](https://github.com/hitechcloudvn/hitechcloud-windsurf): release v0.3.3
-- [hitechcloud-cline](https://github.com/hitechcloudvn/hitechcloud-cline): release v0.3.3
-- [hitechcloud-roo](https://github.com/hitechcloudvn/hitechcloud-roo): release v0.3.3
-- [hitechcloud-continue](https://github.com/hitechcloudvn/hitechcloud-continue): release v0.3.3
+- [hitechcloud-kiro](https://github.com/hitechcloudvn/hitechcloud-kiro): release v0.3.4
+- [hitechcloud-cursor](https://github.com/hitechcloudvn/hitechcloud-cursor): release v0.3.4
+- [hitechcloud-windsurf](https://github.com/hitechcloudvn/hitechcloud-windsurf): release v0.3.4
+- [hitechcloud-cline](https://github.com/hitechcloudvn/hitechcloud-cline): release v0.3.4
+- [hitechcloud-roo](https://github.com/hitechcloudvn/hitechcloud-roo): release v0.3.4
+- [hitechcloud-continue](https://github.com/hitechcloudvn/hitechcloud-continue): release v0.3.4
 - [hitechcloud-zed](https://github.com/hitechcloudvn/hitechcloud-zed): release v0.1.1
 - [hitechcloud-neovim](https://github.com/hitechcloudvn/hitechcloud-neovim): release v0.1.0
 - [hitechcloud-jetbrains](https://github.com/hitechcloudvn/hitechcloud-jetbrains): release v0.1.0
@@ -261,7 +261,7 @@ Base URLs: User API https://api.hitechcloud.vn/api (sandbox OTE https://ote.hite
 
 - [HiTechCloud Panel](https://panel.hitechcloud.vn): hosting control panel for Linux servers; docs https://panel.hitechcloud.vn/docs/, demo https://panel.hitechcloud.vn/demo/
 - Plans: Community free (3 accounts, 50 domains); Enterprise 290.000đ/month or 2.900.000đ/year, 30-day trial; Enterprise NOC 190.000đ/IP/month. Order: https://my.hitechcloud.vn/cart/hitechcloud-panel/
-- Install (root, fresh Linux server): `bash <(curl -fsSL https://get.panel.hitechcloud.vn)` (serves install.sh of hitechcloud-panel-releases; same options as before, e.g. `--dry-run`; verifies the GPG and Ed25519 signatures and checksums before running). Older install commands from the retired product domain are gone; every Panel host is under panel.hitechcloud.vn: site and docs https://panel.hitechcloud.vn, packages https://packages.panel.hitechcloud.vn, release files from GitHub Releases of hitechcloud-panel-releases (newest version at https://get.panel.hitechcloud.vn/version; the old download mirror is retired), IP lookup https://ip.panel.hitechcloud.vn (Panel 4.3.3 moves servers to these names)
+- Install (root, fresh Linux server): `bash <(curl -fsSL https://get.panel.hitechcloud.vn)` (serves install.sh of hitechcloud-panel-releases; same options as before, e.g. `--dry-run`; verifies the GPG and Ed25519 signatures and checksums before running). Older install commands from the retired product domain are gone; every Panel host is under panel.hitechcloud.vn: site and docs https://panel.hitechcloud.vn, packages https://packages.panel.hitechcloud.vn, release files from GitHub Releases of hitechcloud-panel-releases (newest version at https://get.panel.hitechcloud.vn/version; from Panel 4.3.4 there is no download mirror and the private-mirror setting is removed), IP lookup https://ip.panel.hitechcloud.vn (Panel 4.3.3 moves servers to these names)
 - Release signing: Ed25519 key a75d0fef44427f5c from Panel 4.3.2 (old key e36116ab8dcff9ab lost); servers on CLI 4.0.1-4.3.1 must re-run the install command once to get the latest release
 - Package repository: https://packages.panel.hitechcloud.vn (RPM el8/el9/el10, DEB bookworm/jammy/noble; index.json, sample .repo/.list files, RPM-GPG-KEY-hitechcloud)
 - Activate a licence on the server: `hitechcloudcli license <key>`
