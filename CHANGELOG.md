@@ -6,6 +6,32 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-29
+
+### Added
+
+1. `hitechcloud-vdb-mariadb`: HiTechCloud vDB MariaDB, the managed MariaDB service: MariaDB 11.8 LTS,
+   11.4 LTS and 10.11 LTS, MariaDB Vector on 11.8, plans (product_id 3581-3584) and ordering through the
+   order form, the official MariaDB AI Plugins (https://ai-plugins.mariadb.org/) and the HiTechCloud
+   repositories vdb-mariadb-agent-kit and vdb-mariadb-vector-rag-vi. MariaDB Ecosystem Hub listing is in
+   progress.
+
+### Changed
+
+1. `hitechcloud-mcp`: tool groups checked against the live server on 2026-12-29 (461 tools in 13 groups):
+   adds the legal, eContract, eInvoice, Helpdesk, Pay Connect, eKYC, Private PKI, Status Page, Email Hybrid
+   and notification tools; new Transport section (Streamable HTTP only, no legacy SSE endpoint, `mcp-remote`
+   bridge for SSE/stdio-only clients), token and bridge configuration examples, default OAuth scopes.
+2. `hitechcloud-ai-clients`: troubleshooting row for clients that only offer SSE or stdio.
+3. `hitechcloud-panel`: notes the release current when this version was published (4.3.4); the newest
+   version is still read from https://get.panel.hitechcloud.vn/version.
+4. `hitechcloud-ecosystem`, `catalogue.json` (0.4.0), `llms.txt`, README: vDB MariaDB section and
+   repositories, MCP transport and tool groups, AI client plugin releases 0.4.0.
+
+### Removed
+
+1. `hitechcloud-mcp-admin`: guidance for HiTechCloud staff is no longer part of the public skills.
+
 ## [0.3.4] - 2026-12-28
 
 ### Changed

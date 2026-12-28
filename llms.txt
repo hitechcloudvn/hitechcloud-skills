@@ -40,7 +40,6 @@ Base URLs: User API https://api.hitechcloud.vn/api (sandbox OTE https://ote.hite
 - [hitechcloud-managed-dns-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-managed-dns-sdk/SKILL.md): Use the official HiTechCloud Managed DNS SDK (repository hitechcloudvn/hitechcloud-managed-dns-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) to call the HiTechCloud...
 - [hitechcloud-managed-services-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-managed-services-sdk/SKILL.md): Use the official HiTechCloud Managed Services SDK (repository hitechcloudvn/hitechcloud-managed-services-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) to call the...
 - [hitechcloud-mcp](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-mcp/SKILL.md): Work on a customer's HiTechCloud account through the HiTechCloud customer MCP server (https://mcp.hitechcloud.vn/mcp). Use when HiTechCloud MCP tools are connected (whoami, my_* tools, registrar_*,...
-- [hitechcloud-mcp-admin](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-mcp-admin/SKILL.md): Rules for HiTechCloud staff who connect an AI assistant to the internal administrative MCP server (support, billing, legal, website and operations tools). Use only when the user is HiTechCloud staff,...
 - [hitechcloud-network-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-network-sdk/SKILL.md): Use the official HiTechCloud Network SDK (repository hitechcloudvn/hitechcloud-network-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) to call the HiTechCloud Network API...
 - [hitechcloud-omnichannel-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-omnichannel-sdk/SKILL.md): Integrate the HiTechCloud Omnichannel API, which unifies Facebook, Instagram, Zalo, TikTok and website chat conversations behind one REST API, using the official...
 - [hitechcloud-panel](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-panel/SKILL.md): Choose, buy, install, verify and license HiTechCloud Panel, the hosting control panel for Linux servers (website panel.hitechcloud.vn) - Community, Enterprise and Enterprise NOC plans, the 30-day...
@@ -61,6 +60,7 @@ Base URLs: User API https://api.hitechcloud.vn/api (sandbox OTE https://ote.hite
 - [hitechcloud-terraform](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-terraform/SKILL.md): Manage HiTechCloud infrastructure as code with the official Terraform / OpenTofu provider hitechcloudvn/hitechcloud v1.3.1, GPG-signed releases (repository...
 - [hitechcloud-tools-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-tools-sdk/SKILL.md): Call the HiTechCloud Tools API, the developer API behind the tools.hitechcloud.vn portal with 455 endpoints in 15 groups (network and GeoIP, domains and SSL, email and DNS, developer tools, SEO,...
 - [hitechcloud-user-api](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-user-api/SKILL.md): Call the HiTechCloud User API (REST/JSON for the my.hitechcloud.vn customer portal) with a personal access token or JWT. Use when the user wants to script or automate their HiTechCloud account over...
+- [hitechcloud-vdb-mariadb](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-vdb-mariadb/SKILL.md): HiTechCloud vDB MariaDB, the managed MariaDB service - versions (11.8 LTS, 11.4 LTS, 10.11 LTS), MariaDB Vector on 11.8, plans and ordering through the User API or Terraform, secure connections, and connecting AI agents with the official MariaDB AI Plugins plus HiTechCloud's vdb-mariadb repositories. Use when the user asks about vDB MariaDB, a managed MariaDB database at HiTechCloud, MariaDB Vector or RAG on HiTechCloud, or connecting Claude Code, Codex or another agent to a vDB database.
 - [hitechcloud-vneid-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-vneid-sdk/SKILL.md): Integrate the HiTechCloud eKYC VNeID gateway (Agent Gateway to the Ministry of Public Security C06 identity platform) using the official hitechcloudvn/hitechcloud-vneid-sdk for Node.js/TypeScript,...
 - [hitechcloud-waf-sdk](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-waf-sdk/SKILL.md): Automate the HiTechCloud WAF (web application firewall) administration API, 227 endpoints in 25 groups such as sites, policies, Skynet AI rules, ACL and rate limits, anti-bot, SSL certificates,...
 - [hitechcloud-webhooks](https://github.com/hitechcloudvn/hitechcloud-skills/blob/main/plugins/hitechcloud/skills/hitechcloud-webhooks/SKILL.md): Receive and verify HiTechCloud webhooks from Pay Connect, Registrar, Sender and Status Page in Go (net/http, Gin, Echo, Fiber via hitechcloud-PRODUCT-go-web), Rust (axum, actix-web via the...
@@ -230,24 +230,32 @@ Base URLs: User API https://api.hitechcloud.vn/api (sandbox OTE https://ote.hite
 
 ## AI client plugins
 
-- [hitechcloud-skills](https://github.com/hitechcloudvn/hitechcloud-skills): release v0.3.4
-- [hitechcloud-codex](https://github.com/hitechcloudvn/hitechcloud-codex): release v0.3.4
-- [hitechcloud-chatgpt](https://github.com/hitechcloudvn/hitechcloud-chatgpt): release v0.3.4
-- [hitechcloud-gemini](https://github.com/hitechcloudvn/hitechcloud-gemini): release v0.3.4
+- [hitechcloud-skills](https://github.com/hitechcloudvn/hitechcloud-skills): release v0.4.0
+- [hitechcloud-codex](https://github.com/hitechcloudvn/hitechcloud-codex): release v0.4.0
+- [hitechcloud-chatgpt](https://github.com/hitechcloudvn/hitechcloud-chatgpt): release v0.4.0
+- [hitechcloud-gemini](https://github.com/hitechcloudvn/hitechcloud-gemini): release v0.4.0
 - [hitechcloud-adk](https://github.com/hitechcloudvn/hitechcloud-adk): release v0.1.0
-- [hitechcloud-copilot](https://github.com/hitechcloudvn/hitechcloud-copilot): release v0.3.4
+- [hitechcloud-copilot](https://github.com/hitechcloudvn/hitechcloud-copilot): release v0.4.0
 - [hitechcloud-copilot-studio](https://github.com/hitechcloudvn/hitechcloud-copilot-studio): release v0.1.0
-- [hitechcloud-kiro](https://github.com/hitechcloudvn/hitechcloud-kiro): release v0.3.4
-- [hitechcloud-cursor](https://github.com/hitechcloudvn/hitechcloud-cursor): release v0.3.4
-- [hitechcloud-windsurf](https://github.com/hitechcloudvn/hitechcloud-windsurf): release v0.3.4
-- [hitechcloud-cline](https://github.com/hitechcloudvn/hitechcloud-cline): release v0.3.4
-- [hitechcloud-roo](https://github.com/hitechcloudvn/hitechcloud-roo): release v0.3.4
-- [hitechcloud-continue](https://github.com/hitechcloudvn/hitechcloud-continue): release v0.3.4
+- [hitechcloud-kiro](https://github.com/hitechcloudvn/hitechcloud-kiro): release v0.4.0
+- [hitechcloud-cursor](https://github.com/hitechcloudvn/hitechcloud-cursor): release v0.4.0
+- [hitechcloud-windsurf](https://github.com/hitechcloudvn/hitechcloud-windsurf): release v0.4.0
+- [hitechcloud-cline](https://github.com/hitechcloudvn/hitechcloud-cline): release v0.4.0
+- [hitechcloud-roo](https://github.com/hitechcloudvn/hitechcloud-roo): release v0.4.0
+- [hitechcloud-continue](https://github.com/hitechcloudvn/hitechcloud-continue): release v0.4.0
 - [hitechcloud-zed](https://github.com/hitechcloudvn/hitechcloud-zed): release v0.1.1
 - [hitechcloud-neovim](https://github.com/hitechcloudvn/hitechcloud-neovim): release v0.1.0
 - [hitechcloud-jetbrains](https://github.com/hitechcloudvn/hitechcloud-jetbrains): release v0.1.0
 - [hitechcloud-vscode](https://github.com/hitechcloudvn/hitechcloud-vscode): release v0.1.0
 - [hitechcloud-visualstudio](https://github.com/hitechcloudvn/hitechcloud-visualstudio): release v0.1.0
+
+## vDB MariaDB
+
+- [vDB MariaDB](https://hitechcloud.vn/vdb-mariadb/): managed MariaDB 11.8 LTS, 11.4 LTS and 10.11 LTS; MariaDB Vector on 11.8; plans Starter/Standard/Performance/Enterprise (product_id 3581-3584)
+- AI agents: official MariaDB AI Plugins https://ai-plugins.mariadb.org/ (https://github.com/mariadb/ai-plugins)
+- [vdb-mariadb-agent-kit](https://github.com/hitechcloudvn/vdb-mariadb-agent-kit): Connect AI coding agents to vDB MariaDB with the official MariaDB AI Plugins: least-privilege MCP accounts, SQL templates and agent skills
+- [vdb-mariadb-vector-rag-vi](https://github.com/hitechcloudvn/vdb-mariadb-vector-rag-vi): Vietnamese RAG starter kit on MariaDB Vector (MariaDB 11.8) with the HiTechCloud AI Gateway
+- MariaDB Ecosystem Hub: listing in progress
 
 ## CLI
 
@@ -261,7 +269,7 @@ Base URLs: User API https://api.hitechcloud.vn/api (sandbox OTE https://ote.hite
 
 - [HiTechCloud Panel](https://panel.hitechcloud.vn): hosting control panel for Linux servers; docs https://panel.hitechcloud.vn/docs/, demo https://panel.hitechcloud.vn/demo/
 - Plans: Community free (3 accounts, 50 domains); Enterprise 290.000đ/month or 2.900.000đ/year, 30-day trial; Enterprise NOC 190.000đ/IP/month. Order: https://my.hitechcloud.vn/cart/hitechcloud-panel/
-- Install (root, fresh Linux server): `bash <(curl -fsSL https://get.panel.hitechcloud.vn)` (serves install.sh of hitechcloud-panel-releases; same options as before, e.g. `--dry-run`; verifies the GPG and Ed25519 signatures and checksums before running). Older install commands from the retired product domain are gone; every Panel host is under panel.hitechcloud.vn: site and docs https://panel.hitechcloud.vn, packages https://packages.panel.hitechcloud.vn, release files from GitHub Releases of hitechcloud-panel-releases (newest version at https://get.panel.hitechcloud.vn/version; from Panel 4.3.4 there is no download mirror and the private-mirror setting is removed), IP lookup https://ip.panel.hitechcloud.vn (Panel 4.3.3 moves servers to these names)
+- Install (root, fresh Linux server): `bash <(curl -fsSL https://get.panel.hitechcloud.vn)` (serves install.sh of hitechcloud-panel-releases; same options as before, e.g. `--dry-run`; verifies the GPG and Ed25519 signatures and checksums before running). Older install commands from the retired product domain are gone; every Panel host is under panel.hitechcloud.vn: site and docs https://panel.hitechcloud.vn, packages https://packages.panel.hitechcloud.vn, release files from GitHub Releases of hitechcloud-panel-releases (newest version at https://get.panel.hitechcloud.vn/version, 4.3.4 on 2026-12-29; from Panel 4.3.4 there is no download mirror and the private-mirror setting is removed), IP lookup https://ip.panel.hitechcloud.vn (Panel 4.3.3 moves servers to these names)
 - Release signing: Ed25519 key a75d0fef44427f5c from Panel 4.3.2 (old key e36116ab8dcff9ab lost); servers on CLI 4.0.1-4.3.1 must re-run the install command once to get the latest release
 - Package repository: https://packages.panel.hitechcloud.vn (RPM el8/el9/el10, DEB bookworm/jammy/noble; index.json, sample .repo/.list files, RPM-GPG-KEY-hitechcloud)
 - Activate a licence on the server: `hitechcloudcli license <key>`
