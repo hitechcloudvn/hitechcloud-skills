@@ -6,6 +6,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-29
+
+### Changed
+
+1. `hitechcloud-vdb-mariadb`: links the vdb-mariadb repositories that now exist (agent-kit,
+   vector-rag-vi, migrate, slow-query-advisor) and the org search for the full list.
+2. `catalogue.json` (0.4.1), `llms.txt`, ecosystem catalogue: the two new repositories; AI client plugin
+   releases 0.4.1.
+
 ## [0.4.0] - 2026-12-29
 
 ### Added
