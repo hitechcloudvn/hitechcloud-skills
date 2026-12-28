@@ -1,8 +1,8 @@
 {
   "schema_version": "1",
   "name": "HiTechCloud developer catalogue",
-  "version": "0.3.4",
-  "checked": "2026-12-28",
+  "version": "0.4.0",
+  "checked": "2026-12-29",
   "endpoints": {
     "user_api": {
       "production": "https://api.hitechcloud.vn/api",
@@ -38,7 +38,34 @@
         "account:write",
         "legal:read",
         "legal:sign"
-      ]
+      ],
+      "transport_note": "Streamable HTTP only (stateless POST, MCP 2025-11-25); no legacy HTTP+SSE endpoint. SSE/stdio-only clients use the mcp-remote bridge: npx -y mcp-remote@0.20.0 https://mcp.hitechcloud.vn/mcp --transport http-only",
+      "default_scopes": [
+        "services:read",
+        "billing:read",
+        "domains:read",
+        "dns:read",
+        "tickets:read",
+        "account:read",
+        "legal:read"
+      ],
+      "tools_checked": "2026-12-29: 461 tools in 13 groups",
+      "tool_groups": {
+        "account": "whoami, api_clients_*, notifications",
+        "userapi": "my_* (one per User API endpoint) and my_api",
+        "registrar": "registrar_*",
+        "managed_dns": "managed_dns_*",
+        "legal": "legal_*",
+        "econtract": "econtract_*",
+        "einvoice": "einvoice_*",
+        "helpdesk": "helpdesk_*",
+        "payconnect": "payconnect_*",
+        "ekyc": "ekyc_*",
+        "pki": "pki_*",
+        "status_page": "status_page_*",
+        "email_hybrid": "email_hybrid_*"
+      },
+      "docs": "https://developers.hitechcloud.vn/mcp-khach-hang"
     },
     "ai_gateway": {
       "openai_compatible": "https://ai-hub.hitechcloud.vn/gateway/v1",
@@ -48,7 +75,6 @@
     },
     "docs": "https://developers.hitechcloud.vn",
     "customer_portal": "https://my.hitechcloud.vn",
-    "staff_mcp": "not published; staff get the address from IT (see skill hitechcloud-mcp-admin)",
     "hitechcloud_panel": {
       "website": "https://panel.hitechcloud.vn",
       "docs": "https://panel.hitechcloud.vn/docs/",
@@ -67,7 +93,26 @@
       "domains_note": "every Panel host is under panel.hitechcloud.vn (the previous product domain is retired); Panel 4.3.3 moves servers to these names",
       "activate": "hitechcloudcli license <key>",
       "install": "bash <(curl -fsSL https://get.panel.hitechcloud.vn)",
-      "install_script": "https://raw.githubusercontent.com/hitechcloudvn/hitechcloud-panel-releases/main/install.sh"
+      "install_script": "https://raw.githubusercontent.com/hitechcloudvn/hitechcloud-panel-releases/main/install.sh",
+      "current_version_checked": "4.3.4 on 2026-12-29 (always read latest_version)"
+    },
+    "vdb_mariadb": {
+      "product_page": "https://hitechcloud.vn/vdb-mariadb/",
+      "versions": [
+        "MariaDB 11.8 LTS",
+        "MariaDB 11.4 LTS",
+        "MariaDB 10.11 LTS"
+      ],
+      "vector": "MariaDB Vector needs 11.8",
+      "plans_product_id": {
+        "Starter": 3581,
+        "Standard": 3582,
+        "Performance": 3583,
+        "Enterprise": 3584
+      },
+      "order_form": "GET /order/{product_id} (MCP my_get_order_by_product_id) or Terraform data source hitechcloud_product_config",
+      "mariadb_ai_plugins": "https://ai-plugins.mariadb.org/ (https://github.com/mariadb/ai-plugins)",
+      "ecosystem_hub": "listing in progress"
     }
   },
   "registries": {
@@ -227,11 +272,6 @@
       "description": "Work on a customer's HiTechCloud account through the HiTechCloud customer MCP server (https://mcp.hitechcloud.vn/mcp). Use when HiTechCloud MCP tools are connected (whoami, my_* tools, registrar_*, managed_dns_*), when the user asks to connect Claude, ChatGPT, Cursor or VS Code to HiTechCloud, when a tool returns forbidden / confirmation_required / rate_limited, or before any paid, destructive or secret-revealing MCP action."
     },
     {
-      "name": "hitechcloud-mcp-admin",
-      "path": "plugins/hitechcloud/skills/hitechcloud-mcp-admin/SKILL.md",
-      "description": "Rules for HiTechCloud staff who connect an AI assistant to the internal administrative MCP server (support, billing, legal, website and operations tools). Use only when the user is HiTechCloud staff, says they are connecting the staff or admin MCP, or admin tools are already connected. Customers must use the customer MCP server (hitechcloud-mcp skill) instead."
-    },
-    {
       "name": "hitechcloud-network-sdk",
       "path": "plugins/hitechcloud/skills/hitechcloud-network-sdk/SKILL.md",
       "description": "Use the official HiTechCloud Network SDK (repository hitechcloudvn/hitechcloud-network-sdk; TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) to call the HiTechCloud Network API from application code. Manage IP addresses, reverse DNS, IPAM and networking services (load balancer, VPN, CDN, InterConnect) through the User API. Use when the user writes code, scripts or integrations for HiTechCloud Network, asks which package to install, how to authenticate, or needs an example call in a given language."
@@ -330,6 +370,11 @@
       "name": "hitechcloud-user-api",
       "path": "plugins/hitechcloud/skills/hitechcloud-user-api/SKILL.md",
       "description": "Call the HiTechCloud User API (REST/JSON for the my.hitechcloud.vn customer portal) with a personal access token or JWT. Use when the user wants to script or automate their HiTechCloud account over HTTP (services, VPS, domains, DNS, invoices, balance, tickets), asks which base URL to use (production, OTE sandbox, legacy my.hitechcloud.vn/api), how to authenticate, or how to handle 429/503 rate limits and retries."
+    },
+    {
+      "name": "hitechcloud-vdb-mariadb",
+      "path": "plugins/hitechcloud/skills/hitechcloud-vdb-mariadb/SKILL.md",
+      "description": "HiTechCloud vDB MariaDB, the managed MariaDB service - versions (11.8 LTS, 11.4 LTS, 10.11 LTS), MariaDB Vector on 11.8, plans and ordering through the User API or Terraform, secure connections, and connecting AI agents with the official MariaDB AI Plugins plus HiTechCloud's vdb-mariadb repositories. Use when the user asks about vDB MariaDB, a managed MariaDB database at HiTechCloud, MariaDB Vector or RAG on HiTechCloud, or connecting Claude Code, Codex or another agent to a vDB database."
     },
     {
       "name": "hitechcloud-vneid-sdk",
@@ -4660,28 +4705,28 @@
       "name": "hitechcloud-skills",
       "url": "https://github.com/hitechcloudvn/hitechcloud-skills",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.4",
+      "latest_release": "v0.4.0",
       "packages": []
     },
     {
       "name": "hitechcloud-codex",
       "url": "https://github.com/hitechcloudvn/hitechcloud-codex",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.4",
+      "latest_release": "v0.4.0",
       "packages": []
     },
     {
       "name": "hitechcloud-chatgpt",
       "url": "https://github.com/hitechcloudvn/hitechcloud-chatgpt",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.4",
+      "latest_release": "v0.4.0",
       "packages": []
     },
     {
       "name": "hitechcloud-gemini",
       "url": "https://github.com/hitechcloudvn/hitechcloud-gemini",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.4",
+      "latest_release": "v0.4.0",
       "packages": []
     },
     {
@@ -4695,7 +4740,7 @@
       "name": "hitechcloud-copilot",
       "url": "https://github.com/hitechcloudvn/hitechcloud-copilot",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.4",
+      "latest_release": "v0.4.0",
       "packages": []
     },
     {
@@ -4709,42 +4754,42 @@
       "name": "hitechcloud-kiro",
       "url": "https://github.com/hitechcloudvn/hitechcloud-kiro",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.4",
+      "latest_release": "v0.4.0",
       "packages": []
     },
     {
       "name": "hitechcloud-cursor",
       "url": "https://github.com/hitechcloudvn/hitechcloud-cursor",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.4",
+      "latest_release": "v0.4.0",
       "packages": []
     },
     {
       "name": "hitechcloud-windsurf",
       "url": "https://github.com/hitechcloudvn/hitechcloud-windsurf",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.4",
+      "latest_release": "v0.4.0",
       "packages": []
     },
     {
       "name": "hitechcloud-cline",
       "url": "https://github.com/hitechcloudvn/hitechcloud-cline",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.4",
+      "latest_release": "v0.4.0",
       "packages": []
     },
     {
       "name": "hitechcloud-roo",
       "url": "https://github.com/hitechcloudvn/hitechcloud-roo",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.4",
+      "latest_release": "v0.4.0",
       "packages": []
     },
     {
       "name": "hitechcloud-continue",
       "url": "https://github.com/hitechcloudvn/hitechcloud-continue",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.4",
+      "latest_release": "v0.4.0",
       "packages": []
     },
     {
@@ -4781,6 +4826,22 @@
       "category": "ai-client-plugin",
       "latest_release": "v0.1.0",
       "packages": []
+    },
+    {
+      "name": "vdb-mariadb-agent-kit",
+      "url": "https://github.com/hitechcloudvn/vdb-mariadb-agent-kit",
+      "category": "database",
+      "latest_release": null,
+      "packages": [],
+      "description": "Connect AI coding agents to vDB MariaDB with the official MariaDB AI Plugins: least-privilege MCP accounts, SQL templates and agent skills"
+    },
+    {
+      "name": "vdb-mariadb-vector-rag-vi",
+      "url": "https://github.com/hitechcloudvn/vdb-mariadb-vector-rag-vi",
+      "category": "database",
+      "latest_release": null,
+      "packages": [],
+      "description": "Vietnamese RAG starter kit on MariaDB Vector (MariaDB 11.8) with the HiTechCloud AI Gateway"
     }
   ]
 }
