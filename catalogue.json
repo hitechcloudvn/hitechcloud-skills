@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "name": "HiTechCloud developer catalogue",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "checked": "2026-12-28",
   "endpoints": {
     "user_api": {
@@ -62,7 +62,7 @@
       "packages_note": "RPM el8/el9/el10, DEB bookworm/jammy/noble; index.json, sample .repo/.list files, RPM-GPG-KEY-hitechcloud",
       "downloads": "https://github.com/hitechcloudvn/hitechcloud-panel-releases/releases/download/panel-v<version>/<file>",
       "latest_version": "https://get.panel.hitechcloud.vn/version",
-      "downloads_note": "every install and update downloads from GitHub Releases of hitechcloud-panel-releases (newest panel-v* release, never a prerelease); the old download mirror is retired",
+      "downloads_note": "every install and update downloads from GitHub Releases of hitechcloud-panel-releases (newest panel-v* release, never a prerelease); from Panel 4.3.4 there is no download mirror and the private-mirror setting is removed",
       "ip_lookup": "https://ip.panel.hitechcloud.vn",
       "domains_note": "every Panel host is under panel.hitechcloud.vn (the previous product domain is retired); Panel 4.3.3 moves servers to these names",
       "activate": "hitechcloudcli license <key>",
@@ -4660,28 +4660,28 @@
       "name": "hitechcloud-skills",
       "url": "https://github.com/hitechcloudvn/hitechcloud-skills",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.3",
+      "latest_release": "v0.3.4",
       "packages": []
     },
     {
       "name": "hitechcloud-codex",
       "url": "https://github.com/hitechcloudvn/hitechcloud-codex",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.3",
+      "latest_release": "v0.3.4",
       "packages": []
     },
     {
       "name": "hitechcloud-chatgpt",
       "url": "https://github.com/hitechcloudvn/hitechcloud-chatgpt",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.3",
+      "latest_release": "v0.3.4",
       "packages": []
     },
     {
       "name": "hitechcloud-gemini",
       "url": "https://github.com/hitechcloudvn/hitechcloud-gemini",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.3",
+      "latest_release": "v0.3.4",
       "packages": []
     },
     {
@@ -4695,7 +4695,7 @@
       "name": "hitechcloud-copilot",
       "url": "https://github.com/hitechcloudvn/hitechcloud-copilot",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.3",
+      "latest_release": "v0.3.4",
       "packages": []
     },
     {
@@ -4709,42 +4709,42 @@
       "name": "hitechcloud-kiro",
       "url": "https://github.com/hitechcloudvn/hitechcloud-kiro",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.3",
+      "latest_release": "v0.3.4",
       "packages": []
     },
     {
       "name": "hitechcloud-cursor",
       "url": "https://github.com/hitechcloudvn/hitechcloud-cursor",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.3",
+      "latest_release": "v0.3.4",
       "packages": []
     },
     {
       "name": "hitechcloud-windsurf",
       "url": "https://github.com/hitechcloudvn/hitechcloud-windsurf",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.3",
+      "latest_release": "v0.3.4",
       "packages": []
     },
     {
       "name": "hitechcloud-cline",
       "url": "https://github.com/hitechcloudvn/hitechcloud-cline",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.3",
+      "latest_release": "v0.3.4",
       "packages": []
     },
     {
       "name": "hitechcloud-roo",
       "url": "https://github.com/hitechcloudvn/hitechcloud-roo",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.3",
+      "latest_release": "v0.3.4",
       "packages": []
     },
     {
       "name": "hitechcloud-continue",
       "url": "https://github.com/hitechcloudvn/hitechcloud-continue",
       "category": "ai-client-plugin",
-      "latest_release": "v0.3.3",
+      "latest_release": "v0.3.4",
       "packages": []
     },
     {

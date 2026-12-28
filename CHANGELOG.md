@@ -6,12 +6,19 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.4] - 2026-12-28
+
 ### Changed
 
-1. `hitechcloud-panel`: the Panel's download mirror is retired. Servers install and update from GitHub
-   Releases of https://github.com/hitechcloudvn/hitechcloud-panel-releases; the newest version is at
-   https://get.panel.hitechcloud.vn/version. The mirror row and host name are gone.
-2. `catalogue.json`, `llms.txt`: `mirrors` replaced by `downloads` / `latest_version`.
+1. `hitechcloud-panel`: the "Download mirror" row and host name are gone. HiTechCloud Panel installs and
+   updates only from GitHub Releases of https://github.com/hitechcloudvn/hitechcloud-panel-releases
+   (`panel-v*`, `cli-v*`); the newest version is at https://get.panel.hitechcloud.vn/version and the
+   install command stays `bash <(curl -fsSL https://get.panel.hitechcloud.vn)`.
+2. `hitechcloud-panel`: Panel 4.3.4 removes the private-mirror setting; ClamAV
+   uses the official signature source by default. Signatures unchanged (Ed25519 `a75d0fef44427f5c`,
+   GPG `9A8B5A338EF9F1E58AD25368B005666BC054D302`).
+3. `catalogue.json` (0.3.4), `llms.txt`: `mirrors` replaced by `downloads` / `latest_version`; AI client
+   plugin releases 0.3.4.
 
 ## [0.3.3] - 2026-12-28
 
@@ -146,7 +153,10 @@ All notable changes to this project are documented here. The format follows
 4. CI: JSON and skill frontmatter checks, internal link check, Python lint, secret scanning, and
    `claude plugin validate`. Release workflow that attaches one zip per skill.
 
-[Unreleased]: https://github.com/hitechcloudvn/hitechcloud-skills/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/hitechcloudvn/hitechcloud-skills/compare/v0.3.4...HEAD
+[0.3.4]: https://github.com/hitechcloudvn/hitechcloud-skills/compare/v0.3.3...v0.3.4
+[0.3.3]: https://github.com/hitechcloudvn/hitechcloud-skills/compare/v0.3.2...v0.3.3
+[0.3.2]: https://github.com/hitechcloudvn/hitechcloud-skills/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/hitechcloudvn/hitechcloud-skills/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/hitechcloudvn/hitechcloud-skills/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/hitechcloudvn/hitechcloud-skills/compare/v0.2.1...v0.2.2
