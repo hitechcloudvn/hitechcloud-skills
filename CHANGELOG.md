@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+1. `hitechcloud-panel`: the Panel's download mirror is retired. Servers install and update from GitHub
+   Releases of https://github.com/hitechcloudvn/hitechcloud-panel-releases; the newest version is at
+   https://get.panel.hitechcloud.vn/version. The mirror row and host name are gone.
+2. `catalogue.json`, `llms.txt`: `mirrors` replaced by `downloads` / `latest_version`.
+
 ## [0.3.3] - 2026-12-28
 
 ### Changed
