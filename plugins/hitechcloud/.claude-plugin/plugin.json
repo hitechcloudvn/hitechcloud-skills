@@ -1,7 +1,7 @@
 {
   "name": "hitechcloud",
   "displayName": "HiTechCloud",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "HiTechCloud for Claude Code: customer MCP server (OAuth), slash commands and Agent Skills for the whole developer ecosystem - account tasks, User API, core and 24 product SDKs, Laravel/Rust/Go, webhooks, reseller modules, Terraform, CLI, AI Hub, AI client plugins, HiTechCloud Mail, HiTechCloud Panel and vDB MariaDB.",
   "author": {
     "name": "HiTechCloud Developers",

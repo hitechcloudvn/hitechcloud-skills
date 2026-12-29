@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "name": "HiTechCloud developer catalogue",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "checked": "2026-12-29",
   "endpoints": {
     "user_api": {
@@ -113,7 +113,24 @@
       "order_form": "GET /order/{product_id} (MCP my_get_order_by_product_id) or Terraform data source hitechcloud_product_config",
       "mariadb_ai_plugins": "https://ai-plugins.mariadb.org/ (https://github.com/mariadb/ai-plugins)",
       "ecosystem_hub": "listing in progress",
-      "repositories": "https://github.com/hitechcloudvn?q=vdb-mariadb"
+      "repositories": "https://github.com/hitechcloudvn?q=vdb-mariadb",
+      "ecosystem_index": "https://github.com/hitechcloudvn/vdb-mariadb-ecosystem",
+      "community_repositories": [
+        "https://github.com/thanhan92f1/mariadb-slowlog-vi",
+        "https://github.com/thanhan92f1/mariadb-index-advisor-vi",
+        "https://github.com/thanhan92f1/mariadb-schema-diff-vi",
+        "https://github.com/thanhan92f1/mariadb-migrate-lite-vi",
+        "https://github.com/thanhan92f1/mariadb-explain-vi",
+        "https://github.com/thanhan92f1/mariadb-sql-lint-vi",
+        "https://github.com/thanhan92f1/mariadb-fulltext-vi",
+        "https://github.com/thanhan92f1/mariadb-collation-vi",
+        "https://github.com/thanhan92f1/mariadb-dump-anonymize-vi",
+        "https://github.com/thanhan92f1/mariadb-vector-bench-vi",
+        "https://github.com/thanhan92f1/mariadb-vector-notebooks-vi",
+        "https://github.com/thanhan92f1/mariadb-ai-skills-vi",
+        "https://github.com/thanhan92f1/awesome-mariadb-vietnam",
+        "https://github.com/thanhan92f1/mariadb-notes-vi"
+      ]
     }
   },
   "registries": {
@@ -4706,28 +4723,28 @@
       "name": "hitechcloud-skills",
       "url": "https://github.com/hitechcloudvn/hitechcloud-skills",
       "category": "ai-client-plugin",
-      "latest_release": "v0.4.1",
+      "latest_release": "v0.4.2",
       "packages": []
     },
     {
       "name": "hitechcloud-codex",
       "url": "https://github.com/hitechcloudvn/hitechcloud-codex",
       "category": "ai-client-plugin",
-      "latest_release": "v0.4.1",
+      "latest_release": "v0.4.2",
       "packages": []
     },
     {
       "name": "hitechcloud-chatgpt",
       "url": "https://github.com/hitechcloudvn/hitechcloud-chatgpt",
       "category": "ai-client-plugin",
-      "latest_release": "v0.4.1",
+      "latest_release": "v0.4.2",
       "packages": []
     },
     {
       "name": "hitechcloud-gemini",
       "url": "https://github.com/hitechcloudvn/hitechcloud-gemini",
       "category": "ai-client-plugin",
-      "latest_release": "v0.4.1",
+      "latest_release": "v0.4.2",
       "packages": []
     },
     {
@@ -4741,7 +4758,7 @@
       "name": "hitechcloud-copilot",
       "url": "https://github.com/hitechcloudvn/hitechcloud-copilot",
       "category": "ai-client-plugin",
-      "latest_release": "v0.4.1",
+      "latest_release": "v0.4.2",
       "packages": []
     },
     {
@@ -4755,42 +4772,42 @@
       "name": "hitechcloud-kiro",
       "url": "https://github.com/hitechcloudvn/hitechcloud-kiro",
       "category": "ai-client-plugin",
-      "latest_release": "v0.4.1",
+      "latest_release": "v0.4.2",
       "packages": []
     },
     {
       "name": "hitechcloud-cursor",
       "url": "https://github.com/hitechcloudvn/hitechcloud-cursor",
       "category": "ai-client-plugin",
-      "latest_release": "v0.4.1",
+      "latest_release": "v0.4.2",
       "packages": []
     },
     {
       "name": "hitechcloud-windsurf",
       "url": "https://github.com/hitechcloudvn/hitechcloud-windsurf",
       "category": "ai-client-plugin",
-      "latest_release": "v0.4.1",
+      "latest_release": "v0.4.2",
       "packages": []
     },
     {
       "name": "hitechcloud-cline",
       "url": "https://github.com/hitechcloudvn/hitechcloud-cline",
       "category": "ai-client-plugin",
-      "latest_release": "v0.4.1",
+      "latest_release": "v0.4.2",
       "packages": []
     },
     {
       "name": "hitechcloud-roo",
       "url": "https://github.com/hitechcloudvn/hitechcloud-roo",
       "category": "ai-client-plugin",
-      "latest_release": "v0.4.1",
+      "latest_release": "v0.4.2",
       "packages": []
     },
     {
       "name": "hitechcloud-continue",
       "url": "https://github.com/hitechcloudvn/hitechcloud-continue",
       "category": "ai-client-plugin",
-      "latest_release": "v0.4.1",
+      "latest_release": "v0.4.2",
       "packages": []
     },
     {
@@ -4859,6 +4876,134 @@
       "latest_release": null,
       "packages": [],
       "description": "Read-only slow query and index advisor for MariaDB: performance_schema/slow log, EXPLAIN FORMAT=JSON, index suggestions, optional AI explanation"
+    },
+    {
+      "name": "vdb-mariadb-mcp",
+      "url": "https://github.com/hitechcloudvn/vdb-mariadb-mcp",
+      "category": "database",
+      "latest_release": null,
+      "packages": [],
+      "description": "HiTechCloud's own read-only MCP server for vDB MariaDB: connection and privilege checks, top queries, EXPLAIN, index and vector status"
+    },
+    {
+      "name": "vdb-mariadb-agent-plugins",
+      "url": "https://github.com/hitechcloudvn/vdb-mariadb-agent-plugins",
+      "category": "database",
+      "latest_release": null,
+      "packages": [],
+      "description": "vDB plugin for Claude Code, Codex, Cursor, VS Code and OpenCode: the vDB MCP server and skills, alongside the official MariaDB AI Plugins"
+    },
+    {
+      "name": "vdb-mariadb-terraform",
+      "url": "https://github.com/hitechcloudvn/vdb-mariadb-terraform",
+      "category": "database",
+      "latest_release": null,
+      "packages": [],
+      "description": "Terraform module that orders and manages vDB MariaDB through the HiTechCloud provider"
+    },
+    {
+      "name": "vdb-mariadb-backup-pitr",
+      "url": "https://github.com/hitechcloudvn/vdb-mariadb-backup-pitr",
+      "category": "database",
+      "latest_release": null,
+      "packages": [],
+      "description": "Logical backup and point-in-time recovery examples, tested end to end"
+    },
+    {
+      "name": "vdb-mariadb-dev-compose",
+      "url": "https://github.com/hitechcloudvn/vdb-mariadb-dev-compose",
+      "category": "database",
+      "latest_release": null,
+      "packages": [],
+      "description": "Docker Compose and Helm for local dev parity with vDB versions, TLS and replicas"
+    },
+    {
+      "name": "vdb-mariadb-benchmark",
+      "url": "https://github.com/hitechcloudvn/vdb-mariadb-benchmark",
+      "category": "database",
+      "latest_release": null,
+      "packages": [],
+      "description": "Reproducible sysbench methodology and result parser for managed MariaDB"
+    },
+    {
+      "name": "vdb-mariadb-observability",
+      "url": "https://github.com/hitechcloudvn/vdb-mariadb-observability",
+      "category": "database",
+      "latest_release": null,
+      "packages": [],
+      "description": "Client-side monitoring: exporter config, tested Prometheus alerts, Grafana dashboard"
+    },
+    {
+      "name": "vdb-mariadb-ci-actions",
+      "url": "https://github.com/hitechcloudvn/vdb-mariadb-ci-actions",
+      "category": "database",
+      "latest_release": null,
+      "packages": [],
+      "description": "GitHub Actions to test applications against the vDB MariaDB version matrix"
+    },
+    {
+      "name": "vdb-mariadb-snippets",
+      "url": "https://github.com/hitechcloudvn/vdb-mariadb-snippets",
+      "category": "database",
+      "latest_release": null,
+      "packages": [],
+      "description": "TLS, pooling, failover retry and read/write split snippets in eight languages"
+    },
+    {
+      "name": "vdb-mariadb-laravel-example",
+      "url": "https://github.com/hitechcloudvn/vdb-mariadb-laravel-example",
+      "category": "database",
+      "latest_release": null,
+      "packages": [],
+      "description": "Laravel example app on vDB MariaDB"
+    },
+    {
+      "name": "vdb-mariadb-nextjs-example",
+      "url": "https://github.com/hitechcloudvn/vdb-mariadb-nextjs-example",
+      "category": "database",
+      "latest_release": null,
+      "packages": [],
+      "description": "Next.js example app on vDB MariaDB"
+    },
+    {
+      "name": "vdb-mariadb-fastapi-example",
+      "url": "https://github.com/hitechcloudvn/vdb-mariadb-fastapi-example",
+      "category": "database",
+      "latest_release": null,
+      "packages": [],
+      "description": "FastAPI example app on vDB MariaDB"
+    },
+    {
+      "name": "vdb-mariadb-go-example",
+      "url": "https://github.com/hitechcloudvn/vdb-mariadb-go-example",
+      "category": "database",
+      "latest_release": null,
+      "packages": [],
+      "description": "Go example service on vDB MariaDB"
+    },
+    {
+      "name": "vdb-mariadb-rust-example",
+      "url": "https://github.com/hitechcloudvn/vdb-mariadb-rust-example",
+      "category": "database",
+      "latest_release": null,
+      "packages": [],
+      "description": "Rust example service on vDB MariaDB"
+    },
+    {
+      "name": "vdb-mariadb-workshop",
+      "url": "https://github.com/hitechcloudvn/vdb-mariadb-workshop",
+      "category": "database",
+      "latest_release": null,
+      "packages": [],
+      "description": "Workshop curriculum for Vietnamese AI startups: AI agents (MCP) and MariaDB, slides and checked labs"
+    },
+    {
+      "name": "vdb-mariadb-ecosystem",
+      "url": "https://github.com/hitechcloudvn/vdb-mariadb-ecosystem",
+      "category": "database",
+      "latest_release": null,
+      "packages": [],
+      "description": "Index of the 33 vDB MariaDB repositories (catalog.json, README in Vietnamese and English)"
     }
   ]
 }

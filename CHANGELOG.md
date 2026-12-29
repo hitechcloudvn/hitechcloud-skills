@@ -6,6 +6,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-29
+
+### Changed
+
+1. `hitechcloud-vdb-mariadb` (0.1.2): links all 33 vDB MariaDB repositories through the index
+   https://github.com/hitechcloudvn/vdb-mariadb-ecosystem and a new `references/repositories.md` grouped like
+   the index (agents, MariaDB Vector, operations, application examples, workshop, community tools).
+2. `catalogue.json` (0.4.2), `llms.txt`, ecosystem catalogue: the remaining vdb-mariadb repositories and the
+   index; the 14 community repositories are listed under `vdb_mariadb.community_repositories` (personal
+   projects, not HiTechCloud products); AI client plugin releases 0.4.2.
+
 ## [0.4.1] - 2026-12-29
 
 ### Changed
