@@ -1,15 +1,20 @@
-> **English** | [Tiếng Việt](README.vi.md)
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud Skills: 52 Agent Skills and a Claude Code plugin for HiTechCloud accounts, APIs and SDKs"></p>
 
 # HiTechCloud Skills
 
-[![CI](https://github.com/hitechcloudvn/hitechcloud-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-skills/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+**English** · [Tiếng Việt](README.vi.md)
 
-Official [Agent Skills](https://agentskills.io), Claude Code plugin and plugin marketplace for
-[HiTechCloud](https://hitechcloud.vn). Give your AI assistant safe, documented access to your HiTechCloud
-account: services and VPS, domains, DNS, invoices, support tickets, the User API, AI Hub, the CLI and SDKs.
+The official [Agent Skills](https://agentskills.io), Claude Code plugin and plugin marketplace of [HiTechCloud](https://hitechcloud.vn). They teach an AI assistant how to work with your services, domains, DNS, invoices and tickets, and how to write code against the User API, AI Hub and the product SDKs. The other HiTechCloud assistant plugins copy their skills from here.
 
-This repository is three things at once:
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-skills-en.pptx), [PDF](docs/presentation/hitechcloud-skills-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="What the skills cover: Account tasks; Product SDKs; AI Hub; Frameworks; Resellers; Tools"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Install → Ask → Skill loads → Tools run → You approve"></p>
+
+## Three things in one repository
 
 1. **A plugin marketplace** (`.claude-plugin/marketplace.json`, marketplace name `hitechcloud`).
 2. **A Claude Code plugin** (`plugins/hitechcloud`) that connects the HiTechCloud customer MCP server,
@@ -154,6 +159,9 @@ scripts/                               repository checks and release packaging
 
 ## Development
 
+[![CI](https://github.com/hitechcloudvn/hitechcloud-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-skills/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 ```bash
 python3 scripts/check_repo.py          # JSON, skill frontmatter, internal links
 python3 scripts/package_skills.py dist # build dist/<skill>.zip
@@ -171,3 +179,7 @@ Never commit tokens. Report security issues through a support ticket on my.hitec
 ## License
 
 [MIT](LICENSE)
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)

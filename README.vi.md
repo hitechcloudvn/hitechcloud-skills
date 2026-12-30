@@ -1,15 +1,20 @@
-> [English](README.md) | **Tiếng Việt**
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="HiTechCloud Skills: 52 Agent Skill và plugin Claude Code cho tài khoản, API và SDK HiTechCloud"></p>
 
 # HiTechCloud Skills
 
-[![CI](https://github.com/hitechcloudvn/hitechcloud-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-skills/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[English](README.md) · **Tiếng Việt**
 
-Bộ [Agent Skills](https://agentskills.io), plugin Claude Code và marketplace plugin chính thức của
-[HiTechCloud](https://hitechcloud.vn). Giúp trợ lý AI làm việc an toàn, có tài liệu với tài khoản
-HiTechCloud của bạn: dịch vụ và VPS, tên miền, DNS, hoá đơn, phiếu hỗ trợ, User API, AI Hub, CLI và SDK.
+Bộ [Agent Skills](https://agentskills.io), plugin Claude Code và marketplace plugin chính thức của [HiTechCloud](https://hitechcloud.vn). Bộ skill chỉ cho trợ lý AI cách làm việc với dịch vụ, tên miền, DNS, hoá đơn, phiếu hỗ trợ của bạn, và cách viết mã với User API, AI Hub cùng SDK từng sản phẩm. Các plugin trợ lý khác của HiTechCloud chép skill từ đây.
 
-Kho này đồng thời là:
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/hitechcloud-skills-vi.pptx), [PDF](docs/presentation/hitechcloud-skills-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Bộ skill nói về những gì: Việc tài khoản; SDK sản phẩm; AI Hub; Framework; Đại lý; Công cụ"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Cài đặt → Nêu việc → Nạp skill → Chạy công cụ → Bạn duyệt"></p>
+
+## Ba thứ trong một repo
 
 1. **Marketplace plugin** (`.claude-plugin/marketplace.json`, tên marketplace `hitechcloud`).
 2. **Plugin Claude Code** (`plugins/hitechcloud`): kết nối MCP khách hàng của HiTechCloud, thêm lệnh
@@ -154,6 +159,9 @@ scripts/                               kiểm tra kho và đóng gói bản phá
 
 ## Phát triển
 
+[![CI](https://github.com/hitechcloudvn/hitechcloud-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-skills/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 ```bash
 python3 scripts/check_repo.py          # JSON, frontmatter skill, liên kết nội bộ
 python3 scripts/package_skills.py dist # tạo dist/<skill>.zip
@@ -171,3 +179,7 @@ Không bao giờ commit token. Báo lỗi bảo mật qua phiếu hỗ trợ tr�
 ## Giấy phép
 
 [MIT](LICENSE)
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)
